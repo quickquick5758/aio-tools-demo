@@ -264,6 +264,106 @@
         .operator-tile.selected { background: #4318ff; color: #fff; border-color: #4318ff; }
         .button-center { display: flex; justify-content: center; gap: 15px; margin-top: 30px; margin-bottom: 35px; } /* Jeda ekstra dari bawah */
 
+        /* --- KOTAK CENTANG LEBAR & RESPONSIF --- */
+        .chk-lg {
+            width: 22px !important;
+            height: 22px !important;
+            min-width: 22px;
+            min-height: 22px;
+            cursor: pointer;
+            accent-color: #4318ff;
+            transform: scale(1.15);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            vertical-align: middle;
+        }
+        .chk-lg:hover {
+            transform: scale(1.3);
+        }
+
+        /* --- EFEK BOUNCE & GLOSSY LIVING LIGHT (SESUAI LOGIN OVERLAY) --- */
+        .card-living-glossy {
+            position: relative;
+            background: #ffffff;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+        .card-living-glossy:hover {
+            transform: translateY(-4px) scale(1.008);
+            box-shadow: 0 16px 32px -8px rgba(67, 24, 255, 0.16);
+            border-color: #a5b4fc;
+        }
+        /* Garis Cahaya Mengalir di Puncak Kartu */
+        .card-living-glossy::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, #4318ff, #05cd99, transparent);
+            transition: all 0.6s ease;
+        }
+        .card-living-glossy:hover::before {
+            left: 100%;
+        }
+
+        /* Ambient Glow di Belakang Tabel (Glossy Backdrop Tanpa Mengganggu Isi Tabel) */
+        .table-glow-container {
+            position: relative;
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+        .table-glow-backdrop {
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(-45deg, rgba(67, 24, 255, 0.15), rgba(5, 205, 153, 0.15), rgba(99, 102, 241, 0.12), rgba(244, 63, 94, 0.1));
+            background-size: 250% 250%;
+            animation: livingMeshGradient 10s ease infinite;
+            filter: blur(12px);
+            border-radius: 6px;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .table-glow-container > .table-container {
+            position: relative;
+            z-index: 2;
+            background: #ffffff;
+        }
+
+        /* Kartu Accordion Group OM */
+        .om-group-card {
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            transition: all 0.25s ease;
+        }
+        .om-group-card.selected {
+            border-color: #4318ff;
+            background: #f8faff;
+            box-shadow: 0 4px 14px rgba(67, 24, 255, 0.08);
+        }
+        .om-group-header {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            border-bottom: 1px solid transparent;
+            user-select: none;
+        }
+        .om-group-card.expanded .om-group-header {
+            border-bottom-color: #e2e8f0;
+        }
+        .om-group-body {
+            display: none;
+            padding: 12px 16px;
+            background: #ffffff;
+        }
+        .om-group-card.expanded .om-group-body {
+            display: block;
+        }
+
         /* Area form dinamis diperluas minimum tingginya agar kotak sugesti (dropdown) kode tidak terpotong */
         .scrollable-form-container { min-height: 260px; overflow: visible; }
         .barang-row-item, .bs-row-item, .bbk-row-item { position: relative; }
@@ -1371,49 +1471,50 @@
                 </div>
             </div>
 
-            <!-- VIEW SCHEDULE PRODUKSI HARI INI (OPSI A: STAFF CONTROLLED & HANDOVER) -->
+            <!-- VIEW SCHEDULE PRODUKSI HARIAN (ACUAN 1 HARI KERJA & OPER SORE) -->
             <div id="view-schedule-hari-ini" class="view-section" style="padding-bottom: 100px;">
-                <!-- 4 BOX STATISTIK SCHEDULE (DILENGKAPI INDIKATOR HUTANG TARGET KEMARIN) -->
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
-                    <div class="card" style="padding: 16px; border: 1px solid #cbd5e1; border-top: 3.5px solid #4318ff; background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);">
+                
+                <!-- 4 KARTU STATISTIK LIVING GLOSSY BOUNCE -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 20px;">
+                    <div class="card-living-glossy" style="padding: 16px 18px; border-top: 3.5px solid #4318ff;">
                         <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="font-size: 11px; color: #4318ff; font-weight: 800; text-transform: uppercase;">Target Baru Hari Ini</span>
-                            <span style="font-size:12px;">✨</span>
+                            <span style="font-size: 11px; color: #4318ff; font-weight: 800; text-transform: uppercase;">Target Baru Harian</span>
+                            <span style="font-size:16px;">📋</span>
                         </div>
                         <h3 id="stat-sch-target-baru" style="font-size: 26px; color: #1e1b4b; font-weight: 800; margin: 4px 0;">0 <span style="font-size:13px; color:#8f9bba; font-weight:500;">Pcs</span></h3>
-                        <span style="font-size: 11px; color: #8f9bba;">Komitmen Baru</span>
+                        <span style="font-size: 11px; color: #8f9bba;">Schedule 1 Hari Kerja</span>
                     </div>
 
-                    <div class="card" style="padding: 16px; border: 1px solid #cbd5e1; border-top: 3.5px solid #ee5d50; background: linear-gradient(180deg, #ffffff 0%, #fff5f5 100%);">
+                    <div class="card-living-glossy" style="padding: 16px 18px; border-top: 3.5px solid #ee5d50;">
                         <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="font-size: 11px; color: #b91c1c; font-weight: 800; text-transform: uppercase;">Hutang Target Kemarin</span>
-                            <span style="font-size:12px;">⏳</span>
+                            <span style="font-size: 11px; color: #b91c1c; font-weight: 800; text-transform: uppercase;">Operan Sisa (Sore Kemarin)</span>
+                            <span style="font-size:16px;">⏳</span>
                         </div>
                         <h3 id="stat-sch-hutang" style="font-size: 26px; color: #ee5d50; font-weight: 800; margin: 4px 0;">0 <span style="font-size:13px; color:#8f9bba; font-weight:500;">Pcs</span></h3>
-                        <span style="font-size: 11px; color: #ee5d50; font-weight: 700;">Wajib Dituntaskan</span>
+                        <span style="font-size: 11px; color: #ee5d50; font-weight: 700;">Prioritas Tuntas Hari Ini</span>
                     </div>
 
-                    <div class="card" style="padding: 16px; border: 1px solid #cbd5e1; border-top: 3.5px solid #05cd99; background: linear-gradient(180deg, #ffffff 0%, #f0fdf9 100%);">
+                    <div class="card-living-glossy" style="padding: 16px 18px; border-top: 3.5px solid #05cd99;">
                         <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="font-size: 11px; color: #047857; font-weight: 800; text-transform: uppercase;">Realisasi Selesai</span>
-                            <span style="font-size:12px;">✅</span>
+                            <span style="font-size: 11px; color: #047857; font-weight: 800; text-transform: uppercase;">Akumulasi Realisasi Shift</span>
+                            <span style="font-size:16px;">✅</span>
                         </div>
                         <h3 id="stat-sch-realisasi" style="font-size: 26px; color: #05cd99; font-weight: 800; margin: 4px 0;">0 <span style="font-size:13px; color:#8f9bba; font-weight:500;">Pcs</span></h3>
                         <span id="stat-sch-pct" style="font-size: 11px; color: #05cd99; font-weight: 700;">0% Tercapai</span>
                     </div>
 
-                    <div class="card" style="padding: 16px; border: 1px solid #cbd5e1; border-top: 3.5px solid #f59e0b; background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);">
+                    <div class="card-living-glossy" style="padding: 16px 18px; border-top: 3.5px solid #f59e0b;">
                         <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="font-size: 11px; color: #b45309; font-weight: 800; text-transform: uppercase;">Total Sisa Beban</span>
-                            <span style="font-size:12px;">📦</span>
+                            <span style="font-size: 11px; color: #b45309; font-weight: 800; text-transform: uppercase;">Sisa Beban Belum Selesai</span>
+                            <span style="font-size:16px;">📦</span>
                         </div>
                         <h3 id="stat-sch-sisa" style="font-size: 26px; color: #d97706; font-weight: 800; margin: 4px 0;">0 <span style="font-size:13px; color:#8f9bba; font-weight:500;">Pcs</span></h3>
-                        <span id="stat-sch-operan-info" style="font-size: 11px; color: #8f9bba;">Termasuk 0 pcs operan</span>
+                        <span id="stat-sch-operan-info" style="font-size: 11px; color: #8f9bba;">Siap dievaluasi sore nanti</span>
                     </div>
                 </div>
 
-                <!-- CONTROLS & FILTER BAR -->
-                <div class="card" style="padding: 16px; margin-bottom: 20px;">
+                <!-- CONTROLS & FILTER BAR DENGAN AKSES CEPAT -->
+                <div class="card card-living-glossy" style="padding: 16px; margin-bottom: 20px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                         <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; flex: 1;">
                             <select id="filter-sch-unit" class="search-input" style="width: 140px;" onchange="filterScheduleTable()">
@@ -1422,192 +1523,199 @@
                                 <option value="CV JHB 2">CV JHB 2</option>
                                 <option value="CV JHB 5">CV JHB 5</option>
                             </select>
-                            <input type="date" id="filter-sch-date" class="search-input" style="width: 135px;" onchange="filterScheduleTable()">
-                            <select id="filter-sch-shift" class="search-input" style="width: 130px;" onchange="filterScheduleTable()">
-                                <option value="">Semua Shift</option>
-                                <option value="Shift 1">Shift 1</option>
-                                <option value="Shift 2">Shift 2</option>
-                                <option value="Shift 3">Shift 3</option>
-                                <option value="Non-Shift">Non-Shift</option>
-                            </select>
-                            <select id="filter-sch-karu" class="search-input" style="width: 150px;" onchange="filterScheduleTable()">
-                                <option value="">Semua Karu</option>
-                            </select>
-                            <input type="text" id="filter-sch-search" class="search-input" placeholder="Cari No OM / Kode / Karu..." style="flex: 1; min-width: 180px;" oninput="filterScheduleTable()">
+                            <div style="display: flex; align-items: center; gap: 6px; background: #fff; padding: 2px 10px; border: 1px solid #e0e5f2; border-radius: 2px;">
+                                <span style="font-size: 11px; font-weight: 700; color: #8f9bba;">Tgl Schedule:</span>
+                                <input type="date" id="filter-sch-date" class="search-input" style="width: 130px; border:none; padding:4px;" onchange="filterScheduleTable()">
+                            </div>
+                            <input type="text" id="filter-sch-search" class="search-input" placeholder="Cari No OM / Kode / Nama Barang..." style="flex: 1; min-width: 180px;" oninput="filterScheduleTable()">
                         </div>
-                        <div style="display: flex; gap: 8px;">
-                            <button id="btn-create-schedule" class="btn-modern" style="background: #10b981; color: #fff; display: flex; align-items: center; gap: 6px;" onclick="openCreateScheduleModal()">
-                                <svg style="width:14px; height:14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg> + Buat Schedule (Dari Sisa OM)
+
+                        <!-- TOMBOL AKSI UTAMA -->
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button class="btn-modern" style="background:#4318ff; color:#fff; display:flex; align-items:center; gap:6px; font-weight:700;" onclick="openModalScheduleByOm()">
+                                <svg style="width:16px; height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                                + Buat Schedule (Centang OM)
                             </button>
-                            <button class="btn-modern" style="background: #f4f7fe; color: #4318ff; border: 1px solid #4318ff;" onclick="loadScheduleProduksiData()">
-                                <svg style="width:14px; height:14px; margin-right:4px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg> Refresh
+                            <button class="btn-modern" style="background:#10b981; color:#fff; display:flex; align-items:center; gap:6px;" onclick="triggerImportScheduleExcel()">
+                                <svg style="width:15px; height:15px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                                Import Schedule (Excel)
+                            </button>
+                            <button class="btn-modern" style="background:#d97706; color:#fff; display:flex; align-items:center; gap:6px;" onclick="openOperanSoreModal()" title="Oper sisa schedule yang belum tuntas ke schedule besok">
+                                ⏳ Evaluasi Operan Sore
+                            </button>
+                            <button class="btn-modern" style="background:#f4f7fe; color:#4318ff; border: 1px solid #4318ff;" onclick="loadScheduleProduksiData()">
+                                Refresh
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- TABEL SCHEDULE PRODUKSI HARI INI -->
-                <div class="table-container">
-                    <table class="table-thin" id="table-schedule-today">
-                        <thead>
-                            <tr class="header-group">
-                                <th colspan="6">Identitas Order & Barang</th>
-                                <th colspan="6">Alokasi & Handover Schedule Karu (Pcs)</th>
-                                <th colspan="2">Status & Kontrol</th>
-                            </tr>
-                            <tr>
-                                <th>Unit</th>
-                                <th>Shift</th>
-                                <th style="text-align: center;">Tipe Target</th>
-                                <th>No OM</th>
-                                <th>Kode</th>
-                                <th>Nama Barang</th>
-                                <th>Motif</th>
-                                <th style="background:#f1f5f9; color:#4318ff;">Penanggung Jawab</th>
-                                <th style="text-align: right;">Target Awal</th>
-                                <th style="text-align: right; color:#d97706;">Operan</th>
-                                <th style="text-align: right; font-weight:800; background:#f8fafc;">Target Akhir</th>
-                                <th style="text-align: right; color:#05cd99;">Realisasi</th>
-                                <th style="text-align: right; color:#ee5d50;">Sisa</th>
-                                <th style="text-align: center;">Status</th>
-                                <th style="text-align: center;">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tbody-schedule-today">
-                            <tr><td colspan="14" style="text-align:center; padding:25px; color:#8f9bba;">Memuat data schedule produksi...</td></tr>
-                        </tbody>
-                    </table>
+                <!-- TABEL SCHEDULE DENGAN GLOSSY BACKDROP DI BELAKANGNYA -->
+                <div class="table-glow-container">
+                    <div class="table-glow-backdrop"></div>
+                    <div class="table-container">
+                        <table class="table-thin" id="table-schedule-today">
+                            <thead>
+                                <tr class="header-group">
+                                    <th colspan="6">Identitas Order Makloon & Barang</th>
+                                    <th colspan="5">Target Schedule Harian (Semua Shift)</th>
+                                    <th colspan="2">Status & Evaluasi Sore</th>
+                                </tr>
+                                <tr>
+                                    <th>Unit</th>
+                                    <th style="text-align: center;">Tipe Target</th>
+                                    <th>No OM</th>
+                                    <th>Kode Barang</th>
+                                    <th>Nama Barang</th>
+                                    <th>Motif</th>
+                                    <th style="text-align: right;">Target Awal</th>
+                                    <th style="text-align: right; color:#d97706;">Operan</th>
+                                    <th style="text-align: right; font-weight:800; background:#f8fafc;">Target Akhir</th>
+                                    <th style="text-align: right; color:#05cd99;">Realisasi</th>
+                                    <th style="text-align: right; color:#ee5d50;">Sisa</th>
+                                    <th style="text-align: center;">Status</th>
+                                    <th style="text-align: center;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-schedule-today">
+                                <tr><td colspan="13" style="text-align:center; padding:25px; color:#8f9bba;">Memuat data schedule harian...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
-            <!-- MODAL: BUAT SCHEDULE BARU DARI SISA OM -->
-            <div id="modal-create-schedule" class="custom-dialog-overlay">
-                <div class="custom-dialog-box" style="max-width: 650px; text-align: left; padding: 25px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #f0f0f0; padding-bottom:10px;">
-                        <h3 class="text-secondary font-bold" style="font-size:18px; margin:0;">Buat Schedule Produksi Baru</h3>
-                        <button onclick="document.getElementById('modal-create-schedule').style.display='none'" style="background:none; border:none; font-size:22px; cursor:pointer; color:#8f9bba;">&times;</button>
+            <!-- MODAL: PEMBUATAN SCHEDULE SISTEM CENTANG BERDASARKAN NO OM -->
+            <div id="modal-sch-om-picker" class="custom-dialog-overlay">
+                <div class="custom-dialog-box" style="max-width: 920px; text-align: left; padding: 24px; max-height: 90vh; display:flex; flex-direction:column;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f0f0f0; padding-bottom:12px; margin-bottom:14px; flex-shrink:0;">
+                        <div>
+                            <h3 class="text-secondary font-bold" style="font-size:18px; margin:0;">Pembuatan Schedule (Centang No OM)</h3>
+                            <p style="font-size:12px; color:#8f9bba; margin:2px 0 0 0;">Centang No OM untuk memilih seluruh isi pesanan. Klik tanda panah untuk mengubah Qty per barang.</p>
+                        </div>
+                        <button onclick="document.getElementById('modal-sch-om-picker').style.display='none'" style="background:none; border:none; font-size:24px; cursor:pointer; color:#8f9bba;">&times;</button>
                     </div>
-                    <form onsubmit="submitNewSchedule(event); return false;">
-                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:12px;">
+
+                    <!-- Parameter Schedule Harian -->
+                    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:4px; padding:12px 14px; margin-bottom:14px; flex-shrink:0;">
+                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
                             <div class="form-group" style="margin:0;">
-                                <label>Pilih Unit <span class="text-danger">*</span></label>
-                                <select id="sch-input-unit" class="form-control" required onchange="populateOmOptionsForSchedule()">
+                                <label style="font-size:11px; font-weight:700;">Tanggal Pengerjaan <span class="text-danger">*</span></label>
+                                <input type="date" id="sch-om-date" class="form-control" style="padding:6px 10px; font-size:12.5px;">
+                            </div>
+                            <div class="form-group" style="margin:0;">
+                                <label style="font-size:11px; font-weight:700;">Unit Produksi <span class="text-danger">*</span></label>
+                                <select id="sch-om-unit" class="form-control" style="padding:6px 10px; font-size:12.5px;" onchange="renderOmGroupingPicker()">
                                     <option value="CV JHB 1">CV JHB 1</option>
                                     <option value="CV JHB 2">CV JHB 2</option>
                                     <option value="CV JHB 5">CV JHB 5</option>
                                 </select>
                             </div>
                             <div class="form-group" style="margin:0;">
-                                <label>Tanggal Schedule <span class="text-danger">*</span></label>
-                                <input type="date" id="sch-input-date" class="form-control" required>
+                                <label style="font-size:11px; font-weight:700;">Keterangan Batch</label>
+                                <input type="text" id="sch-om-catatan" class="form-control" placeholder="Contoh: Rencana Harian Shift 1-3..." style="padding:6px 10px; font-size:12.5px;">
                             </div>
                         </div>
+                    </div>
 
-                        <div class="form-group">
-                            <label>Pilih Order Makloon (Dari Sisa OM Aktif) <span class="text-danger">*</span></label>
-                            <select id="sch-select-om" class="form-control" required onchange="onSelectOmItemForSchedule()">
-                                <option value="">-- Pilih Sisa OM --</option>
-                            </select>
+                    <!-- Filter Pencarian OM -->
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-shrink:0; flex-wrap:wrap;">
+                        <input type="text" id="sch-om-search" class="search-input" placeholder="Cari No OM / Supplier / Kode Barang..." style="flex:1; min-width:240px;" oninput="renderOmGroupingPicker()">
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <label style="font-size:12px; font-weight:700; color:#4318ff; display:flex; align-items:center; gap:6px; cursor:pointer;">
+                                <input type="checkbox" id="chk-select-all-om" class="chk-lg" onchange="toggleSelectAllOmCards(this)"> Centang Semua OM
+                            </label>
+                            <span id="badge-sch-om-count" style="background:#e0e5ff; color:#4318ff; font-weight:800; padding:6px 12px; border-radius:2px; font-size:12px;">
+                                0 OM (0 Pcs)
+                            </span>
                         </div>
+                    </div>
 
-                        <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:10px; margin-bottom:12px; background:#f8fafc; padding:10px; border:1px solid #e2e8f0; border-radius:2px;">
-                            <div><span style="font-size:11px; color:#8f9bba;">Nama Barang</span><div id="sch-preview-barang" style="font-weight:700; font-size:12px; color:#2b3674;">-</div></div>
-                            <div><span style="font-size:11px; color:#8f9bba;">Motif</span><div id="sch-preview-motif" style="font-weight:700; font-size:12px; color:#2b3674;">-</div></div>
-                            <div><span style="font-size:11px; color:#8f9bba;">Sisa OM Tersedia</span><div id="sch-preview-sisa-om" style="font-weight:800; font-size:13px; color:#ee5d50;">0 pcs</div></div>
-                        </div>
+                    <!-- Container Kartu-Kartu OM (Scrollable) -->
+                    <div id="sch-om-cards-container" style="flex:1; overflow-y:auto; padding-right:4px;">
+                        <!-- Diisi otomatis oleh JavaScript -->
+                    </div>
 
-                        <div style="display:grid; grid-template-columns: 1fr 1fr 1.2fr 1fr; gap:10px; margin-bottom:16px;">
-                            <div class="form-group" style="margin:0;">
-                                <label>Shift <span class="text-danger">*</span></label>
-                                <select id="sch-input-shift" class="form-control" required>
-                                    <option value="Shift 1">Shift 1</option>
-                                    <option value="Shift 2">Shift 2</option>
-                                    <option value="Shift 3">Shift 3</option>
-                                    <option value="Non-Shift">Non-Shift</option>
-                                </select>
-                            </div>
-                            <div class="form-group" style="margin:0;">
-                                <label>Tipe Target <span class="text-danger">*</span></label>
-                                <select id="sch-input-tipe-target" class="form-control" required>
-                                    <option value="Target Baru">✨ Target Baru</option>
-                                    <option value="Hutang Target">⏳ Hutang Kemarin</option>
-                                </select>
-                            </div>
-                            <div class="form-group" style="margin:0;">
-                                <label>Karu <span class="text-danger">*</span></label>
-                                <select id="sch-input-karu" class="form-control" required></select>
-                            </div>
-                            <div class="form-group" style="margin:0;">
-                                <label>Target Qty <span class="text-danger">*</span></label>
-                                <input type="number" id="sch-input-qty" class="form-control" placeholder="0" min="1" required>
-                            </div>
-                        </div>
-
-                        <div style="display:flex; justify-content:flex-end; gap:10px;">
-                            <button type="button" class="btn-modern" style="background:#f1f5f9; color:#64748b;" onclick="document.getElementById('modal-create-schedule').style.display='none'">Batal</button>
-                            <button type="submit" id="btn-submit-sch" class="btn-modern" style="background:#10b981;">Simpan Schedule</button>
-                        </div>
-                    </form>
+                    <!-- Footer Action Modal -->
+                    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px; border-top:1px solid #f0f0f0; padding-top:12px; flex-shrink:0;">
+                        <button type="button" class="btn-modern" style="background:#f1f5f9; color:#64748b;" onclick="document.getElementById('modal-sch-om-picker').style.display='none'">Batal</button>
+                        <button type="button" class="btn-modern" style="background:#10b981; font-weight:700; padding:10px 24px;" onclick="submitScheduleByOmSelection()">
+                            Simpan Schedule Harian &rarr;
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <!-- MODAL: OPER BEBAN / HANDOVER (KONTROL STAFF) -->
-            <div id="modal-handover-schedule" class="custom-dialog-overlay">
-                <div class="custom-dialog-box" style="max-width: 480px; text-align: left; padding: 25px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid #f0f0f0; padding-bottom:8px;">
-                        <h3 class="text-secondary font-bold" style="font-size:18px; margin:0; color:#d97706;">Oper Beban Produksi (Handover)</h3>
-                        <button onclick="document.getElementById('modal-handover-schedule').style.display='none'" style="background:none; border:none; font-size:22px; cursor:pointer; color:#8f9bba;">&times;</button>
+            <!-- MODAL: PREVIEW & INLINE EDIT HASIL IMPORT EXCEL -->
+            <div id="modal-import-sch-preview" class="custom-dialog-overlay">
+                <div class="custom-dialog-box" style="max-width: 950px; text-align: left; padding: 24px; max-height: 90vh; display:flex; flex-direction:column;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f0f0f0; padding-bottom:12px; margin-bottom:14px; flex-shrink:0;">
+                        <div>
+                            <h3 class="text-secondary font-bold" style="font-size:18px; margin:0; color:#10b981;">Preview & Edit Data Import Schedule</h3>
+                            <p style="font-size:12px; color:#8f9bba; margin:2px 0 0 0;">Periksa dan ubah data langsung di tabel sebelum disimpan permanen ke server.</p>
+                        </div>
+                        <button onclick="document.getElementById('modal-import-sch-preview').style.display='none'" style="background:none; border:none; font-size:24px; cursor:pointer; color:#8f9bba;">&times;</button>
                     </div>
-                    <p style="font-size:12px; color:#64748b; margin-bottom:14px; line-height:1.4;">
-                        Alihkan sisa kuota yang belum tuntas dari Karu awal ke Karu lain agar alur produksi tidak berhenti.
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-shrink:0;">
+                        <span id="label-import-summary" style="font-size:12.5px; font-weight:700; color:#2b3674;">0 Baris Schedule Ditemukan</span>
+                        <button class="btn-modern" style="background:#0284c7; font-size:11.5px; padding:4px 10px;" onclick="downloadTemplateSchedule()">Unduh Format Template</button>
+                    </div>
+
+                    <div class="table-container" style="flex:1; max-height:55vh; overflow-y:auto;">
+                        <table class="table-thin" id="table-import-sch-preview">
+                            <thead>
+                                <tr>
+                                    <th style="width:40px; text-align:center;">No</th>
+                                    <th>No OM</th>
+                                    <th>Kode Barang</th>
+                                    <th>Nama Barang</th>
+                                    <th>Motif</th>
+                                    <th style="width:110px; text-align:right;">Qty Target</th>
+                                    <th style="width:130px;">Tgl Schedule</th>
+                                    <th style="width:110px;">Unit</th>
+                                    <th style="width:40px; text-align:center;">Hapus</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-import-sch-preview">
+                                <!-- Baris preview interaktif diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px; border-top:1px solid #f0f0f0; padding-top:12px; flex-shrink:0;">
+                        <button type="button" class="btn-modern" style="background:#f1f5f9; color:#64748b;" onclick="document.getElementById('modal-import-sch-preview').style.display='none'">Batal</button>
+                        <button type="button" class="btn-modern" style="background:#10b981; font-weight:700; padding:10px 24px;" onclick="executeSaveImportSchedule()">
+                            Konfirmasi & Simpan Schedule &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL: EVALUASI OPERAN SORE (HANDOVER SISA KE BESOK) -->
+            <div id="modal-operan-sore" class="custom-dialog-overlay">
+                <div class="custom-dialog-box" style="max-width: 580px; text-align: left; padding: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f0f0f0; padding-bottom:10px; margin-bottom:14px;">
+                        <h3 class="text-secondary font-bold" style="font-size:18px; margin:0; color:#d97706;">Evaluasi Operan Sisa Schedule</h3>
+                        <button onclick="document.getElementById('modal-operan-sore').style.display='none'" style="background:none; border:none; font-size:24px; cursor:pointer; color:#8f9bba;">&times;</button>
+                    </div>
+                    <p style="font-size:12.5px; color:#64748b; line-height:1.5; margin-bottom:14px;">
+                        Evaluasi ini dijalankan setiap sore. Sistem akan mendata item-item schedule yang <b>masih memiliki sisa beban</b> dan mengoper statusnya ke tanggal kerja berikutnya sebagai <b>Hutang Target</b>.
                     </p>
 
-                    <form onsubmit="submitHandoverSchedule(event); return false;">
-                        <input type="hidden" id="ho-id-schedule">
-                        
-                        <div style="background:#fffbeb; border:1px solid #fef3c7; border-radius:2px; padding:10px; margin-bottom:14px; font-size:12px;">
-                            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-                                <span style="color:#92400e;">Karu Asal:</span> <b id="ho-karu-asal" style="color:#b45309;">-</b>
-                            </div>
-                            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-                                <span style="color:#92400e;">Barang:</span> <b id="ho-barang-info" style="color:#1e1b4b;">-</b>
-                            </div>
-                            <div style="display:flex; justify-content:space-between;">
-                                <span style="color:#92400e;">Sisa Belum Selesai:</span> <b id="ho-sisa-tersedia" style="color:#ee5d50; font-size:13px;">0 pcs</b>
-                            </div>
-                        </div>
+                    <div id="operan-sore-summary-box" style="background:#fffbeb; border:1px solid #fde68a; border-radius:4px; padding:12px 14px; margin-bottom:16px; font-size:12.5px;">
+                        Memindai sisa schedule...
+                    </div>
 
-                        <div style="display:grid; grid-template-columns: 1.3fr 1fr; gap:10px;">
-                            <div class="form-group">
-                                <label>Karu Penerima Operan <span class="text-danger">*</span></label>
-                                <select id="ho-select-karu-tujuan" class="form-control" required></select>
-                            </div>
-                            <div class="form-group">
-                                <label>Shift Tujuan <span class="text-danger">*</span></label>
-                                <select id="ho-select-shift-tujuan" class="form-control" required>
-                                    <option value="Shift 1">Shift 1</option>
-                                    <option value="Shift 2">Shift 2</option>
-                                    <option value="Shift 3">Shift 3</option>
-                                    <option value="Non-Shift">Non-Shift</option>
-                                </select>
-                            </div>
-                        </div>
+                    <div class="form-group">
+                        <label>Target Tanggal Kerja Baru (Besok) <span class="text-danger">*</span></label>
+                        <input type="date" id="operan-next-date" class="form-control" style="padding:8px 10px;">
+                    </div>
 
-                        <div class="form-group">
-                            <label>Qty yang Dioper (Pcs) <span class="text-danger">*</span></label>
-                            <input type="number" id="ho-input-qty" class="form-control" placeholder="0" min="1" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Alasan Handover / Keterangan <span class="text-danger">*</span></label>
-                            <input type="text" id="ho-input-alasan" class="form-control" placeholder="Contoh: Operan 50 pcs WIP, shift Karu A berakhir" required>
-                        </div>
-
-                        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
-                            <button type="button" class="btn-modern" style="background:#f1f5f9; color:#64748b;" onclick="document.getElementById('modal-handover-schedule').style.display='none'">Batal</button>
-                            <button type="submit" id="btn-submit-ho" class="btn-modern" style="background:#d97706;">Konfirmasi Oper Beban</button>
-                        </div>
-                    </form>
+                    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+                        <button type="button" class="btn-modern" style="background:#f1f5f9; color:#64748b;" onclick="document.getElementById('modal-operan-sore').style.display='none'">Tutup</button>
+                        <button type="button" class="btn-modern" style="background:#d97706; font-weight:700;" onclick="executeOperanSoreSubmit()">Oper Beban ke Besok &rarr;</button>
+                    </div>
                 </div>
             </div>
 
@@ -2978,7 +3086,7 @@
 
     <script>
         // 1. MASUKKAN URL TERBARU HASIL DEPLOY LANGKAH 1 KE DALAM TANDA KUTIP DI BAWAH INI:
-        const GAS_URL = "https://script.google.com/macros/s/AKfycbxK4csrsCS43alTVf8GT8YR_J8IVUd-TojefcNCJC7N6LGyhe84C4ymbDWl6-5ACFUnOA/exec";         
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbziYA_E0rTwwjrOXHi9DWWbf5lk6-eeY_9E7DP1p2dCvqKnsY9OlwyMcRJ7JGu1N9WErg/exec";         
 
         // 2. HELPER: Parser Nominal Desimal Aman (Presisi Angka Murni)
         function parseNominalFrontend(val) {
@@ -11749,6 +11857,575 @@
           if (formType === 'prod') {
               recalculateAllStok();
           }
+      }
+
+      // =========================================================================
+      // MESIN SCHEDULE PRODUKSI HARIAN (SISTEM CENTANG OM & PREVIEW IMPORT)
+      // =========================================================================
+      window.omGroupCache = [];
+      window.importScheduleDraftRows = [];
+
+      // --- 1. MODAL PEMBUATAN SCHEDULE SISTEM CENTANG OM ---
+      async function openModalScheduleByOm() {
+          const modal = document.getElementById('modal-sch-om-picker');
+          if (!modal) return;
+
+          // Default tanggal: besok (jika dibuat sore hari) atau hari ini
+          const now = new Date();
+          const tomorrow = new Date(now);
+          if (now.getHours() >= 14) tomorrow.setDate(now.getDate() + 1);
+          
+          const tglInp = document.getElementById('sch-om-date');
+          if (tglInp) tglInp.value = tomorrow.toISOString().slice(0, 10);
+
+          modal.style.display = 'flex';
+
+          const container = document.getElementById('sch-om-cards-container');
+          if (container) container.innerHTML = '<p style="text-align:center; padding:30px; color:#4318ff; font-weight:700;">Menyiapkan daftar Sisa OM...</p>';
+
+          if (!window.rawSisaOmData || window.rawSisaOmData.length <= 1) {
+              try {
+                  const data = await panggilBackend('getSisaOmData', {});
+                  window.rawSisaOmData = data || [];
+              } catch (e) {
+                  if (container) container.innerHTML = `<p style="color:#ee5d50; padding:20px;">Gagal memuat Sisa OM: ${e.message}</p>`;
+                  return;
+              }
+          }
+
+          buildOmGroupsData();
+          renderOmGroupingPicker();
+      }
+
+      // Kelompokkan Sisa OM berdasarkan No OM
+      function buildOmGroupsData() {
+          const actualRows = (window.rawSisaOmData || []).slice(1);
+          const omMap = new Map();
+
+          actualRows.forEach(r => {
+              if (!Array.isArray(r) || !r[1]) return;
+              const qSisa = parseFloat(String(r[12] || '0').replace(/[^0-9.-]/g, '')) || 0;
+              if (qSisa <= 0) return; // Hanya ambil barang yang belum tuntas
+
+              const noOm = String(r[1] || '').trim();
+              const unit = String(r[0] || '').trim();
+              const supplier = String(r[8] || '-').trim();
+
+              if (!omMap.has(noOm)) {
+                  omMap.set(noOm, {
+                      noOm: noOm,
+                      unit: unit,
+                      supplier: supplier,
+                      totalSisa: 0,
+                      selected: false,
+                      items: []
+                  });
+              }
+
+              const group = omMap.get(noOm);
+              group.totalSisa += qSisa;
+              group.items.push({
+                  kode: String(r[4] || '').trim(),
+                  namaBarang: String(r[5] || '').trim(),
+                  motif: String(r[7] || '-').trim(),
+                  sisaQty: qSisa,
+                  targetQty: qSisa, // Default ke sisa penuh
+                  selected: false
+              });
+          });
+
+          window.omGroupCache = Array.from(omMap.values());
+      }
+
+      function renderOmGroupingPicker() {
+          const container = document.getElementById('sch-om-cards-container');
+          if (!container) return;
+
+          const unitFilter = (document.getElementById('sch-om-unit')?.value || '').toLowerCase().replace(/^cv\s*/i, '');
+          const searchVal = (document.getElementById('sch-om-search')?.value || '').toLowerCase().trim();
+          const keywords = searchVal.split(/\s+/).filter(Boolean);
+
+          const filtered = (window.omGroupCache || []).filter(group => {
+              if (unitFilter && !group.unit.toLowerCase().includes(unitFilter)) return false;
+
+              if (keywords.length > 0) {
+                  const matchOm = keywords.every(kw => group.noOm.toLowerCase().includes(kw) || group.supplier.toLowerCase().includes(kw));
+                  const matchItems = keywords.every(kw => group.items.some(it => it.kode.toLowerCase().includes(kw) || it.namaBarang.toLowerCase().includes(kw)));
+                  return matchOm || matchItems;
+              }
+              return true;
+          });
+
+          if (filtered.length === 0) {
+              container.innerHTML = '<p style="text-align:center; padding:30px; color:#8f9bba;">Tidak ada data Order Makloon yang cocok.</p>';
+              updateOmSelectedStats();
+              return;
+          }
+
+          container.innerHTML = '';
+
+          filtered.forEach((group, gIdx) => {
+              const card = document.createElement('div');
+              card.className = `om-group-card ${group.selected ? 'selected' : ''}`;
+              card.id = `om-card-${gIdx}`;
+
+              let itemsRowsHtml = '';
+              group.items.forEach((it, iIdx) => {
+                  itemsRowsHtml += `
+                      <tr style="border-bottom:1px solid #f1f5f9;">
+                          <td style="text-align:center; width:36px;">
+                              <input type="checkbox" class="chk-lg chk-sub-item" data-gidx="${gIdx}" data-iidx="${iIdx}" ${it.selected ? 'checked' : ''} onchange="handleSubItemCheck(this, ${gIdx}, ${iIdx})">
+                          </td>
+                          <td style="font-weight:700; color:#4318ff;">${it.kode}</td>
+                          <td>${it.namaBarang}</td>
+                          <td>${it.motif}</td>
+                          <td style="text-align:right; font-weight:800; color:#ee5d50;">${it.sisaQty.toLocaleString('id-ID')}</td>
+                          <td style="width:130px; text-align:right;">
+                              <input type="number" class="form-control sch-item-qty" style="height:32px; padding:4px 8px; text-align:right; font-weight:700;" value="${it.targetQty}" min="1" max="${it.sisaQty}" oninput="validateItemScheduleQty(this, ${gIdx}, ${iIdx}, ${it.sisaQty})">
+                          </td>
+                      </tr>
+                  `;
+              });
+
+              card.innerHTML = `
+                  <div class="om-group-header" onclick="toggleOmAccordion(event, ${gIdx})">
+                      <div style="display:flex; align-items:center; gap:12px;">
+                          <input type="checkbox" class="chk-lg chk-om-master" data-gidx="${gIdx}" ${group.selected ? 'checked' : ''} onclick="event.stopPropagation();" onchange="toggleOmGroupMasterCheck(this, ${gIdx})">
+                          <div>
+                              <b style="font-size:14px; color:#1e1b4b;">${group.noOm}</b>
+                              <span style="font-size:11.5px; color:#64748b; margin-left:8px;">${group.supplier} (${group.unit})</span>
+                          </div>
+                      </div>
+                      <div style="display:flex; align-items:center; gap:14px;">
+                          <span style="font-size:12px; font-weight:800; color:#ee5d50;">${group.totalSisa.toLocaleString('id-ID')} Pcs</span>
+                          <span class="om-chevron" style="font-size:12px; color:#8f9bba; transition:transform 0.2s;">▼ Rincian</span>
+                      </div>
+                  </div>
+                  <div class="om-group-body">
+                      <table class="table-thin" style="width:100%; font-size:12px;">
+                          <thead>
+                              <tr style="background:#f8fafc;">
+                                  <th style="width:36px; text-align:center;">Pilih</th>
+                                  <th>Kode</th>
+                                  <th>Nama Barang</th>
+                                  <th>Motif</th>
+                                  <th style="text-align:right;">Sisa OM</th>
+                                  <th style="text-align:right;">Qty Target Schedule</th>
+                              </tr>
+                          </thead>
+                          <tbody>${itemsRowsHtml}</tbody>
+                      </table>
+                  </div>
+              `;
+
+              container.appendChild(card);
+          });
+
+          updateOmSelectedStats();
+      }
+
+      function toggleOmAccordion(e, gIdx) {
+          const card = document.getElementById(`om-card-${gIdx}`);
+          if (!card) return;
+          card.classList.toggle('expanded');
+          const chevron = card.querySelector('.om-chevron');
+          if (chevron) {
+              chevron.textContent = card.classList.contains('expanded') ? '▲ Tutup' : '▼ Rincian';
+          }
+      }
+
+      // Saat No OM dicentang: centang semua item di dalamnya
+      function toggleOmGroupMasterCheck(masterChk, gIdx) {
+          const group = window.omGroupCache[gIdx];
+          if (!group) return;
+          group.selected = masterChk.checked;
+
+          group.items.forEach(it => {
+              it.selected = masterChk.checked;
+          });
+
+          const card = document.getElementById(`om-card-${gIdx}`);
+          if (card) {
+              card.classList.toggle('selected', masterChk.checked);
+              card.querySelectorAll('.chk-sub-item').forEach(sub => sub.checked = masterChk.checked);
+          }
+
+          updateOmSelectedStats();
+      }
+
+      // Saat item di dalam OM dicentang mandiri
+      function handleSubItemCheck(subChk, gIdx, iIdx) {
+          const group = window.omGroupCache[gIdx];
+          if (!group || !group.items[iIdx]) return;
+
+          group.items[iIdx].selected = subChk.checked;
+
+          const anySelected = group.items.some(it => it.selected);
+          const allSelected = group.items.every(it => it.selected);
+
+          group.selected = anySelected;
+
+          const card = document.getElementById(`om-card-${gIdx}`);
+          if (card) {
+              card.classList.toggle('selected', anySelected);
+              const master = card.querySelector('.chk-om-master');
+              if (master) master.checked = allSelected;
+          }
+
+          updateOmSelectedStats();
+      }
+
+      function toggleSelectAllOmCards(mainChk) {
+          (window.omGroupCache || []).forEach(group => {
+              group.selected = mainChk.checked;
+              group.items.forEach(it => it.selected = mainChk.checked);
+          });
+
+          document.querySelectorAll('.om-group-card').forEach(card => {
+              card.classList.toggle('selected', mainChk.checked);
+              card.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = mainChk.checked);
+          });
+
+          updateOmSelectedStats();
+      }
+
+      function validateItemScheduleQty(input, gIdx, iIdx, maxSisa) {
+          let val = parseFloat(input.value) || 0;
+          if (val > maxSisa) {
+              input.value = maxSisa;
+              val = maxSisa;
+              showDialog(`Qty schedule tidak boleh melebihi sisa OM (${maxSisa} Pcs)!`, "warning");
+          } else if (val <= 0) {
+              input.value = 1;
+              val = 1;
+          }
+          if (window.omGroupCache[gIdx] && window.omGroupCache[gIdx].items[iIdx]) {
+              window.omGroupCache[gIdx].items[iIdx].targetQty = val;
+          }
+          updateOmSelectedStats();
+      }
+
+      function updateOmSelectedStats() {
+          let selectedOmCount = 0;
+          let totalQtyScheduled = 0;
+
+          (window.omGroupCache || []).forEach(group => {
+              let omHasChecked = false;
+              group.items.forEach(it => {
+                  if (it.selected) {
+                      omHasChecked = true;
+                      totalQtyScheduled += it.targetQty;
+                  }
+              });
+              if (omHasChecked) selectedOmCount++;
+          });
+
+          const badge = document.getElementById('badge-sch-om-count');
+          if (badge) {
+              badge.textContent = `${selectedOmCount} OM Dipilih (${totalQtyScheduled.toLocaleString('id-ID')} Pcs)`;
+          }
+      }
+
+      async function submitScheduleByOmSelection() {
+          const selectedItems = [];
+          (window.omGroupCache || []).forEach(group => {
+              group.items.forEach(it => {
+                  if (it.selected && it.targetQty > 0) {
+                      selectedItems.push({
+                          noOm: group.noOm,
+                          kode: it.kode,
+                          namaBarang: it.namaBarang,
+                          motif: it.motif,
+                          qtyTarget: it.targetQty,
+                          tipeTarget: "Target Baru"
+                      });
+                  }
+              });
+          });
+
+          if (selectedItems.length === 0) {
+              return showDialog("Pilih minimal 1 No OM atau centang barang untuk dijadwalkan!", "warning");
+          }
+
+          const tgl = document.getElementById('sch-om-date')?.value;
+          const unit = document.getElementById('sch-om-unit')?.value;
+          const catatan = document.getElementById('sch-om-catatan')?.value.trim();
+
+          if (!tgl || !unit) return showDialog("Lengkapi Tanggal dan Unit Schedule!", "warning");
+
+          showDialog(`Konfirmasi simpan <b>${selectedItems.length} item schedule</b> untuk 1 hari kerja (<b>${tgl}</b>) di <b>${unit}</b>?`, "confirm", async () => {
+              showQuickSuccess("Menyimpan Schedule...");
+              document.getElementById('modal-sch-om-picker').style.display = 'none';
+
+              try {
+                  const res = await panggilBackend('saveScheduleBatch', {
+                      tanggal: tgl,
+                      unit: unit,
+                      catatanGlobal: catatan,
+                      items: selectedItems,
+                      userId: window.currentUserId || "",
+                      userName: window.currentUserName || "Staff"
+                  });
+
+                  if (res && res.success) {
+                      showDialog(`Berhasil membuat <b>${res.count} schedule kerja</b> untuk 1 hari penuh!`, "warning", () => {
+                          loadScheduleProduksiData();
+                      });
+                  } else {
+                      showDialog("Gagal menyimpan schedule: " + (res ? res.message : "Error"), "warning");
+                  }
+              } catch (err) {
+                  showDialog("Koneksi gagal: " + err.message, "warning");
+              }
+          });
+      }
+
+      // --- 2. FITUR IMPORT EXCEL DENGAN PREVIEW & EDITABLE TABLE ---
+      function downloadTemplateSchedule() {
+          const ws_data = [
+              ["No OM", "Kode", "Nama Barang", "Motif", "Qty", "Tanggal", "Unit", "Keterangan"],
+              ["OM-2608-001", "GUL-STD", "Guling Standar", "Bunga Biru", 500, new Date().toISOString().slice(0,10), "CV JHB 1", "Target 1 Hari Kerja"]
+          ];
+          const ws = XLSX.utils.aoa_to_sheet(ws_data);
+          ws['!cols'] = [{ wch: 20 }, { wch: 15 }, { wch: 30 }, { wch: 15 }, { wch: 12 }, { wch: 15 }, { wch: 15 }, { wch: 25 }];
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, "Template_Schedule");
+          XLSX.writeFile(wb, "Template_Schedule_Produksi_Harian.xlsx");
+      }
+
+      function triggerImportScheduleExcel() {
+          const input = document.createElement('input');
+          input.type = 'file';
+          input.accept = '.xlsx, .xls, .csv';
+          input.onchange = e => {
+              const file = e.target.files[0];
+              if (!file) return;
+
+              const reader = new FileReader();
+              reader.onload = function(evt) {
+                  try {
+                      const data = new Uint8Array(evt.target.result);
+                      const workbook = XLSX.read(data, { type: 'array' });
+                      const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                      const json = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+
+                      if (json.length < 2) return showDialog("File Excel kosong atau tidak valid!", "warning");
+
+                      let headerIdx = -1;
+                      for (let i = 0; i < Math.min(json.length, 10); i++) {
+                          if (json[i] && json[i].some(c => String(c || '').toLowerCase().includes('om') || String(c || '').toLowerCase().includes('kode'))) {
+                              headerIdx = i;
+                              break;
+                          }
+                      }
+
+                      if (headerIdx === -1) return showDialog("Kolom 'No OM' dan 'Kode' wajib ada di template Excel!", "warning");
+
+                      const headers = json[headerIdx].map(h => String(h || '').toLowerCase().trim());
+                      const idxOm = headers.findIndex(h => h.includes('om'));
+                      const idxKode = headers.findIndex(h => h.includes('kode'));
+                      const idxNama = headers.findIndex(h => h.includes('nama'));
+                      const idxMotif = headers.findIndex(h => h.includes('motif'));
+                      const idxQty = headers.findIndex(h => h.includes('qty') || h.includes('jumlah') || h.includes('target'));
+                      const idxTgl = headers.findIndex(h => h.includes('tgl') || h.includes('tanggal'));
+                      const idxUnit = headers.findIndex(h => h.includes('unit'));
+
+                      const defaultDate = new Date().toISOString().slice(0, 10);
+                      const rowsParsed = [];
+
+                      for (let i = headerIdx + 1; i < json.length; i++) {
+                          const r = json[i];
+                          if (!r || (!r[idxOm] && !r[idxKode])) continue;
+
+                          let tglVal = idxTgl > -1 ? r[idxTgl] : defaultDate;
+                          if (typeof tglVal === 'number') {
+                              tglVal = new Date((tglVal - 25569) * 86400 * 1000).toISOString().slice(0, 10);
+                          }
+
+                          rowsParsed.push({
+                              noOm: String(r[idxOm] || '').trim(),
+                              kode: String(r[idxKode] || '').trim(),
+                              namaBarang: idxNama > -1 ? String(r[idxNama] || '').trim() : "-",
+                              motif: idxMotif > -1 ? String(r[idxMotif] || '-').trim() : "-",
+                              qty: parseFloat(r[idxQty]) || 0,
+                              tanggal: tglVal || defaultDate,
+                              unit: idxUnit > -1 ? String(r[idxUnit] || 'CV JHB 1').trim() : "CV JHB 1"
+                          });
+                      }
+
+                      if (rowsParsed.length === 0) return showDialog("Tidak ditemukan baris schedule yang valid dari Excel!", "warning");
+
+                      window.importScheduleDraftRows = rowsParsed;
+                      renderImportPreviewTable();
+                      document.getElementById('modal-import-sch-preview').style.display = 'flex';
+
+                  } catch (err) {
+                      showDialog("Gagal membaca Excel: " + err.message, "warning");
+                  }
+              };
+              reader.readAsArrayBuffer(file);
+          };
+          input.click();
+      }
+
+      function renderImportPreviewTable() {
+          const tbody = document.getElementById('tbody-import-sch-preview');
+          const summary = document.getElementById('label-import-summary');
+          if (!tbody) return;
+
+          const rows = window.importScheduleDraftRows || [];
+          if (summary) summary.textContent = `${rows.length} Baris Schedule Siap Diperiksa`;
+
+          tbody.innerHTML = '';
+          if (rows.length === 0) {
+              tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:20px; color:#8f9bba;">Tidak ada data preview.</td></tr>';
+              return;
+          }
+
+          rows.forEach((r, idx) => {
+              const tr = document.createElement('tr');
+              tr.innerHTML = `
+                  <td style="text-align:center;">${idx + 1}</td>
+                  <td><input type="text" class="form-control" style="height:30px; font-weight:700; color:#4318ff;" value="${r.noOm}" onchange="window.importScheduleDraftRows[${idx}].noOm = this.value"></td>
+                  <td><input type="text" class="form-control" style="height:30px; font-weight:700;" value="${r.kode}" onchange="window.importScheduleDraftRows[${idx}].kode = this.value"></td>
+                  <td><input type="text" class="form-control" style="height:30px;" value="${r.namaBarang}" onchange="window.importScheduleDraftRows[${idx}].namaBarang = this.value"></td>
+                  <td><input type="text" class="form-control" style="height:30px;" value="${r.motif}" onchange="window.importScheduleDraftRows[${idx}].motif = this.value"></td>
+                  <td><input type="number" class="form-control" style="height:30px; text-align:right; font-weight:800; color:#05cd99;" value="${r.qty}" min="1" onchange="window.importScheduleDraftRows[${idx}].qty = parseFloat(this.value)||0"></td>
+                  <td><input type="date" class="form-control" style="height:30px;" value="${r.tanggal}" onchange="window.importScheduleDraftRows[${idx}].tanggal = this.value"></td>
+                  <td>
+                      <select class="form-control" style="height:30px; padding:2px 6px;" onchange="window.importScheduleDraftRows[${idx}].unit = this.value">
+                          <option value="CV JHB 1" ${r.unit==='CV JHB 1'?'selected':''}>CV JHB 1</option>
+                          <option value="CV JHB 2" ${r.unit==='CV JHB 2'?'selected':''}>CV JHB 2</option>
+                          <option value="CV JHB 5" ${r.unit==='CV JHB 5'?'selected':''}>CV JHB 5</option>
+                      </select>
+                  </td>
+                  <td style="text-align:center;">
+                      <button onclick="removeImportPreviewRow(${idx})" style="background:none; border:none; color:#ee5d50; font-size:16px; cursor:pointer;" title="Hapus Baris">&times;</button>
+                  </td>
+              `;
+              tbody.appendChild(tr);
+          });
+      }
+
+      function removeImportPreviewRow(idx) {
+          if (window.importScheduleDraftRows) {
+              window.importScheduleDraftRows.splice(idx, 1);
+              renderImportPreviewTable();
+          }
+      }
+
+      async function executeSaveImportSchedule() {
+          const rows = window.importScheduleDraftRows || [];
+          if (rows.length === 0) return showDialog("Tidak ada data schedule untuk disimpan!", "warning");
+
+          const itemsToSave = rows.map(r => ({
+              noOm: r.noOm,
+              kode: r.kode,
+              namaBarang: r.namaBarang,
+              motif: r.motif,
+              qtyTarget: r.qty,
+              tipeTarget: "Target Baru"
+          }));
+
+          const targetDate = rows[0].tanggal || new Date().toISOString().slice(0, 10);
+          const targetUnit = rows[0].unit || "CV JHB 1";
+
+          showDialog(`Simpan <b>${itemsToSave.length} data schedule</b> ke database produksi?`, "confirm", async () => {
+              showQuickSuccess("Menyimpan Schedule...");
+              document.getElementById('modal-import-sch-preview').style.display = 'none';
+
+              try {
+                  const res = await panggilBackend('saveScheduleBatch', {
+                      tanggal: targetDate,
+                      unit: targetUnit,
+                      catatanGlobal: "Import File Excel",
+                      items: itemsToSave,
+                      userId: window.currentUserId || "",
+                      userName: window.currentUserName || "Staff"
+                  });
+
+                  if (res && res.success) {
+                      showDialog(`Berhasil mengimpor <b>${res.count} schedule harian</b>!`, "warning", () => {
+                          loadScheduleProduksiData();
+                      });
+                  } else {
+                      showDialog("Gagal import: " + (res ? res.message : "Error"), "warning");
+                  }
+              } catch (err) {
+                  showDialog("Koneksi gagal: " + err.message, "warning");
+              }
+          });
+      }
+
+      // --- 3. FITUR EVALUASI OPERAN SORE (HANDOVER SISA KE BESOK) ---
+      function openOperanSoreModal() {
+          const modal = document.getElementById('modal-operan-sore');
+          if (!modal) return;
+
+          const tomorrow = new Date();
+          tomorrow.setDate(tomorrow.getDate() + 1);
+          document.getElementById('operan-next-date').value = tomorrow.toISOString().slice(0, 10);
+
+          // Hitung berapa item yang masih memiliki sisa
+          const unfinishedItems = (window.rawScheduleData || []).filter(r => r.sisa > 0);
+          let totalSisaPcs = 0;
+          unfinishedItems.forEach(r => totalSisaPcs += r.sisa);
+
+          const summaryBox = document.getElementById('operan-sore-summary-box');
+          if (summaryBox) {
+              summaryBox.innerHTML = `
+                  Ditemukan <b>${unfinishedItems.length} item schedule</b> yang belum tuntas hari ini.<br>
+                  Total Qty Sisa yang akan dioper ke schedule besok: <b style="color:#d97706; font-size:14px;">${totalSisaPcs.toLocaleString('id-ID')} Pcs</b>.
+              `;
+          }
+
+          modal.style.display = 'flex';
+      }
+
+      async function executeOperanSoreSubmit() {
+          const nextDate = document.getElementById('operan-next-date')?.value;
+          if (!nextDate) return showDialog("Pilih tanggal schedule tujuan (besok)!", "warning");
+
+          const unfinishedItems = (window.rawScheduleData || []).filter(r => r.sisa > 0);
+          if (unfinishedItems.length === 0) {
+              return showDialog("Tidak ada sisa schedule yang perlu dioper. Semua target telah tuntas!", "warning");
+          }
+
+          const itemsToRollover = unfinishedItems.map(r => ({
+              noOm: r.noOm,
+              kode: r.kode,
+              namaBarang: r.namaBarang,
+              motif: r.motif,
+              qtyTarget: r.sisa,
+              tipeTarget: "Hutang Target",
+              catatan: `Operan sore dari tanggal ${r.tanggal}`
+          }));
+
+          showDialog(`Oper <b>${itemsToRollover.length} item sisa</b> ke tanggal <b>${nextDate}</b> sebagai Hutang Target?`, "confirm", async () => {
+              showQuickSuccess("Mengalihkan Beban...");
+              document.getElementById('modal-operan-sore').style.display = 'none';
+
+              try {
+                  const res = await panggilBackend('saveScheduleBatch', {
+                      tanggal: nextDate,
+                      unit: unfinishedItems[0].unit || "CV JHB 1",
+                      catatanGlobal: "Operan Sisa Sore",
+                      items: itemsToRollover,
+                      userId: window.currentUserId || "",
+                      userName: window.currentUserName || "Staff"
+                  });
+
+                  if (res && res.success) {
+                      showDialog(`Berhasil mengoper <b>${res.count} item target</b> ke schedule tanggal ${nextDate}!`, "warning", () => {
+                          loadScheduleProduksiData();
+                      });
+                  } else {
+                      showDialog("Gagal operan sore: " + (res ? res.message : "Error"), "warning");
+                  }
+              } catch (err) {
+                  showDialog("Koneksi gagal: " + err.message, "warning");
+              }
+          });
       }
     </script>
 </body>
