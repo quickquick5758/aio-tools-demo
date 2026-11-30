@@ -254,8 +254,18 @@
         #table-laporan-elem td {
             padding: 8px 11px !important;
         }
-        .btn-modern { background: #4318ff; color: #fff; border: none; border-radius: 2px; padding: 8px 16px; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.3s; }
+        .btn-modern { background: #4318ff; color: #fff; border: none; border-radius: 2px; padding: 8px 16px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.25s ease; }
         .btn-modern:hover { background: #3311db; }
+
+        /* Efek Bounce Lentur Pil Bulan Rekap Produksi */
+        .btn-rp-month {
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease !important;
+        }
+        .btn-rp-month:hover {
+            transform: translateY(-3px) scale(1.08);
+            box-shadow: 0 8px 16px -2px rgba(56, 189, 248, 0.35) !important;
+            border-color: #38bdf8 !important;
+        }
 
         .operator-tile { 
             padding: 8px 12px; border-radius: 2px; border: 1px solid #e0e5f2; 
@@ -280,30 +290,46 @@
             transform: scale(1.3);
         }
 
-        /* --- EFEK BOUNCE & GLOSSY LIVING LIGHT (SESUAI LOGIN OVERLAY) --- */
-        .card-living-glossy {
+        /* --- LIVING GLOSSY, BOUNCE & SHADOW BIRU PASTEL DI SEMUA HALAMAN --- */
+        .card-living-glossy, .stat-card, .inv-box, .om-pivot-card, #view-dashboard .card, #view-sisa-om .card, #view-tracking-sj .card {
             position: relative;
-            background: #ffffff;
-            border-radius: 4px;
-            border: 1px solid #cbd5e1;
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
             overflow: hidden;
         }
-        .card-living-glossy:hover {
-            transform: translateY(-4px) scale(1.008);
-            box-shadow: 0 16px 32px -8px rgba(67, 24, 255, 0.16);
-            border-color: #a5b4fc;
+
+        /* Efek Bounce & Pendaran Biru Pastel Saat Disorot Kursor */
+        .card-living-glossy:hover, .stat-card:hover, #view-dashboard .card:hover, #view-sisa-om .card:hover, #view-tracking-sj .card:hover {
+            transform: translateY(-4px) scale(1.006);
+            box-shadow: 0 14px 28px -4px rgba(56, 189, 248, 0.35), 0 0 0 1.5px rgba(56, 189, 248, 0.28) !important;
+            border-color: #7dd3fc !important;
         }
-        /* Garis Cahaya Mengalir di Puncak Kartu */
-        .card-living-glossy::before {
+
+        /* Garis Cahaya Hidup (Living Light Line) Mengalir di Atas Box */
+        .card-living-glossy::before, .stat-card::before, #view-dashboard .card::before, #view-sisa-om .card::before, #view-tracking-sj .card::before {
             content: '';
             position: absolute;
             top: 0; left: -100%; width: 100%; height: 3px;
-            background: linear-gradient(90deg, transparent, #4318ff, #05cd99, transparent);
-            transition: all 0.6s ease;
+            background: linear-gradient(90deg, transparent, #38bdf8, #818cf8, #34d399, transparent);
+            transition: all 0.7s ease;
+            z-index: 2;
+            pointer-events: none;
         }
-        .card-living-glossy:hover::before {
+        .card-living-glossy:hover::before, .stat-card:hover::before, #view-dashboard .card:hover::before, #view-sisa-om .card:hover::before, #view-tracking-sj .card:hover::before {
             left: 100%;
+        }
+
+        /* Kartu Baris Daftar OM: Stabil, Halus, Glow Biru Pastel Tanpa Menggeser Baris */
+        .om-group-card {
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background: #ffffff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .om-group-card:hover {
+            border-color: #38bdf8 !important;
+            box-shadow: 0 4px 16px rgba(56, 189, 248, 0.28), 0 0 0 1px rgba(56, 189, 248, 0.25) !important;
+            background-color: #fcfdfe;
         }
 
         /* Ambient Glow di Belakang Tabel (Glossy Backdrop Tanpa Mengganggu Isi Tabel) */
@@ -315,10 +341,10 @@
         .table-glow-backdrop {
             position: absolute;
             inset: -4px;
-            background: linear-gradient(-45deg, rgba(67, 24, 255, 0.15), rgba(5, 205, 153, 0.15), rgba(99, 102, 241, 0.12), rgba(244, 63, 94, 0.1));
+            background: linear-gradient(-45deg, rgba(56, 189, 248, 0.2), rgba(67, 24, 255, 0.15), rgba(5, 205, 153, 0.15), rgba(244, 63, 94, 0.1));
             background-size: 250% 250%;
             animation: livingMeshGradient 10s ease infinite;
-            filter: blur(12px);
+            filter: blur(14px);
             border-radius: 6px;
             z-index: 0;
             pointer-events: none;
@@ -1115,7 +1141,7 @@
                       </div>
                       <div class="submenu">
                           <a href="#" class="submenu-item" onclick="switchView('data-view', this)">View Data</a>
-                          <a href="#" class="submenu-item">Rekap Produksi</a>
+                          <a href="#" class="submenu-item" onclick="switchView('rekap-produksi', this)">Rekap Produksi</a>
                       </div>
                       
                       <div class="menu-item has-submenu" onclick="toggleSubmenu(this)" style="padding-left:0px; margin-top:8px;">
@@ -1185,43 +1211,64 @@
             <div class="header-title" onclick="toggleSidebar()" style="cursor: pointer; display: flex; align-items: center; gap: 12px;" title="Klik untuk buka/tutup menu">
                 <svg class="menu-trigger-icon" style="width:28px; height:28px; color:#4318ff; flex-shrink: 0;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 <div>
-                    <h2 class="font-extrabold text-secondary">Selamat datang di AiO Tools 👋</h2>
-                    <h1 class="font-extrabold text-primary" style="font-size: 18px;">CV. JASA HARAPAN BANGSA</h1>
+                    <h2 class="font-extrabold text-secondary" style="margin:0; line-height:1.2;">Selamat datang di AiO Tools 👋</h2>
                 </div>
             </div>
             
             <div class="header-actions">
-                <div class="select-wrapper">
-                    <select class="header-select" id="headerUnitSelect" onchange="filterLaporanData()">
-                        <option value="Semua Unit">Semua Unit</option>
-                        <option value="CV JHB 1">CV JHB 1</option>
-                        <option value="CV JHB 2">CV JHB 2</option>            
-                        <option value="CV JHB 5">CV JHB 5</option>
-                    </select>
-                </div>
-                
-                <div class="select-wrapper">
-                    <select class="header-select" id="roleSelect" onchange="applyRoleAccess(this.value)">
-                        <option value="Author">Author</option>
-                        <option value="Supervisor">Supervisor</option>
-                        <option value="Staff Finance">Staff Finance</option>
-                        <option value="Admin Finance">Admin Finance</option>
-                        <option value="Staff Produksi">Staff Produksi</option>
-                        <option value="Admin Produksi">Admin Produksi</option>
-                        <option value="Karu">Karu</option>
-                        <option value="Operator Produksi">Operator Produksi</option>
-                        <option value="Helper">Helper</option>
-                    </select>
+                <!-- DROPDOWN PERUSAHAAN BERLABEL (MULTI-COMPANY READY) -->
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                    <span style="font-size: 9.5px; font-weight: 800; color: #8f9bba; text-transform: uppercase; letter-spacing: 0.5px;">Perusahaan</span>
+                    <div class="select-wrapper">
+                        <select class="header-select" id="headerCompanySelect" style="min-width: 220px; height: 38px; font-weight: 800; color: #1e1b4b;" onchange="handleCompanyChange(this.value)">
+                            <option value="CV. JASA HARAPAN BANGSA" selected>CV. JASA HARAPAN BANGSA</option>
+                            <!-- Jika suatu saat bertambah perusahaan, tinggal tambahkan opsi di bawah ini -->
+                        </select>
+                    </div>
                 </div>
 
-                <div class="profile-container">
-                    <div class="profile-wrapper" onclick="toggleProfileMenu()">
-                        <img src="" alt="Profile" class="profile-img" id="profileImage">
-                        <div class="profile-info">
-                            <span class="profile-name">User Name</span>
-                            <span class="profile-role"> - | - </span>
-                        </div>
+                <!-- DROPDOWN PILIHAN UNIT BERLABEL -->
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                    <span style="font-size: 9.5px; font-weight: 800; color: #8f9bba; text-transform: uppercase; letter-spacing: 0.5px;">Pilihan Unit</span>
+                    <div class="select-wrapper">
+                        <select class="header-select" id="headerUnitSelect" style="height: 38px; font-weight: 700;" onchange="filterLaporanData()">
+                            <option value="Semua Unit">Semua Unit</option>
+                            <option value="CV JHB 1">CV JHB 1</option>
+                            <option value="CV JHB 2">CV JHB 2</option>            
+                            <option value="CV JHB 5">CV JHB 5</option>
+                        </select>
                     </div>
+                </div>
+                
+                <!-- DROPDOWN HAK AKSES BERLABEL -->
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                    <span style="font-size: 9.5px; font-weight: 800; color: #8f9bba; text-transform: uppercase; letter-spacing: 0.5px;">Hak Akses</span>
+                    <div class="select-wrapper">
+                        <select class="header-select" id="roleSelect" style="height: 38px; font-weight: 700;" onchange="applyRoleAccess(this.value)">
+                            <option value="Author">Author</option>
+                            <option value="Supervisor">Supervisor</option>
+                            <option value="Staff Finance">Staff Finance</option>
+                            <option value="Admin Finance">Admin Finance</option>
+                            <option value="Staff Produksi">Staff Produksi</option>
+                            <option value="Admin Produksi">Admin Produksi</option>
+                            <option value="Karu">Karu</option>
+                            <option value="Operator Produksi">Operator Produksi</option>
+                            <option value="Helper">Helper</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- AKUN LOGIN BERLABEL -->
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                    <span style="font-size: 9.5px; font-weight: 800; color: #8f9bba; text-transform: uppercase; letter-spacing: 0.5px;">Akun</span>
+                    <div class="profile-container">
+                        <div class="profile-wrapper" style="height: 38px;" onclick="toggleProfileMenu()">
+                            <img src="" alt="Profile" class="profile-img" id="profileImage">
+                            <div class="profile-info">
+                                <span class="profile-name">User Name</span>
+                                <span class="profile-role"> - | - </span>
+                            </div>
+                        </div>
                     
                     <div class="profile-dropdown" id="profileDropdown">
                         <a href="#" onclick="changePassword()">
@@ -1243,7 +1290,7 @@
             <!-- 1. DASHBOARD VIEW -->
             <div id="view-dashboard" class="view-section active">
                 <div class="grid-stats">
-                    <div class="card stat-card">
+                    <div class="card stat-card card-living-glossy">
                         <div class="stat-info">
                             <p class="text-muted">Total Bahan Baku Masuk</p>
                             <h3 class="text-secondary font-bold" id="stat-qty-masuk">0 <span>Pcs</span></h3>
@@ -1254,7 +1301,7 @@
                         </div>
                     </div>
 
-                    <div class="card stat-card">
+                    <div class="card stat-card card-living-glossy">
                         <div class="stat-info">
                             <p class="text-muted">Total Terproduksi</p>
                             <h3 class="text-secondary font-bold" id="stat-qty-prod">0 <span>Pcs</span></h3>
@@ -1265,7 +1312,7 @@
                         </div>
                     </div>
 
-                    <div class="card stat-card">
+                    <div class="card stat-card card-living-glossy">
                         <div class="stat-info">
                             <p class="text-muted">Total Dikirim</p>
                             <h3 class="text-secondary font-bold" id="stat-qty-kirim">0 <span>Pcs</span></h3>
@@ -1276,7 +1323,7 @@
                         </div>
                     </div>
 
-                    <div class="card card-gradient">
+                    <div class="card card-gradient card-living-glossy">
                         <div class="z-index-10">
                             <p class="font-bold">Operator Aktif</p>
                             <h3 class="font-bold" id="stat-op-total">0 <span style="font-size:14px; font-weight:400; color:#e0e5ff;">Orang</span></h3>
@@ -1530,11 +1577,11 @@
                             <input type="text" id="filter-sch-search" class="search-input" placeholder="Cari No OM / Kode / Nama Barang..." style="flex: 1; min-width: 180px;" oninput="filterScheduleTable()">
                         </div>
 
-                        <!-- TOMBOL AKSI UTAMA -->
+                        <!-- TOMBOL AKSI UTAMA (MEMBUKA FULL PAGE) -->
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                            <button class="btn-modern" style="background:#4318ff; color:#fff; display:flex; align-items:center; gap:6px; font-weight:700;" onclick="openModalScheduleByOm()">
+                            <button class="btn-modern" style="background:#4318ff; color:#fff; display:flex; align-items:center; gap:6px; font-weight:700;" onclick="switchView('buat-schedule')">
                                 <svg style="width:16px; height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
-                                + Buat Schedule (Centang OM)
+                                + Buat Schedule Harian (Full Page)
                             </button>
                             <button class="btn-modern" style="background:#10b981; color:#fff; display:flex; align-items:center; gap:6px;" onclick="triggerImportScheduleExcel()">
                                 <svg style="width:15px; height:15px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
@@ -1550,6 +1597,11 @@
                     </div>
                 </div>
 
+                <!-- BANNER NOTIFIKASI JIKA TERJADI AUTO-SCHEDULE DARI DO KARENA STAF TIDAK INPUT -->
+                <div id="banner-auto-do-info" style="display:none; margin-bottom:14px; background:#eff6ff; border:1px solid #bfdbfe; border-left:4px solid #3b82f6; border-radius:4px; padding:10px 14px; font-size:12.5px; color:#1e40af;">
+                    <span style="font-weight:800;">⚡ Informasi Schedule Otomatis:</span> Pada tanggal terpilih, staf tidak menginput schedule kerja. Sistem secara otomatis menyusun schedule berdasarkan <b>Surat Jalan (DO)</b> pengiriman barang di hari yang sama agar realisasi tetap balance.
+                </div>
+
                 <!-- TABEL SCHEDULE DENGAN GLOSSY BACKDROP DI BELAKANGNYA -->
                 <div class="table-glow-container">
                     <div class="table-glow-backdrop"></div>
@@ -1562,19 +1614,19 @@
                                     <th colspan="2">Status & Evaluasi Sore</th>
                                 </tr>
                                 <tr>
-                                    <th>Unit</th>
-                                    <th style="text-align: center;">Tipe Target</th>
-                                    <th>No OM</th>
-                                    <th>Kode Barang</th>
+                                    <th style="width:75px;">Unit</th>
+                                    <th style="width:115px; text-align: center;">Tipe Target</th>
+                                    <th style="width:145px;">No OM</th>
+                                    <th style="width:105px;">Kode Barang</th>
                                     <th>Nama Barang</th>
-                                    <th>Motif</th>
-                                    <th style="text-align: right;">Target Awal</th>
-                                    <th style="text-align: right; color:#d97706;">Operan</th>
-                                    <th style="text-align: right; font-weight:800; background:#f8fafc;">Target Akhir</th>
-                                    <th style="text-align: right; color:#05cd99;">Realisasi</th>
-                                    <th style="text-align: right; color:#ee5d50;">Sisa</th>
-                                    <th style="text-align: center;">Status</th>
-                                    <th style="text-align: center;">Aksi</th>
+                                    <th style="width:90px;">Motif</th>
+                                    <th style="width:85px; text-align: right;">Target Awal</th>
+                                    <th style="width:70px; text-align: right; color:#d97706;">Operan</th>
+                                    <th style="width:95px; text-align: right; font-weight:800; background:#f8fafc;">Target Akhir</th>
+                                    <th style="width:85px; text-align: right; color:#05cd99;">Realisasi</th>
+                                    <th style="width:80px; text-align: right; color:#ee5d50;">Sisa</th>
+                                    <th style="width:95px; text-align: center;">Status</th>
+                                    <th style="width:100px; text-align: center;">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="tbody-schedule-today">
@@ -1585,61 +1637,79 @@
                 </div>
             </div>
 
-            <!-- MODAL: PEMBUATAN SCHEDULE SISTEM CENTANG BERDASARKAN NO OM -->
-            <div id="modal-sch-om-picker" class="custom-dialog-overlay">
-                <div class="custom-dialog-box" style="max-width: 920px; text-align: left; padding: 24px; max-height: 90vh; display:flex; flex-direction:column;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f0f0f0; padding-bottom:12px; margin-bottom:14px; flex-shrink:0;">
+            <!-- HALAMAN PENUH (FULL PAGE): PEMBUATAN SCHEDULE SISTEM CENTANG NO OM -->
+            <div id="view-buat-schedule" class="view-section" style="padding-bottom: 100px;">
+                <div class="card" style="margin-bottom: 20px; transform: none !important;">
+                    <!-- Header Halaman Penuh -->
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px;">
                         <div>
-                            <h3 class="text-secondary font-bold" style="font-size:18px; margin:0;">Pembuatan Schedule (Centang No OM)</h3>
-                            <p style="font-size:12px; color:#8f9bba; margin:2px 0 0 0;">Centang No OM untuk memilih seluruh isi pesanan. Klik tanda panah untuk mengubah Qty per barang.</p>
+                            <h3 class="text-primary font-bold" style="font-size:22px; margin:0;">Pembuatan Schedule Produksi (Centang No OM)</h3>
+                            <p style="font-size:12.5px; color:#8f9bba; margin:3px 0 0 0;">Centang No OM untuk memilih seluruh pesanan pelanggan sekaligus. Jadwal berlaku 1 hari kerja untuk acuan semua shift.</p>
                         </div>
-                        <button onclick="document.getElementById('modal-sch-om-picker').style.display='none'" style="background:none; border:none; font-size:24px; cursor:pointer; color:#8f9bba;">&times;</button>
+                        <div style="display:flex; gap:10px;">
+                            <button class="btn-modern" style="background:#f4f7fe; color:#4318ff; border:1px solid #4318ff; padding:8px 16px;" onclick="switchView('schedule-hari-ini')">
+                                &larr; Kembali ke Schedule Hari Ini
+                            </button>
+                            <button class="btn-modern" style="background:#10b981; font-weight:700; padding:8px 24px;" onclick="submitScheduleByOmSelection()">
+                                Simpan Schedule Harian &rarr;
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Parameter Schedule Harian -->
-                    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:4px; padding:12px 14px; margin-bottom:14px; flex-shrink:0;">
-                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+                    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:4px; padding:14px 16px; margin-bottom:16px;">
+                        <span style="font-size:11px; font-weight:800; color:#4318ff; text-transform:uppercase; letter-spacing:0.5px; display:block; margin-bottom:10px;">Parameter Schedule Harian:</span>
+                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
                             <div class="form-group" style="margin:0;">
-                                <label style="font-size:11px; font-weight:700;">Tanggal Pengerjaan <span class="text-danger">*</span></label>
-                                <input type="date" id="sch-om-date" class="form-control" style="padding:6px 10px; font-size:12.5px;">
+                                <label style="font-size:11.5px; font-weight:700; color:#1e293b;">Tanggal Pengerjaan <span class="text-danger">*</span></label>
+                                <input type="date" id="sch-om-date" class="form-control" style="padding:8px 10px; font-size:13px;">
                             </div>
                             <div class="form-group" style="margin:0;">
-                                <label style="font-size:11px; font-weight:700;">Unit Produksi <span class="text-danger">*</span></label>
-                                <select id="sch-om-unit" class="form-control" style="padding:6px 10px; font-size:12.5px;" onchange="renderOmGroupingPicker()">
+                                <label style="font-size:11.5px; font-weight:700; color:#1e293b;">Unit Produksi <span class="text-danger">*</span></label>
+                                <select id="sch-om-unit" class="form-control" style="padding:8px 10px; font-size:13px;" onchange="renderOmGroupingPicker()">
                                     <option value="CV JHB 1">CV JHB 1</option>
                                     <option value="CV JHB 2">CV JHB 2</option>
                                     <option value="CV JHB 5">CV JHB 5</option>
                                 </select>
                             </div>
                             <div class="form-group" style="margin:0;">
-                                <label style="font-size:11px; font-weight:700;">Keterangan Batch</label>
-                                <input type="text" id="sch-om-catatan" class="form-control" placeholder="Contoh: Rencana Harian Shift 1-3..." style="padding:6px 10px; font-size:12.5px;">
+                                <label style="font-size:11.5px; font-weight:700; color:#4318ff;">Pilih Pelanggan / Supplier <span class="text-danger">*</span></label>
+                                <select id="sch-om-supplier" class="form-control" style="padding:8px 10px; font-size:13px; font-weight:700; border-color:#4318ff; background:#fff;" onchange="renderOmGroupingPicker()">
+                                    <option value="">Semua Pelanggan</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin:0;">
+                                <label style="font-size:11.5px; font-weight:700; color:#1e293b;">Keterangan Batch</label>
+                                <input type="text" id="sch-om-catatan" class="form-control" placeholder="Contoh: Rencana Harian Shift 1-3..." style="padding:8px 10px; font-size:13px;">
                             </div>
                         </div>
                     </div>
 
-                    <!-- Filter Pencarian OM -->
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-shrink:0; flex-wrap:wrap;">
-                        <input type="text" id="sch-om-search" class="search-input" placeholder="Cari No OM / Supplier / Kode Barang..." style="flex:1; min-width:240px;" oninput="renderOmGroupingPicker()">
-                        <div style="display:flex; gap:10px; align-items:center;">
-                            <label style="font-size:12px; font-weight:700; color:#4318ff; display:flex; align-items:center; gap:6px; cursor:pointer;">
+                    <!-- Toolbar Filter & Pemilihan Massal -->
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap;">
+                        <div style="position:relative; flex:1; min-width:260px;">
+                            <input type="text" id="sch-om-search" class="search-input" placeholder="Cari No OM / Supplier / Kode Barang..." style="width:100%; padding-left:36px;" oninput="renderOmGroupingPicker()">
+                            <svg style="position:absolute; left:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:#8f9bba;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </div>
+                        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                            <label style="font-size:13px; font-weight:700; color:#4318ff; display:flex; align-items:center; gap:8px; cursor:pointer; background:#f8fafc; padding:8px 14px; border-radius:4px; border:1px solid #cbd5e1;">
                                 <input type="checkbox" id="chk-select-all-om" class="chk-lg" onchange="toggleSelectAllOmCards(this)"> Centang Semua OM
                             </label>
-                            <span id="badge-sch-om-count" style="background:#e0e5ff; color:#4318ff; font-weight:800; padding:6px 12px; border-radius:2px; font-size:12px;">
-                                0 OM (0 Pcs)
+                            <span id="badge-sch-om-count" style="background:#e0e5ff; color:#4318ff; font-weight:800; padding:9px 16px; border-radius:4px; font-size:13px;">
+                                0 OM Dipilih (0 Pcs)
                             </span>
                         </div>
                     </div>
 
-                    <!-- Container Kartu-Kartu OM (Scrollable) -->
-                    <div id="sch-om-cards-container" style="flex:1; overflow-y:auto; padding-right:4px;">
+                    <!-- Daftar Kartu OM (Tampilan Luas Full Page) -->
+                    <div id="sch-om-cards-container" style="min-height:350px;">
                         <!-- Diisi otomatis oleh JavaScript -->
                     </div>
 
-                    <!-- Footer Action Modal -->
-                    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px; border-top:1px solid #f0f0f0; padding-top:12px; flex-shrink:0;">
-                        <button type="button" class="btn-modern" style="background:#f1f5f9; color:#64748b;" onclick="document.getElementById('modal-sch-om-picker').style.display='none'">Batal</button>
-                        <button type="button" class="btn-modern" style="background:#10b981; font-weight:700; padding:10px 24px;" onclick="submitScheduleByOmSelection()">
+                    <!-- Footer Tombol Simpan Bawah -->
+                    <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px; border-top:1px solid #e2e8f0; padding-top:16px;">
+                        <button type="button" class="btn-modern" style="background:#f1f5f9; color:#64748b;" onclick="switchView('schedule-hari-ini')">Batal</button>
+                        <button type="button" class="btn-modern" style="background:#10b981; font-weight:700; padding:11px 28px; font-size:14px;" onclick="submitScheduleByOmSelection()">
                             Simpan Schedule Harian &rarr;
                         </button>
                     </div>
@@ -2230,6 +2300,237 @@
               </div>
           </div>
 
+          <!-- 6a-3. VIEW REKAP PRODUKSI (MONITORING MUTASI KARTU STOK BULANAN 2026) -->
+          <div id="view-rekap-produksi" class="view-section" style="padding-bottom: 90px;">
+              
+              <!-- HEADER & NAVIGASI 12 BULAN DENGAN FILTER TAHUN & EFEK BOUNCE -->
+              <div class="card card-living-glossy" style="padding: 16px 20px; margin-bottom: 18px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+                      <div>
+                          <div style="display:flex; align-items:center; gap:8px;">
+                              <h3 class="text-primary font-bold" style="font-size:20px; margin:0;">Rekap Produksi & Mutasi Kartu Stok</h3>
+                              <span style="background:#f1f5f9; color:#64748b; font-weight:700; font-size:11px; padding:3px 8px; border-radius:3px;">Baseline SO Des 2025</span>
+                          </div>
+                          <p style="font-size:12px; color:#8f9bba; margin:3px 0 0 0;">Monitoring Mutasi Bulanan</p>
+                      </div>
+
+                      <!-- SAKLAR BASELINE: SALDO FISIK (SO) VS SALDO DATA (BUKU) -->
+                      <div style="display:flex; align-items:center; gap:8px; background:#f8fafc; padding:4px 8px; border-radius:4px; border:1px solid #cbd5e1;">
+                          <span style="font-size:11.5px; font-weight:700; color:#2b3674;">Versi:</span>
+                          <button type="button" id="btn-rp-mode-fisik" class="btn-modern" style="padding:4px 10px; font-size:11.5px; background:#4318ff; color:#fff;" onclick="setRekapProduksiBaselineMode('fisik')">
+                              Saldo Fisik (SO)
+                          </button>
+                          <button type="button" id="btn-rp-mode-data" class="btn-modern" style="padding:4px 10px; font-size:11.5px; background:transparent; color:#64748b;" onclick="setRekapProduksiBaselineMode('data')">
+                              Saldo Data (Buku)
+                          </button>
+                      </div>
+                  </div>
+
+                  <!-- BARIS PIL 12 BULAN DENGAN FILTER TAHUN DI DEPANNYA & EFEK BOUNCE -->
+                  <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; border-top:1px dashed #e2e8f0; padding-top:12px;">
+                      <!-- FILTER TAHUN SEBELUM PIL BULAN -->
+                      <div style="display:flex; align-items:center; gap:6px; background:#f8fafc; padding:2px 8px; border-radius:4px; border:1px solid #cbd5e1;">
+                          <span style="font-size:11px; font-weight:800; color:#2b3674; text-transform:uppercase;">Tahun:</span>
+                          <select id="rp-year-select" style="border:none; background:transparent; font-weight:800; color:#4318ff; font-size:12.5px; outline:none; cursor:pointer;" onchange="changeRekapProduksiYear(this.value)">
+                              <option value="2026" selected>2026</option>
+                              <option value="2025">2025</option>
+                          </select>
+                      </div>
+
+                      <div id="rp-month-pills-container" style="display:flex; gap:6px; flex-wrap:wrap; flex:1;">
+                          <button type="button" class="btn-rp-month" data-month="01" onclick="selectRekapProduksiMonth('01', this)" style="padding:6px 13px; font-size:12px; font-weight:700; border-radius:4px; cursor:pointer;">Januari</button>
+                          <button type="button" class="btn-rp-month" data-month="02" onclick="selectRekapProduksiMonth('02', this)" style="padding:6px 13px; font-size:12px; font-weight:700; border-radius:4px; cursor:pointer;">Februari</button>
+                          <button type="button" class="btn-rp-month" data-month="03" onclick="selectRekapProduksiMonth('03', this)" style="padding:6px 13px; font-size:12px; font-weight:700; border-radius:4px; cursor:pointer;">Maret</button>
+                          <button type="button" class="btn-rp-month" data-month="04" onclick="selectRekapProduksiMonth('04', this)" style="padding:6px 13px; font-size:12px; font-weight:700; border-radius:4px; cursor:pointer;">April</button>
+                          <button type="button" class="btn-rp-month" data-month="05" onclick="selectRekapProduksiMonth('05', this)" style="padding:6px 13px; font-size:12px; font-weight:700; border-radius:4px; cursor:pointer;">Mei</button>
+                          <button type="button" class="btn-rp-month" data-month="06" onclick="selectRekapProduksiMonth('06', this)" style="padding:6px 13px; font-size:12px; font-weight:700; border-radius:4px; cursor:pointer;">Juni</button>
+                          <button type="button" class="btn-rp-month" data-month="07" onclick="selectRekapProduksiMonth('07', this)" style="padding:6px 13px; font-size:12px; font-weight:700; border-radius:4px; cursor:pointer;">Juli</button>
+                          <button type="button" class="btn-rp-month" data-month="08" onclick="selectRekapProduksiMonth('08', this)" style="padding:6px 13px; font-size:12px; font-weight:700; border-radius:4px; cursor:pointer;">Agustus</button>
+                          <button type="button" class="btn-rp-month" data-month="09" onclick="selectRekapProduksiMonth('09', this)" style="padding:6px 13px; font-size:12px; font-weight:700; border-radius:4px; cursor:pointer;">September</button>
+                          <button type="button" class="btn-rp-month" data-month="10" onclick="selectRekapProduksiMonth('10', this)" style="padding:6px 13px; font-size:12px; font-weight:700; border-radius:4px; cursor:pointer;">Oktober</button>
+                          <button type="button" class="btn-rp-month" data-month="11" onclick="selectRekapProduksiMonth('11', this)" style="padding:6px 13px; font-size:12px; font-weight:700; border-radius:4px; cursor:pointer;">November</button>
+                          <button type="button" class="btn-rp-month" data-month="12" onclick="selectRekapProduksiMonth('12', this)" style="padding:6px 13px; font-size:12px; font-weight:700; border-radius:4px; cursor:pointer;">Desember</button>
+                          <button type="button" class="btn-rp-month" data-month="all" onclick="selectRekapProduksiMonth('all', this)" style="padding:6px 15px; font-size:12px; font-weight:800; border-radius:4px; cursor:pointer;">Rekap 1 Tahun (YTD)</button>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- 5 KARTU STATISTIK LIVING GLOSSY: TEKS BESAR ADALAH PCS, TEKS KECIL ADALAH RUPIAH (TANPA + / -) -->
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px;">
+                  <div class="card-living-glossy" style="padding: 14px 16px; border-top: 3.5px solid #4318ff;">
+                      <span style="font-size: 11px; color: #4318ff; font-weight: 800; text-transform: uppercase;">Saldo Awal</span>
+                      <h3 id="rp-stat-awal-pcs" style="font-size: 24px; color: #1e1b4b; font-weight: 800; margin: 4px 0;">0 <span style="font-size:13px; font-weight:500; color:#8f9bba;">Pcs</span></h3>
+                      <span id="rp-stat-awal-rp" style="font-size: 12px; color: #64748b; font-weight: 700;">Rp 0</span>
+                  </div>
+
+                  <div class="card-living-glossy" style="padding: 14px 16px; border-top: 3.5px solid #0284c7;">
+                      <span style="font-size: 11px; color: #0284c7; font-weight: 800; text-transform: uppercase;">Masuk</span>
+                      <h3 id="rp-stat-masuk-pcs" style="font-size: 24px; color: #0284c7; font-weight: 800; margin: 4px 0;">0 <span style="font-size:13px; font-weight:500; color:#8f9bba;">Pcs</span></h3>
+                      <span id="rp-stat-masuk-rp" style="font-size: 12px; color: #0284c7; font-weight: 700;">Rp 0</span>
+                  </div>
+
+                  <div class="card-living-glossy" style="padding: 14px 16px; border-top: 3.5px solid #dc2626;">
+                      <span style="font-size: 11px; color: #b91c1c; font-weight: 800; text-transform: uppercase;">Retur</span>
+                      <h3 id="rp-stat-retur-pcs" style="font-size: 24px; color: #b91c1c; font-weight: 800; margin: 4px 0;">0 <span style="font-size:13px; font-weight:500; color:#8f9bba;">Pcs</span></h3>
+                      <span id="rp-stat-retur-rp" style="font-size: 12px; color: #b91c1c; font-weight: 700;">Rp 0</span>
+                  </div>
+
+                  <div class="card-living-glossy" style="padding: 14px 16px; border-top: 3.5px solid #ea580c;">
+                      <span style="font-size: 11px; color: #ea580c; font-weight: 800; text-transform: uppercase;">Keluar</span>
+                      <h3 id="rp-stat-keluar-pcs" style="font-size: 24px; color: #ea580c; font-weight: 800; margin: 4px 0;">0 <span style="font-size:13px; font-weight:500; color:#8f9bba;">Pcs</span></h3>
+                      <span id="rp-stat-keluar-rp" style="font-size: 12px; color: #ea580c; font-weight: 700;">Rp 0</span>
+                  </div>
+
+                  <div class="card-living-glossy" style="padding: 14px 16px; border-top: 3.5px solid #05cd99;">
+                      <span style="font-size: 11px; color: #047857; font-weight: 800; text-transform: uppercase;">Saldo Akhir</span>
+                      <h3 id="rp-stat-akhir-pcs" style="font-size: 24px; color: #05cd99; font-weight: 800; margin: 4px 0;">0 <span style="font-size:13px; font-weight:500; color:#8f9bba;">Pcs</span></h3>
+                      <span id="rp-stat-akhir-rp" style="font-size: 12px; color: #05cd99; font-weight: 700;">Rp 0</span>
+                  </div>
+              </div>
+
+              <!-- CONTROLS & FILTER BAR: DILENGKAPI CHECKBOX KUSTOM TAMPILKAN PCS & RUPIAH -->
+              <div class="card card-living-glossy" style="padding: 16px; margin-bottom: 20px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; flex:1;">
+                          <select id="filter-rp-unit" class="search-input" style="width: 140px;" onchange="filterRekapProduksiMutasi()">
+                              <option value="">Semua Unit</option>
+                              <option value="CV JHB 1">CV JHB 1</option>
+                              <option value="CV JHB 2">CV JHB 2</option>
+                              <option value="CV JHB 5">CV JHB 5</option>
+                          </select>
+                          <select id="filter-rp-supplier" class="search-input" style="width: 200px;" onchange="filterRekapProduksiMutasi()">
+                              <option value="">Semua Supplier</option>
+                          </select>
+                          <div style="position:relative; flex:1; min-width:200px;">
+                              <input type="text" id="filter-rp-search" class="search-input" placeholder="Ketik Kode / Nama Barang / Motif..." style="width:100%; padding-left:36px;" oninput="filterRekapProduksiMutasi()">
+                              <svg style="position:absolute; left:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:#8f9bba;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                          </div>
+                          
+                          <!-- CHECKBOX CUSTOM TAMPILAN SESUAI PERMINTAAN USER -->
+                          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                              <label style="cursor:pointer; font-size:12px; font-weight:700; color:#2b3674; display:flex; align-items:center; gap:6px; background:#f8fafc; padding:8px 12px; border-radius:2px; border:1px solid #cbd5e1; white-space:nowrap;">
+                                  <input type="checkbox" id="chk-rp-show-pcs" class="chk-lg" checked onchange="toggleRekapProduksiColumns()"> Tampilkan Pcs
+                              </label>
+                              <label style="cursor:pointer; font-size:12px; font-weight:700; color:#2b3674; display:flex; align-items:center; gap:6px; background:#f8fafc; padding:8px 12px; border-radius:2px; border:1px solid #cbd5e1; white-space:nowrap;">
+                                  <input type="checkbox" id="chk-rp-show-rp" class="chk-lg" checked onchange="toggleRekapProduksiColumns()"> Tampilkan Nilai (Rp)
+                              </label>
+                              <label style="cursor:pointer; font-size:12px; font-weight:700; color:#2b3674; display:flex; align-items:center; gap:6px; background:#f8fafc; padding:8px 12px; border-radius:2px; border:1px solid #cbd5e1; white-space:nowrap;">
+                                  <input type="checkbox" id="chk-rp-ada-saldo" class="chk-lg" onchange="filterRekapProduksiMutasi()"> Hanya Ada Aktivitas
+                              </label>
+                          </div>
+                      </div>
+
+                      <div style="display:flex; gap:8px;">
+                          <button class="btn-modern" style="background:#10b981; color:#fff; display:flex; align-items:center; gap:6px;" onclick="exportRekapProduksiToExcel()">
+                              <svg style="width:14px; height:14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                              Export Excel Mutasi
+                          </button>
+                          <button class="btn-modern" style="background:#f4f7fe; color:#4318ff; border:1px solid #4318ff;" onclick="loadRekapProduksiMutasiData()">
+                              Refresh Database
+                          </button>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- TABEL MUTASI REKAP PRODUKSI DENGAN AMBIENT GLOW BACKDROP -->
+              <div class="table-glow-container">
+                  <div class="table-glow-backdrop"></div>
+                  <div class="table-container">
+                      <table class="table-thin" id="table-rekap-produksi">
+                          <thead>
+                              <tr class="header-group">
+                                  <th colspan="6">Identitas Barang & Supplier</th>
+                                  <th colspan="2" style="background:#f1f5f9; color:#4318ff;">Saldo Awal</th>
+                                  <th colspan="2" style="background:#f0fdf4; color:#0284c7;">Masuk</th>
+                                  <th colspan="2" style="background:#fef2f2; color:#b91c1c;">Retur</th>
+                                  <th colspan="2" style="background:#fff7ed; color:#ea580c;">Keluar</th>
+                                  <th colspan="2" style="background:#f0fdfa; color:#05cd99;">Saldo Akhir</th>
+                                  <th rowspan="2" style="vertical-align:middle; text-align:center;">Buku Besar</th>
+                              </tr>
+                              <tr>
+                                  <th onclick="sortRekapProduksiBy('unit')" style="cursor:pointer;">Unit <span class="sort-icon">▲▼</span></th>
+                                  <th onclick="sortRekapProduksiBy('kode')" style="cursor:pointer;">Kode <span class="sort-icon">▲▼</span></th>
+                                  <th onclick="sortRekapProduksiBy('nama')" style="cursor:pointer;">Nama Barang <span class="sort-icon">▲▼</span></th>
+                                  <th onclick="sortRekapProduksiBy('kategori')" style="cursor:pointer;">Kategori <span class="sort-icon">▲▼</span></th>
+                                  <th onclick="sortRekapProduksiBy('motif')" style="cursor:pointer;">Motif <span class="sort-icon">▲▼</span></th>
+                                  <th onclick="sortRekapProduksiBy('supplier')" style="cursor:pointer;">Supplier <span class="sort-icon">▲▼</span></th>
+                                  <th onclick="sortRekapProduksiBy('qAwal')" style="text-align:right; cursor:pointer;" class="col-rp-pcs">Pcs <span class="sort-icon">▲▼</span></th>
+                                  <th onclick="sortRekapProduksiBy('rpAwal')" style="text-align:right; cursor:pointer;" class="col-rp-price">Nilai (Rp) <span class="sort-icon">▲▼</span></th>
+                                  <th onclick="sortRekapProduksiBy('qMasuk')" style="text-align:right; cursor:pointer;" class="col-rp-pcs">Pcs <span class="sort-icon">▲▼</span></th>
+                                  <th onclick="sortRekapProduksiBy('rpMasuk')" style="text-align:right; cursor:pointer;" class="col-rp-price">Nilai (Rp) <span class="sort-icon">▲▼</span></th>
+                                  <th onclick="sortRekapProduksiBy('qRetur')" style="text-align:right; cursor:pointer;" class="col-rp-pcs">Pcs <span class="sort-icon">▲▼</span></th>
+                                  <th onclick="sortRekapProduksiBy('rpRetur')" style="text-align:right; cursor:pointer;" class="col-rp-price">Nilai (Rp) <span class="sort-icon">▲▼</span></th>
+                                  <th onclick="sortRekapProduksiBy('qKeluar')" style="text-align:right; cursor:pointer;" class="col-rp-pcs">Pcs <span class="sort-icon">▲▼</span></th>
+                                  <th onclick="sortRekapProduksiBy('rpKeluar')" style="text-align:right; cursor:pointer;" class="col-rp-price">Nilai (Rp) <span class="sort-icon">▲▼</span></th>
+                                  <th onclick="sortRekapProduksiBy('qAkhir')" style="text-align:right; cursor:pointer;" class="col-rp-pcs">Pcs <span class="sort-icon">▲▼</span></th>
+                                  <th onclick="sortRekapProduksiBy('rpAkhir')" style="text-align:right; cursor:pointer;" class="col-rp-price">Nilai (Rp) <span class="sort-icon">▲▼</span></th>
+                              </tr>
+                          </thead>
+                          <tbody id="tbody-rekap-produksi">
+                              <tr><td colspan="17" style="text-align:center; padding:25px; color:#8f9bba;">Memuat mutasi rekap produksi...</td></tr>
+                          </tbody>
+                          <tfoot id="tfoot-rekap-produksi"></tfoot>
+                      </table>
+                  </div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:15px; flex-wrap:wrap; gap:10px;">
+                  <div>
+                      <span style="font-size:13px; color:#8f9bba; font-weight:700;">Tampilkan: </span>
+                      <select id="limit-rekap-produksi" class="search-input" style="width:85px; padding:4px;" onchange="renderRekapProduksiTable(tableStates.rekapProduksi.data, 1)">
+                          <option value="15">15</option>
+                          <option value="25">25</option>
+                          <option value="50">50</option>
+                          <option value="all">Semua</option>
+                      </select>
+                  </div>
+                  <div id="pagination-rekap-produksi" style="display:flex; gap:5px;"></div>
+              </div>
+          </div>
+
+          <!-- MODAL: BUKU BESAR RIWAYAT KARTU STOK REKAP PRODUKSI -->
+          <div id="modal-rp-ledger" class="custom-dialog-overlay">
+              <div class="custom-dialog-box" style="max-width: 920px; text-align:left; padding:22px; max-height:85vh; display:flex; flex-direction:column;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:12px; flex-shrink:0;">
+                      <h3 class="text-secondary font-bold" style="font-size:18px; margin:0; color:#4318ff;">Buku Besar Arus Mutasi Barang</h3>
+                      <button onclick="document.getElementById('modal-rp-ledger').style.display='none'" style="background:none; border:none; font-size:24px; cursor:pointer; color:#8f9bba;">&times;</button>
+                  </div>
+
+                  <!-- KOTAK INFORMASI HEADER LENGKAP: NAMA BARANG, KODE, SUPPLIER, & SALDO AWAL (TANPA RUPIAH) -->
+                  <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:4px; padding:12px 14px; margin-bottom:12px; display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px; flex-shrink:0;">
+                      <div><span style="font-size:11px; color:#8f9bba; text-transform:uppercase; font-weight:700;">Nama Barang:</span> <div id="rp-ledger-nama" style="color:#1e1b4b; font-size:13px; font-weight:800;">-</div></div>
+                      <div><span style="font-size:11px; color:#8f9bba; text-transform:uppercase; font-weight:700;">Kode & Motif:</span> <div id="rp-ledger-kode" style="color:#4318ff; font-size:13px; font-weight:800;">-</div></div>
+                      <div><span style="font-size:11px; color:#8f9bba; text-transform:uppercase; font-weight:700;">Supplier:</span> <div id="rp-ledger-sup" style="color:#2b3674; font-size:13px; font-weight:700;">-</div></div>
+                      <div><span style="font-size:11px; color:#8f9bba; text-transform:uppercase; font-weight:700;">Saldo Awal (Baseline):</span> <div id="rp-ledger-saldo-awal" style="color:#05cd99; font-size:14px; font-weight:800;">0 Pcs</div></div>
+                  </div>
+
+                  <!-- TABEL BUKU BESAR DILENGKAPI KOLOM SALDO AWAL (ARUS PERPUTARAN TRANSPARAN) -->
+                  <div class="table-container" style="flex:1; max-height:50vh; overflow-y:auto;">
+                      <table class="table-thin" id="table-rp-ledger-detail">
+                          <thead>
+                              <tr>
+                                  <th style="width:95px; text-align:center;">Tanggal</th>
+                                  <th>Tipe Transaksi</th>
+                                  <th>Referensi Dokumen</th>
+                                  <th style="text-align:right; color:#4318ff; background:#f8fafc;">Saldo Awal</th>
+                                  <th style="text-align:right; color:#0284c7;">Masuk (+)</th>
+                                  <th style="text-align:right; color:#b91c1c;">Retur (-)</th>
+                                  <th style="text-align:right; color:#ea580c;">Keluar (-)</th>
+                                  <th style="text-align:right; font-weight:800; color:#05cd99; background:#f0fdfa;">Saldo Akhir</th>
+                              </tr>
+                          </thead>
+                          <tbody id="tbody-rp-ledger-detail">
+                              <tr><td colspan="8" style="text-align:center; padding:20px; color:#8f9bba;">Memuat mutasi...</td></tr>
+                          </tbody>
+                      </table>
+                  </div>
+
+                  <div style="display:flex; justify-content:flex-end; margin-top:14px; border-top:1px solid #f0f0f0; padding-top:10px; flex-shrink:0;">
+                      <button type="button" class="btn-modern" style="background:#4318ff; padding:8px 20px;" onclick="document.getElementById('modal-rp-ledger').style.display='none'">Tutup Kartu Stok</button>
+                  </div>
+              </div>
+          </div>
+
             <!-- 6b. BUKU PENGECEKAN BBK GLOBAL -->
             <div id="view-buku-pengecekan" class="view-section">
               <div class="card">
@@ -2451,27 +2752,27 @@
                         </label>
                     </div>
 
-                    <!-- TABEL DETAIL GROUP D (16 KOLOM TERMASUK TGL TERIMA OM, TGL REALISASI & UMUR STOK) -->
+                    <!-- TABEL DETAIL GROUP D (DILENGKAPI FITUR SORTIR KLIK HEADER ▲▼) -->
                     <div class="table-container">
                         <table class="table-thin" id="table-rincian-om">
                             <thead>
                                 <tr>
-                                    <th>Unit</th>
-                                    <th>No OM</th>
-                                    <th>Tgl OM</th>
-                                    <th>Tgl Terima OM</th>
-                                    <th>Kode</th>
-                                    <th>Nama Barang</th>
-                                    <th>Kategori</th>
-                                    <th>Motif</th>
-                                    <th>Supplier</th>
-                                    <th style="text-align: right;">QTY Pesanan</th>
-                                    <th style="text-align: right;">QTY Realisasi</th>
-                                    <th style="text-align: right;">QTY Retur</th>
-                                    <th style="text-align: right;">QTY Sisa</th>
-                                    <th style="text-align: center;">Status</th>
-                                    <th>Tgl Realisasi</th>
-                                    <th style="text-align: center;">Umur Stok</th>
+                                    <th onclick="sortTable('table-rincian-om', 0, 'rincianOm', renderRincianOmTable)" style="cursor:pointer;">Unit <span class="sort-icon">▲▼</span></th>
+                                    <th onclick="sortTable('table-rincian-om', 1, 'rincianOm', renderRincianOmTable)" style="cursor:pointer;">No OM <span class="sort-icon">▲▼</span></th>
+                                    <th onclick="sortTable('table-rincian-om', 2, 'rincianOm', renderRincianOmTable)" style="cursor:pointer;">Tgl OM <span class="sort-icon">▲▼</span></th>
+                                    <th onclick="sortTable('table-rincian-om', 3, 'rincianOm', renderRincianOmTable)" style="cursor:pointer;">Tgl Terima OM <span class="sort-icon">▲▼</span></th>
+                                    <th onclick="sortTable('table-rincian-om', 4, 'rincianOm', renderRincianOmTable)" style="cursor:pointer;">Kode <span class="sort-icon">▲▼</span></th>
+                                    <th onclick="sortTable('table-rincian-om', 5, 'rincianOm', renderRincianOmTable)" style="cursor:pointer;">Nama Barang <span class="sort-icon">▲▼</span></th>
+                                    <th onclick="sortTable('table-rincian-om', 6, 'rincianOm', renderRincianOmTable)" style="cursor:pointer;">Kategori <span class="sort-icon">▲▼</span></th>
+                                    <th onclick="sortTable('table-rincian-om', 7, 'rincianOm', renderRincianOmTable)" style="cursor:pointer;">Motif <span class="sort-icon">▲▼</span></th>
+                                    <th onclick="sortTable('table-rincian-om', 8, 'rincianOm', renderRincianOmTable)" style="cursor:pointer;">Supplier <span class="sort-icon">▲▼</span></th>
+                                    <th onclick="sortTable('table-rincian-om', 9, 'rincianOm', renderRincianOmTable)" style="text-align: right; cursor:pointer;">QTY Pesanan <span class="sort-icon">▲▼</span></th>
+                                    <th onclick="sortTable('table-rincian-om', 10, 'rincianOm', renderRincianOmTable)" style="text-align: right; cursor:pointer;">QTY Realisasi <span class="sort-icon">▲▼</span></th>
+                                    <th onclick="sortTable('table-rincian-om', 11, 'rincianOm', renderRincianOmTable)" style="text-align: right; cursor:pointer;">QTY Retur <span class="sort-icon">▲▼</span></th>
+                                    <th onclick="sortTable('table-rincian-om', 12, 'rincianOm', renderRincianOmTable)" style="text-align: right; cursor:pointer;">QTY Sisa <span class="sort-icon">▲▼</span></th>
+                                    <th onclick="sortTable('table-rincian-om', 13, 'rincianOm', renderRincianOmTable)" style="text-align: center; cursor:pointer;">Status <span class="sort-icon">▲▼</span></th>
+                                    <th onclick="sortTable('table-rincian-om', 14, 'rincianOm', renderRincianOmTable)" style="cursor:pointer;">Tgl Realisasi <span class="sort-icon">▲▼</span></th>
+                                    <th onclick="sortTable('table-rincian-om', 15, 'rincianOm', renderRincianOmTable)" style="text-align: center; cursor:pointer;">Umur Stok <span class="sort-icon">▲▼</span></th>
                                     <th style="text-align: left; min-width: 190px;">Detail</th>
                                 </tr>
                             </thead>
@@ -3086,7 +3387,7 @@
 
     <script>
         // 1. MASUKKAN URL TERBARU HASIL DEPLOY LANGKAH 1 KE DALAM TANDA KUTIP DI BAWAH INI:
-        const GAS_URL = "https://script.google.com/macros/s/AKfycbziYA_E0rTwwjrOXHi9DWWbf5lk6-eeY_9E7DP1p2dCvqKnsY9OlwyMcRJ7JGu1N9WErg/exec";         
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbzusH0jDcOmGx2gEaKj4jVRzBaWpAidSj00LcZIF-yq5RVbY3kmNo8c82pbLLIBDThDLA/exec";         
 
         // 2. HELPER: Parser Nominal Desimal Aman (Presisi Angka Murni)
         function parseNominalFrontend(val) {
@@ -3166,6 +3467,14 @@
             }
         }
 
+        // --- HANDLER MULTI-PERUSAHAAN (READY FOR SCALE) ---
+        window.currentCompany = "CV. JASA HARAPAN BANGSA";
+        function handleCompanyChange(companyName) {
+            window.currentCompany = companyName;
+            console.log("🏢 Perusahaan aktif dialihkan ke:", companyName);
+            if (typeof filterLaporanData === 'function') filterLaporanData();
+        }
+
         window.currentUserRole = "";
         window.currentUserUnit = "";
         window.currentUserName = "";
@@ -3213,7 +3522,8 @@
             sisaOm: { data: [], currentPage: 1, limit: 15 },
             trackingSj: { data: [], currentPage: 1, limit: 15 },
             posisiBarang: { data: [], currentPage: 1, limit: 15 },
-            rincianOm: { data: [], currentPage: 1, limit: 15 }
+            rincianOm: { data: [], currentPage: 1, limit: 15 },
+            rekapProduksi: { data: [], currentPage: 1, limit: 15 }
         };
 
         function renderPaginationButtons(stateKey, containerId, renderFunc) {
@@ -3910,6 +4220,10 @@
                     if(document.getElementById('filter-posisi-search')) document.getElementById('filter-posisi-search').value = '';
                     loadPosisiBarangData();
                 }
+                if(viewName === 'rekap-produksi') {
+                    if(document.getElementById('filter-rp-search')) document.getElementById('filter-rp-search').value = '';
+                    loadRekapProduksiMutasiData();
+                }
                 if(viewName === 'sisa-om') {
                     // Pastikan filter tanggal di Sisa OM sudah terisi default
                     const now = new Date();
@@ -3930,6 +4244,9 @@
                     if (!window.rawSisaOmData || window.rawSisaOmData.length === 0) {
                         loadSisaOmData();
                     }
+                }
+                if(viewName === 'buat-schedule') {
+                    initBuatScheduleFullPage();
                 }
                 if(viewName === 'tracking-sj') {
                     if(document.getElementById('filter-trackingsj-search')) document.getElementById('filter-trackingsj-search').value = '';
@@ -6236,7 +6553,34 @@
                 return matchUnit && matchDate && matchShift && matchKaru && matchKw;
             });
 
+            let hasAutoDoOnDate = false;
+            // SINKRONISASI REAL-TIME: Ambil data realisasi aktual dari Buku Laporan OM & Pengiriman
+            const actualOmRows = (window.rawSisaOmData || []).slice(1);
+
             filtered.forEach(it => {
+                const cleanNoOm = String(it.noOm || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+                const cleanKode = String(it.kode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+                // Cari kecocokan di Buku Laporan OM untuk mendapatkan Qty Realisasi terkini
+                const matchOM = actualOmRows.find(r => {
+                    const rOm = String(r[1] || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+                    const rKode = String(r[4] || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+                    return rOm === cleanNoOm && rKode === cleanKode;
+                });
+
+                if (matchOM) {
+                    const realActual = parseFloat(String(matchOM[10] || 0).replace(/[^0-9.-]/g, '')) || 0;
+                    if (realActual > 0) {
+                        it.realisasiPrd = Math.max(it.realisasiPrd, realActual);
+                        it.sisa = Math.max(0, it.targetAkhir - it.realisasiPrd);
+                        if (it.sisa === 0) {
+                            it.status = "Selesai";
+                        } else {
+                            it.status = "In Progress";
+                        }
+                    }
+                }
+
                 const isDebt = it.tipeTarget.toLowerCase().includes('hutang') || (dateStr !== '' && it.tanggal < dateStr && it.sisa > 0);
                 if (isDebt) {
                     hutangPcs += it.sisa;
@@ -6246,7 +6590,17 @@
                 realPcs += it.realisasiPrd;
                 sisaPcs += it.sisa;
                 operanPcs += it.operanKeluar;
+
+                if (it.tipeTarget.includes('Auto DO') && it.tanggal === dateStr) {
+                    hasAutoDoOnDate = true;
+                }
             });
+
+            // Tampilkan banner peringatan ramah jika schedule hari ini terisi otomatis dari DO
+            const bannerAuto = document.getElementById('banner-auto-do-info');
+            if (bannerAuto) {
+                bannerAuto.style.display = hasAutoDoOnDate ? 'block' : 'none';
+            }
 
             document.getElementById('stat-sch-target-baru').innerHTML = `${Number(targetBaruPcs).toLocaleString('id-ID')} <span style="font-size:13px; color:#8f9bba;">Pcs</span>`;
             document.getElementById('stat-sch-hutang').innerHTML = `${Number(hutangPcs).toLocaleString('id-ID')} <span style="font-size:13px; color:#8f9bba;">Pcs</span>`;
@@ -6261,6 +6615,7 @@
             renderScheduleTodayTable(filtered);
         }
 
+        // RENDER PERSIS 13 KOLOM SESUAI THEAD (BEBAS DARI GESER KOLOM)
         function renderScheduleTodayTable(data) {
             const tbody = document.getElementById('tbody-schedule-today');
             const dateStr = document.getElementById('filter-sch-date')?.value || '';
@@ -6271,7 +6626,7 @@
             const isStaffOrHigher = ['author', 'supervisor', 'staff produksi', 'admin produksi'].includes(roleLower);
 
             if (data.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="15" style="text-align:center; padding:25px; color:#8f9bba;">Tidak ada data schedule yang cocok.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="13" style="text-align:center; padding:25px; color:#8f9bba;">Tidak ada data schedule yang cocok.</td></tr>';
                 return;
             }
 
@@ -6296,33 +6651,36 @@
                 let badgeTipeTarget = `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:2px; background:#e0e5ff; color:#4318ff; border:1px solid #c7d2fe;">✨ New Target</span>`;
                 if (isDebt) {
                     badgeTipeTarget = `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:2px; background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5;" title="Schedule tgl ${row.tanggal}">⏳ Hutang (${row.tanggal.slice(5)})</span>`;
-                } else if (row.tipeTarget.toLowerCase().includes('operan')) {
+                } else if (row.tipeTarget.toLowerCase().includes('operan') || row.tipeTarget.toLowerCase().includes('limpahan')) {
                     badgeTipeTarget = `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:2px; background:#fef3c7; color:#b45309; border:1px solid #fde68a;">⇄ Limpahan</span>`;
+                } else if (row.tipeTarget.toLowerCase().includes('auto do')) {
+                    badgeTipeTarget = `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:2px; background:#dcfce7; color:#15803d; border:1px solid #86efac;">⚡ Auto DO</span>`;
                 }
 
                 let statusBadgeBg = '#f1f5f9', statusColor = '#64748b';
                 if (row.status.includes('Selesai')) { statusBadgeBg = '#ebfcf6'; statusColor = '#05cd99'; }
                 else if (row.status.includes('Dioper') || row.status.includes('Operan')) { statusBadgeBg = '#fef3c7'; statusColor = '#b45309'; }
+                else if (row.status.includes('In Progress')) { statusBadgeBg = '#fef3c7'; statusColor = '#d97706'; }
                 else if (row.status === 'Open') { statusBadgeBg = '#e0e5ff'; statusColor = '#4318ff'; }
 
                 let btnActionHtml = '<span style="color:#cbd5e1;">-</span>';
                 if (isStaffOrHigher && row.sisa > 0) {
                     btnActionHtml = `
-                        <button class="btn-modern" style="padding: 4px 8px; font-size: 11px; background: #fff; color: #d97706; border: 1px solid #fde68a;" onclick="openHandoverModal(${row.rowIdx}, '${row.karu}', '${row.shift}', '${row.kode} - ${row.namaBarang}', ${row.sisa})">
+                        <button class="btn-modern" style="padding: 4px 8px; font-size: 11px; background: #fff; color: #d97706; border: 1px solid #fde68a;" onclick="openHandoverModal(${row.rowIdx}, '${row.karu || 'All Karu'}', '${row.shift || 'Semua Shift'}', '${row.kode} - ${row.namaBarang}', ${row.sisa})">
                             ⇄ Oper Beban
                         </button>
                     `;
                 }
 
+                // TEPAT 13 KOLOM SESUAI THEAD:
+                // 1.Unit, 2.Tipe Target, 3.No OM, 4.Kode, 5.Nama Barang, 6.Motif, 7.Target Awal, 8.Operan, 9.Target Akhir, 10.Realisasi, 11.Sisa, 12.Status, 13.Aksi
                 tr.innerHTML = `
                     <td>${row.unit}</td>
-                    <td><span style="font-size:11px; font-weight:700; padding:2px 6px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:2px; color:#2b3674;">${row.shift}</span></td>
                     <td style="text-align:center;">${badgeTipeTarget}</td>
                     <td style="font-weight:700; color:#4318ff;">${row.noOm}</td>
                     <td style="font-weight:700;">${row.kode}</td>
                     <td>${row.namaBarang}</td>
                     <td>${row.motif || '-'}</td>
-                    <td style="font-weight:800; color:#1e1b4b; background:#fafbfc;">${row.karu}</td>
                     <td style="text-align:right;">${row.targetAwal.toLocaleString('id-ID')}</td>
                     <td style="text-align:right;">${badgeOperan}</td>
                     <td style="text-align:right; font-weight:800; background:#f8fafc; color:#2b3674;">${row.targetAkhir.toLocaleString('id-ID')}</td>
@@ -11865,23 +12223,17 @@
       window.omGroupCache = [];
       window.importScheduleDraftRows = [];
 
-      // --- 1. MODAL PEMBUATAN SCHEDULE SISTEM CENTANG OM ---
-      async function openModalScheduleByOm() {
-          const modal = document.getElementById('modal-sch-om-picker');
-          if (!modal) return;
-
-          // Default tanggal: besok (jika dibuat sore hari) atau hari ini
+      // --- 1. INISIALISASI HALAMAN PENUH PEMBUATAN SCHEDULE (FULL PAGE) ---
+      async function initBuatScheduleFullPage() {
           const now = new Date();
           const tomorrow = new Date(now);
           if (now.getHours() >= 14) tomorrow.setDate(now.getDate() + 1);
           
           const tglInp = document.getElementById('sch-om-date');
-          if (tglInp) tglInp.value = tomorrow.toISOString().slice(0, 10);
-
-          modal.style.display = 'flex';
+          if (tglInp && !tglInp.value) tglInp.value = tomorrow.toISOString().slice(0, 10);
 
           const container = document.getElementById('sch-om-cards-container');
-          if (container) container.innerHTML = '<p style="text-align:center; padding:30px; color:#4318ff; font-weight:700;">Menyiapkan daftar Sisa OM...</p>';
+          if (container) container.innerHTML = '<p style="text-align:center; padding:50px; color:#4318ff; font-weight:700;">Menyiapkan daftar Order Makloon per Pelanggan...</p>';
 
           if (!window.rawSisaOmData || window.rawSisaOmData.length <= 1) {
               try {
@@ -11894,10 +12246,23 @@
           }
 
           buildOmGroupsData();
+
+          // Isi Dropdown Pelanggan / Supplier
+          const supSelect = document.getElementById('sch-om-supplier');
+          if (supSelect) {
+              const curSup = supSelect.value;
+              const allSups = [...new Set(window.omGroupCache.map(g => g.supplier).filter(Boolean))].sort();
+              supSelect.innerHTML = '<option value="">Semua Pelanggan</option>';
+              allSups.forEach(s => {
+                  supSelect.innerHTML += `<option value="${s}">${s}</option>`;
+              });
+              supSelect.value = curSup;
+          }
+
           renderOmGroupingPicker();
       }
 
-      // Kelompokkan Sisa OM berdasarkan No OM
+      // Kelompokkan Sisa OM dengan KUNCI KOMPOSIT UNIK: Supplier + No OM + Unit (Mencegah Tertukar Barang Antar Pelanggan)
       function buildOmGroupsData() {
           const actualRows = (window.rawSisaOmData || []).slice(1);
           const omMap = new Map();
@@ -11909,10 +12274,14 @@
 
               const noOm = String(r[1] || '').trim();
               const unit = String(r[0] || '').trim();
-              const supplier = String(r[8] || '-').trim();
+              const supplier = String(r[8] || 'Tanpa Supplier').trim();
 
-              if (!omMap.has(noOm)) {
-                  omMap.set(noOm, {
+              // KUNCI UNIK MUTLAK: Pelanggan + No OM + Unit agar barang pelanggan lain tidak pernah menyatu
+              const groupKey = `${supplier.toUpperCase()}___${noOm.toUpperCase()}___${unit.toUpperCase()}`;
+
+              if (!omMap.has(groupKey)) {
+                  omMap.set(groupKey, {
+                      key: groupKey,
                       noOm: noOm,
                       unit: unit,
                       supplier: supplier,
@@ -11922,12 +12291,13 @@
                   });
               }
 
-              const group = omMap.get(noOm);
+              const group = omMap.get(groupKey);
               group.totalSisa += qSisa;
               group.items.push({
                   kode: String(r[4] || '').trim(),
                   namaBarang: String(r[5] || '').trim(),
                   motif: String(r[7] || '-').trim(),
+                  supplier: supplier,
                   sisaQty: qSisa,
                   targetQty: qSisa, // Default ke sisa penuh
                   selected: false
@@ -11942,11 +12312,13 @@
           if (!container) return;
 
           const unitFilter = (document.getElementById('sch-om-unit')?.value || '').toLowerCase().replace(/^cv\s*/i, '');
+          const supplierFilter = (document.getElementById('sch-om-supplier')?.value || '').toLowerCase().trim();
           const searchVal = (document.getElementById('sch-om-search')?.value || '').toLowerCase().trim();
           const keywords = searchVal.split(/\s+/).filter(Boolean);
 
           const filtered = (window.omGroupCache || []).filter(group => {
               if (unitFilter && !group.unit.toLowerCase().includes(unitFilter)) return false;
+              if (supplierFilter && group.supplier.toLowerCase() !== supplierFilter) return false;
 
               if (keywords.length > 0) {
                   const matchOm = keywords.every(kw => group.noOm.toLowerCase().includes(kw) || group.supplier.toLowerCase().includes(kw));
@@ -12155,7 +12527,6 @@
 
           showDialog(`Konfirmasi simpan <b>${selectedItems.length} item schedule</b> untuk 1 hari kerja (<b>${tgl}</b>) di <b>${unit}</b>?`, "confirm", async () => {
               showQuickSuccess("Menyimpan Schedule...");
-              document.getElementById('modal-sch-om-picker').style.display = 'none';
 
               try {
                   const res = await panggilBackend('saveScheduleBatch', {
@@ -12169,7 +12540,7 @@
 
                   if (res && res.success) {
                       showDialog(`Berhasil membuat <b>${res.count} schedule kerja</b> untuk 1 hari penuh!`, "warning", () => {
-                          loadScheduleProduksiData();
+                          switchView('schedule-hari-ini');
                       });
                   } else {
                       showDialog("Gagal menyimpan schedule: " + (res ? res.message : "Error"), "warning");
@@ -12194,6 +12565,55 @@
       }
 
       function triggerImportScheduleExcel() {
+          // Dialog Pilihan: Download Template Terlebih Dahulu ATAU Langsung Pilih File
+          const dialog = document.getElementById('custom-dialog');
+          const title = document.getElementById('dialog-title');
+          const msg = document.getElementById('dialog-message');
+          const actions = document.getElementById('dialog-actions');
+          const icon = document.getElementById('dialog-icon');
+
+          title.textContent = 'Import Schedule Produksi (Excel)';
+          title.style.color = '#10b981';
+          icon.innerHTML = `<svg style="width:48px;height:48px;color:#10b981;margin:0 auto;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>`;
+          
+          msg.innerHTML = `
+              Silakan pilih tindakan. Anda dapat <b>mengunduh format template Excel</b> terlebih dahulu agar format kolom sesuai, atau langsung memilih file jika data sudah siap.
+          `;
+
+          actions.innerHTML = '';
+
+          const btnBatal = document.createElement('button');
+          btnBatal.className = 'btn-modern';
+          btnBatal.style.background = '#f1f5f9';
+          btnBatal.style.color = '#64748b';
+          btnBatal.textContent = 'Batal';
+          btnBatal.onclick = () => { dialog.style.display = 'none'; };
+
+          const btnDownload = document.createElement('button');
+          btnDownload.className = 'btn-modern';
+          btnDownload.style.background = '#0284c7';
+          btnDownload.textContent = '📥 Unduh Template';
+          btnDownload.onclick = () => {
+              downloadTemplateSchedule();
+          };
+
+          const btnUpload = document.createElement('button');
+          btnUpload.className = 'btn-modern';
+          btnUpload.style.background = '#10b981';
+          btnUpload.textContent = '📂 Pilih File Excel';
+          btnUpload.onclick = () => {
+              dialog.style.display = 'none';
+              executeSelectScheduleFile();
+          };
+
+          actions.appendChild(btnBatal);
+          actions.appendChild(btnDownload);
+          actions.appendChild(btnUpload);
+
+          dialog.style.display = 'flex';
+      }
+
+      function executeSelectScheduleFile() {
           const input = document.createElement('input');
           input.type = 'file';
           input.accept = '.xlsx, .xls, .csv';
@@ -12427,6 +12847,805 @@
               }
           });
       }
+
+      // =========================================================================
+      // MESIN REKAP PRODUKSI: MUTASI KARTU STOK 2026 (ESTAFET SO + OM + PENGIRIMAN)
+      // =========================================================================
+      window.rekapMutasi2026RawData = null;
+      // Otomatis deteksi bulan berjalan saat ini (01 s/d 12)
+      window.currentRpMonth = String(new Date().getMonth() + 1).padStart(2, '0');
+      window.currentRpBaselineMode = 'fisik'; // 'fisik' (Col G) atau 'data' (Col H)
+      window.calculatedRekapProduksiCards = [];
+
+      async function loadRekapProduksiMutasiData() {
+          const tbody = document.getElementById('tbody-rekap-produksi');
+          if (tbody) tbody.innerHTML = '<tr><td colspan="17" style="text-align:center; padding:25px; color:#4318ff; font-weight:700;">Mengambil data SO Des 2025, Buku OM, dan Pengiriman...</td></tr>';
+
+          // Set default ke bulan kalender saat ini jika belum dipilih manual
+          if (!window.currentRpMonth) {
+              window.currentRpMonth = String(new Date().getMonth() + 1).padStart(2, '0');
+          }
+
+          // Buat pilihan tahun otomatis & dinamis (siap otomatis untuk 2027, 2028, dst)
+          populateRekapProduksiYears();
+
+          // Highlight hanya pil bulan berjalan
+          highlightSelectedRpMonthPill(window.currentRpMonth);
+
+          try {
+              const [resMutasi, masterData] = await Promise.all([
+                  panggilBackend('getMutasiBulanan2026Data', {}),
+                  ensureMasterBarangLoaded()
+              ]);
+
+              if (resMutasi && resMutasi.success) {
+                  window.rekapMutasi2026RawData = resMutasi;
+                  
+                  highlightSelectedRpMonthPill(window.currentRpMonth);
+                  computeYearlyEstafetRekapProduksi2026();
+              } else {
+                  if (tbody) tbody.innerHTML = `<tr><td colspan="17" style="text-align:center; color:#ee5d50; padding:25px;">Gagal memuat: ${resMutasi ? resMutasi.message : 'Error server'}</td></tr>`;
+              }
+          } catch (err) {
+              if (tbody) tbody.innerHTML = `<tr><td colspan="17" style="text-align:center; color:#ee5d50; padding:25px;">Koneksi error: ${err.message}</td></tr>`;
+          }
+      }
+
+      function highlightSelectedRpMonthPill(monthStr) {
+          document.querySelectorAll('.btn-rp-month').forEach(btn => {
+              if (btn.dataset.month === monthStr) {
+                  // Tombol yang Terpilih (Biru Solid Aktif)
+                  btn.style.setProperty('background', '#4318ff', 'important');
+                  btn.style.setProperty('color', '#ffffff', 'important');
+                  btn.style.setProperty('border', '1px solid #4318ff', 'important');
+                  btn.style.setProperty('box-shadow', '0 4px 12px rgba(67, 24, 255, 0.28)', 'important');
+              } else {
+                  // Tombol Lainnya (Abu-abu Terang Netral)
+                  btn.style.setProperty('background', '#f8fafc', 'important');
+                  btn.style.setProperty('color', '#64748b', 'important');
+                  btn.style.setProperty('border', '1px solid #cbd5e1', 'important');
+                  btn.style.setProperty('box-shadow', 'none', 'important');
+              }
+          });
+      }
+
+      function selectRekapProduksiMonth(monthStr, btnEl) {
+          window.currentRpMonth = monthStr;
+          highlightSelectedRpMonthPill(monthStr);
+          filterRekapProduksiMutasi();
+      }
+
+      function setRekapProduksiBaselineMode(mode) {
+          window.currentRpBaselineMode = mode;
+          const btnFisik = document.getElementById('btn-rp-mode-fisik');
+          const btnData = document.getElementById('btn-rp-mode-data');
+          if (mode === 'fisik') {
+              if(btnFisik) { btnFisik.style.background = '#4318ff'; btnFisik.style.color = '#fff'; }
+              if(btnData) { btnData.style.background = 'transparent'; btnData.style.color = '#64748b'; }
+          } else {
+              if(btnFisik) { btnFisik.style.background = 'transparent'; btnFisik.style.color = '#64748b'; }
+              if(btnData) { btnData.style.background = '#4318ff'; btnData.style.color = '#fff'; }
+          }
+          computeYearlyEstafetRekapProduksi2026();
+      }
+
+      // MESIN KALKULASI ESTAFET 12 BULAN (DARI FILE TRANSAKSI BERSIH)
+      function computeYearlyEstafetRekapProduksi2026() {
+          if (!window.rekapMutasi2026RawData) return;
+
+          const raw = window.rekapMutasi2026RawData;
+          const baseline = raw.baseline || [];
+          const transList = raw.transList || [];
+
+          // Kamus Harga Satuan HJJ dari Master Barang
+          const priceMap = new Map();
+          (window.allMasterBarang || []).forEach(mb => {
+              if (!Array.isArray(mb)) return;
+              const kd = String(mb[0] || '').trim().toUpperCase();
+              const mtf = String(mb[3] || '-').trim().toUpperCase();
+              const rawHjj = parseNominalFrontend(mb[10]);
+              priceMap.set(`${kd}__${mtf}`, rawHjj);
+              if (!priceMap.has(kd)) priceMap.set(kd, rawHjj);
+          });
+
+          // Cek Status Saklar Multi-Link Antar-Unit
+          const isMultiLinkOn = document.getElementById('chk-rp-multilink')?.checked ?? true;
+
+          const getItemKey = (u, kd, mtf) => {
+              if (isMultiLinkOn) return `ALL_UNIT|${kd.toUpperCase()}|${mtf.toUpperCase()}`;
+              return `${u.toUpperCase()}|${kd.toUpperCase()}|${mtf.toUpperCase()}`;
+          };
+
+          const itemMap = new Map();
+
+          // 1. Masukkan Baseline SO Des 2025
+          baseline.forEach(b => {
+              const key = getItemKey(b.unit, b.kode, b.motif);
+              if (!itemMap.has(key)) {
+                  itemMap.set(key, {
+                      unit: isMultiLinkOn ? "Multi-Unit (Linked)" : b.unit,
+                      kode: b.kode,
+                      nama: b.nama,
+                      kategori: b.kategori,
+                      motif: b.motif,
+                      supplier: b.supplier,
+                      soFisik: b.soFisik,
+                      soData: b.soData,
+                      hjj: priceMap.get(`${b.kode}__${b.motif}`) || priceMap.get(b.kode) || 0
+                  });
+              } else if (isMultiLinkOn) {
+                  const existing = itemMap.get(key);
+                  existing.soFisik += b.soFisik;
+                  existing.soData += b.soData;
+              }
+          });
+
+          // 2. Tambahkan Kode Baru dari Sheet Detail_Transaksi (jika barang baru belum ada di SO, Saldo Awal = 0)
+          transList.forEach(t => {
+              const key = getItemKey(t.unit, t.kode, t.motif);
+              if (!itemMap.has(key)) {
+                  itemMap.set(key, {
+                      unit: isMultiLinkOn ? "Multi-Unit (Linked)" : t.unit,
+                      kode: t.kode,
+                      nama: t.nama,
+                      kategori: t.kategori,
+                      motif: t.motif,
+                      supplier: t.supplier,
+                      soFisik: 0,
+                      soData: 0,
+                      hjj: priceMap.get(`${t.kode}__${t.motif}`) || priceMap.get(t.kode) || 0
+                  });
+              }
+          });
+
+          // Kelompokkan Transaksi Per Bulan (01 s/d 12)
+          const monthlyTrans = {};
+          for (let m = 1; m <= 12; m++) {
+              const mm = String(m).padStart(2, '0');
+              monthlyTrans[mm] = new Map();
+          }
+
+          const currentYear = document.getElementById('rp-year-select')?.value || '2026';
+          const yearPrefix = `${currentYear}-`;
+
+          transList.forEach(t => {
+              if (t.tanggal && t.tanggal.startsWith(yearPrefix)) {
+                  const mm = t.tanggal.slice(5, 7);
+                  if (monthlyTrans[mm]) {
+                      const key = getItemKey(t.unit, t.kode, t.motif);
+                      if (!monthlyTrans[mm].has(key)) {
+                          monthlyTrans[mm].set(key, { masuk: 0, retur: 0, keluar: 0 });
+                      }
+                      const m = monthlyTrans[mm].get(key);
+                      m.masuk += t.qtyMasuk;
+                      m.keluar += t.qtyKeluar;
+                      m.retur += t.qtyRetur;
+                  }
+              }
+          });
+
+          // HITUNG ESTAFET BULAN KE BULAN
+          const allCalculated = [];
+          const isFisik = (window.currentRpBaselineMode === 'fisik');
+
+          itemMap.forEach((info, key) => {
+              let currentRunningBalance = isFisik ? info.soFisik : info.soData;
+              const monthsData = {};
+
+              let ytdMasuk = 0, ytdRetur = 0, ytdKeluar = 0;
+              const initialAwalYTD = currentRunningBalance;
+
+              for (let m = 1; m <= 12; m++) {
+                  const mm = String(m).padStart(2, '0');
+                  const t = monthlyTrans[mm].get(key) || { masuk: 0, retur: 0, keluar: 0 };
+                  
+                  const awalBulan = currentRunningBalance;
+                  const masukBulan = t.masuk;
+                  const returBulan = t.retur;
+                  const keluarBulan = t.keluar;
+
+                  // FORMULA: Saldo Akhir = Saldo Awal + Masuk - Retur - Keluar
+                  const akhirBulan = awalBulan + masukBulan - returBulan - keluarBulan;
+
+                  monthsData[mm] = {
+                      qAwal: awalBulan,
+                      qMasuk: masukBulan,
+                      qRetur: returBulan,
+                      qKeluar: keluarBulan,
+                      qAkhir: akhirBulan
+                  };
+
+                  ytdMasuk += masukBulan;
+                  ytdRetur += returBulan;
+                  ytdKeluar += keluarBulan;
+
+                  // Estafet: Saldo akhir bulan ini menjadi saldo awal bulan depan
+                  currentRunningBalance = akhirBulan;
+              }
+
+              // Data YTD 1 Tahun
+              monthsData['all'] = {
+                  qAwal: initialAwalYTD,
+                  qMasuk: ytdMasuk,
+                  qRetur: ytdRetur,
+                  qKeluar: ytdKeluar,
+                  qAkhir: currentRunningBalance
+              };
+
+              allCalculated.push({
+                  unit: info.unit,
+                  kode: info.kode,
+                  nama: info.nama,
+                  kategori: info.kategori,
+                  motif: info.motif,
+                  supplier: info.supplier,
+                  hjj: info.hjj,
+                  months: monthsData
+              });
+          });
+
+          window.calculatedRekapProduksiCards = allCalculated;
+
+          // Isi Dropdown Filter Supplier
+          const supSelect = document.getElementById('filter-rp-supplier');
+          if (supSelect) {
+              const cur = supSelect.value;
+              const suppliers = [...new Set(allCalculated.map(r => r.supplier).filter(Boolean))].sort();
+              supSelect.innerHTML = '<option value="">Semua Supplier</option>';
+              suppliers.forEach(s => { supSelect.innerHTML += `<option value="${s}">${s}</option>`; });
+              supSelect.value = cur;
+          }
+
+          filterRekapProduksiMutasi();
+      }
+
+      function filterRekapProduksiMutasi() {
+          if (!window.calculatedRekapProduksiCards) return;
+
+          const selectedMonth = window.currentRpMonth || '01';
+          const unit = (document.getElementById('filter-rp-unit')?.value || '').toLowerCase().replace(/^cv\s*/i, '');
+          const supplier = (document.getElementById('filter-rp-supplier')?.value || '').toLowerCase().trim();
+          const onlyActive = document.getElementById('chk-rp-ada-saldo')?.checked || false;
+          const searchVal = (document.getElementById('filter-rp-search')?.value || '').toLowerCase().trim();
+          const keywords = searchVal.split(/\s+/).filter(Boolean);
+
+          let totAwalRp = 0, totAwalPcs = 0;
+          let totMasukRp = 0, totMasukPcs = 0;
+          let totReturRp = 0, totReturPcs = 0;
+          let totKeluarRp = 0, totKeluarPcs = 0;
+          let totAkhirRp = 0, totAkhirPcs = 0;
+
+          const filtered = window.calculatedRekapProduksiCards.filter(item => {
+              const matchUnit = unit === '' || item.unit.toLowerCase().includes(unit);
+              const matchSup = supplier === '' || item.supplier.toLowerCase() === supplier;
+
+              const mData = item.months[selectedMonth] || { qAwal: 0, qMasuk: 0, qRetur: 0, qKeluar: 0, qAkhir: 0 };
+
+              let matchStock = true;
+              if (onlyActive) {
+                  matchStock = (mData.qAwal !== 0 || mData.qMasuk !== 0 || mData.qRetur !== 0 || mData.qKeluar !== 0 || mData.qAkhir !== 0);
+              }
+
+              const matchSearch = keywords.length === 0 || keywords.every(kw => 
+                  item.kode.toLowerCase().includes(kw) || 
+                  item.nama.toLowerCase().includes(kw) || 
+                  item.motif.toLowerCase().includes(kw) || 
+                  item.supplier.toLowerCase().includes(kw)
+              );
+
+              return matchUnit && matchSup && matchStock && matchSearch;
+          });
+
+          // Akumulasi Box Stat
+          filtered.forEach(it => {
+              const mData = it.months[selectedMonth] || { qAwal: 0, qMasuk: 0, qRetur: 0, qKeluar: 0, qAkhir: 0 };
+              const unitPrice = it.hjj || 0;
+
+              totAwalPcs += mData.qAwal;
+              totAwalRp += (mData.qAwal * unitPrice);
+
+              totMasukPcs += mData.qMasuk;
+              totMasukRp += (mData.qMasuk * unitPrice);
+
+              totReturPcs += mData.qRetur;
+              totReturRp += (mData.qRetur * unitPrice);
+
+              totKeluarPcs += mData.qKeluar;
+              totKeluarRp += (mData.qKeluar * unitPrice);
+
+              totAkhirPcs += mData.qAkhir;
+              totAkhirRp += (mData.qAkhir * unitPrice);
+          });
+
+          // Teks Besar adalah Pcs, Teks Kecil adalah Nilai Rupiah, Tanpa Tanda + dan -
+          document.getElementById('rp-stat-awal-pcs').innerHTML = `${Number(totAwalPcs).toLocaleString('id-ID')} <span style="font-size:13px; font-weight:500; color:#8f9bba;">Pcs</span>`;
+          document.getElementById('rp-stat-awal-rp').textContent = `Rp ${Math.round(totAwalRp).toLocaleString('id-ID')}`;
+
+          document.getElementById('rp-stat-masuk-pcs').innerHTML = `${Number(totMasukPcs).toLocaleString('id-ID')} <span style="font-size:13px; font-weight:500; color:#8f9bba;">Pcs</span>`;
+          document.getElementById('rp-stat-masuk-rp').textContent = `Rp ${Math.round(totMasukRp).toLocaleString('id-ID')}`;
+
+          document.getElementById('rp-stat-retur-pcs').innerHTML = `${Number(totReturPcs).toLocaleString('id-ID')} <span style="font-size:13px; font-weight:500; color:#8f9bba;">Pcs</span>`;
+          document.getElementById('rp-stat-retur-rp').textContent = `Rp ${Math.round(totReturRp).toLocaleString('id-ID')}`;
+
+          document.getElementById('rp-stat-keluar-pcs').innerHTML = `${Number(totKeluarPcs).toLocaleString('id-ID')} <span style="font-size:13px; font-weight:500; color:#8f9bba;">Pcs</span>`;
+          document.getElementById('rp-stat-keluar-rp').textContent = `Rp ${Math.round(totKeluarRp).toLocaleString('id-ID')}`;
+
+          document.getElementById('rp-stat-akhir-pcs').innerHTML = `${Number(totAkhirPcs).toLocaleString('id-ID')} <span style="font-size:13px; font-weight:500; color:#8f9bba;">Pcs</span>`;
+          document.getElementById('rp-stat-akhir-rp').textContent = `Rp ${Math.round(totAkhirRp).toLocaleString('id-ID')}`;
+
+          renderRekapProduksiTable(filtered, 1);
+      }
+
+      function renderRekapProduksiTable(dataArray, page = 1) {
+          tableStates.rekapProduksi.data = dataArray || [];
+          tableStates.rekapProduksi.currentPage = page;
+
+          const limitEl = document.getElementById('limit-rekap-produksi');
+          const limitVal = limitEl ? limitEl.value : 15;
+          tableStates.rekapProduksi.limit = limitVal === 'all' ? tableStates.rekapProduksi.data.length : parseInt(limitVal, 10);
+
+          const tbody = document.getElementById('tbody-rekap-produksi');
+          const tfoot = document.getElementById('tfoot-rekap-produksi');
+          if (!tbody) return;
+
+          tbody.innerHTML = '';
+          if (tfoot) tfoot.innerHTML = '';
+
+          const role = (window.currentUserRole || "").toLowerCase().trim();
+          const canViewPrice = ALLOWED_ROLES.includes(role);
+
+          document.querySelectorAll('#table-rekap-produksi .col-rp-price').forEach(el => {
+              el.style.display = canViewPrice ? 'table-cell' : 'none';
+          });
+
+          if (tableStates.rekapProduksi.data.length === 0) {
+              tbody.innerHTML = '<tr><td colspan="17" style="text-align:center; padding:25px; color:#8f9bba;">Tidak ada data mutasi yang cocok.</td></tr>';
+              renderPaginationButtons('rekapProduksi', 'pagination-rekap-produksi', renderRekapProduksiTable);
+              return;
+          }
+
+          let start = (tableStates.rekapProduksi.currentPage - 1) * tableStates.rekapProduksi.limit;
+          let end = start + tableStates.rekapProduksi.limit;
+          let paginatedData = tableStates.rekapProduksi.data.slice(start, end);
+
+          const selectedMonth = window.currentRpMonth || '01';
+
+          paginatedData.forEach(item => {
+              const tr = document.createElement('tr');
+              const mData = item.months[selectedMonth] || { qAwal: 0, qMasuk: 0, qRetur: 0, qKeluar: 0, qAkhir: 0 };
+              const unitPrice = item.hjj || 0;
+
+              const rpAwal = mData.qAwal * unitPrice;
+              const rpMasuk = mData.qMasuk * unitPrice;
+              const rpRetur = mData.qRetur * unitPrice;
+              const rpKeluar = mData.qKeluar * unitPrice;
+              const rpAkhir = mData.qAkhir * unitPrice;
+
+              const cellRpAwal = canViewPrice ? `<td style="text-align:right;" class="col-rp-price">Rp ${Math.round(rpAwal).toLocaleString('id-ID')}</td>` : '';
+              const cellRpMasuk = canViewPrice ? `<td style="text-align:right; font-weight:700; color:#0284c7;" class="col-rp-price">Rp ${Math.round(rpMasuk).toLocaleString('id-ID')}</td>` : '';
+              const cellRpRetur = canViewPrice ? `<td style="text-align:right; font-weight:700; color:#b91c1c;" class="col-rp-price">Rp ${Math.round(rpRetur).toLocaleString('id-ID')}</td>` : '';
+              const cellRpKeluar = canViewPrice ? `<td style="text-align:right; font-weight:700; color:#ea580c;" class="col-rp-price">Rp ${Math.round(rpKeluar).toLocaleString('id-ID')}</td>` : '';
+              const cellRpAkhir = canViewPrice ? `<td style="text-align:right; font-weight:800; color:#05cd99; background:#f0fdfa;" class="col-rp-price">Rp ${Math.round(rpAkhir).toLocaleString('id-ID')}</td>` : '';
+
+              tr.innerHTML = `
+                  <td>${item.unit}</td>
+                  <td style="font-weight:700; color:#4318ff;">${item.kode}</td>
+                  <td>${item.nama}</td>
+                  <td>${item.kategori}</td>
+                  <td>${item.motif}</td>
+                  <td style="font-size:12px; color:#64748b;">${item.supplier}</td>
+                  
+                  <td style="text-align:right; font-weight:700;" class="col-rp-pcs">${mData.qAwal.toLocaleString('id-ID')}</td>
+                  ${cellRpAwal}
+                  
+                  <td style="text-align:right; font-weight:700; color:#0284c7;" class="col-rp-pcs">${mData.qMasuk.toLocaleString('id-ID')}</td>
+                  ${cellRpMasuk}
+
+                  <td style="text-align:right; font-weight:700; color:#b91c1c;" class="col-rp-pcs">${mData.qRetur.toLocaleString('id-ID')}</td>
+                  ${cellRpRetur}
+                  
+                  <td style="text-align:right; font-weight:700; color:#ea580c;" class="col-rp-pcs">${mData.qKeluar.toLocaleString('id-ID')}</td>
+                  ${cellRpKeluar}
+                  
+                  <td style="text-align:right; font-weight:800; color:#05cd99; background:#f8fafc;" class="col-rp-pcs">${mData.qAkhir.toLocaleString('id-ID')}</td>
+                  ${cellRpAkhir}
+                  
+                  <td style="text-align:center;">
+                      <button class="btn-modern" style="padding:4px 8px; font-size:11px; background:#e0e5ff; color:#4318ff;" onclick="openRekapProduksiLedger('${item.kode}', '${item.motif}', '${item.nama.replace(/'/g, "\\'")}', '${item.supplier.replace(/'/g, "\\'")}', ${item.hjj || 0}, '${item.unit}')">
+                          📖 Buku Besar
+                      </button>
+                  </td>
+              `;
+              tbody.appendChild(tr);
+          });
+
+          // FOOTER TOTAL VALUASI BULAN TERPILIH
+          if (tfoot && tableStates.rekapProduksi.data.length > 0) {
+              let sumQAwal = 0, sumRpAwal = 0;
+              let sumQMasuk = 0, sumRpMasuk = 0;
+              let sumQRetur = 0, sumRpRetur = 0;
+              let sumQKeluar = 0, sumRpKeluar = 0;
+              let sumQAkhir = 0, sumRpAkhir = 0;
+
+              tableStates.rekapProduksi.data.forEach(it => {
+                  const mData = it.months[selectedMonth] || { qAwal: 0, qMasuk: 0, qRetur: 0, qKeluar: 0, qAkhir: 0 };
+                  const unitPrice = it.hjj || 0;
+
+                  sumQAwal += mData.qAwal;
+                  sumRpAwal += (mData.qAwal * unitPrice);
+
+                  sumQMasuk += mData.qMasuk;
+                  sumRpMasuk += (mData.qMasuk * unitPrice);
+
+                  sumQRetur += mData.qRetur;
+                  sumRpRetur += (mData.qRetur * unitPrice);
+
+                  sumQKeluar += mData.qKeluar;
+                  sumRpKeluar += (mData.qKeluar * unitPrice);
+
+                  sumQAkhir += mData.qAkhir;
+                  sumRpAkhir += (mData.qAkhir * unitPrice);
+              });
+
+              const fRpAwal = canViewPrice ? `<td style="text-align:right; padding:8px 10px;" class="col-rp-price">Rp ${Math.round(sumRpAwal).toLocaleString('id-ID')}</td>` : '';
+              const fRpMasuk = canViewPrice ? `<td style="text-align:right; padding:8px 10px; color:#0284c7;" class="col-rp-price">Rp ${Math.round(sumRpMasuk).toLocaleString('id-ID')}</td>` : '';
+              const fRpRetur = canViewPrice ? `<td style="text-align:right; padding:8px 10px; color:#b91c1c;" class="col-rp-price">Rp ${Math.round(sumRpRetur).toLocaleString('id-ID')}</td>` : '';
+              const fRpKeluar = canViewPrice ? `<td style="text-align:right; padding:8px 10px; color:#ea580c;" class="col-rp-price">Rp ${Math.round(sumRpKeluar).toLocaleString('id-ID')}</td>` : '';
+              const fRpAkhir = canViewPrice ? `<td style="text-align:right; padding:8px 10px; color:#05cd99;" class="col-rp-price">Rp ${Math.round(sumRpAkhir).toLocaleString('id-ID')}</td>` : '';
+
+              tfoot.innerHTML = `
+                  <tr>
+                      <td colspan="6" style="padding:10px 12px; text-align:right; font-weight:800; color:#2b3674; font-size:12.5px;">TOTAL VALUASI :</td>
+                      <td style="text-align:right; padding:8px 10px; font-weight:800;" class="col-rp-pcs">${sumQAwal.toLocaleString('id-ID')}</td>
+                      ${fRpAwal}
+                      <td style="text-align:right; padding:8px 10px; font-weight:800; color:#0284c7;" class="col-rp-pcs">${sumQMasuk.toLocaleString('id-ID')}</td>
+                      ${fRpMasuk}
+                      <td style="text-align:right; padding:8px 10px; font-weight:800; color:#b91c1c;" class="col-rp-pcs">${sumQRetur.toLocaleString('id-ID')}</td>
+                      ${fRpRetur}
+                      <td style="text-align:right; padding:8px 10px; font-weight:800; color:#ea580c;" class="col-rp-pcs">${sumQKeluar.toLocaleString('id-ID')}</td>
+                      ${fRpKeluar}
+                      <td style="text-align:right; padding:8px 10px; font-weight:800; color:#05cd99;" class="col-rp-pcs">${sumQAkhir.toLocaleString('id-ID')}</td>
+                      ${fRpAkhir}
+                      <td></td>
+                  </tr>
+              `;
+          }
+
+          renderPaginationButtons('rekapProduksi', 'pagination-rekap-produksi', renderRekapProduksiTable);
+          
+          // Terapkan pilihan checkbox tampilkan Pcs & Rp
+          toggleRekapProduksiColumns();
+      }
+
+      // FUNGSI CUSTOM USER: TAMPILKAN PCS & RUPIAH SESUAI CHECKBOX
+      function toggleRekapProduksiColumns() {
+          const showPcs = document.getElementById('chk-rp-show-pcs')?.checked ?? true;
+          const showRp = document.getElementById('chk-rp-show-rp')?.checked ?? true;
+
+          const role = (window.currentUserRole || "").toLowerCase().trim();
+          const canViewPrice = ALLOWED_ROLES.includes(role);
+
+          // Sembunyikan atau tampilkan kolom Pcs
+          document.querySelectorAll('#table-rekap-produksi .col-rp-pcs, #table-rekap-produksi th:nth-child(7), #table-rekap-produksi th:nth-child(9), #table-rekap-produksi th:nth-child(11), #table-rekap-produksi th:nth-child(13), #table-rekap-produksi th:nth-child(15)').forEach(el => {
+              el.style.display = showPcs ? 'table-cell' : 'none';
+          });
+
+          // Sembunyikan atau tampilkan kolom Rupiah
+          document.querySelectorAll('#table-rekap-produksi .col-rp-price').forEach(el => {
+              el.style.display = (showRp && canViewPrice) ? 'table-cell' : 'none';
+          });
+
+          // Sesuaikan Colspan Header Group
+          let colSpanVal = 0;
+          if (showPcs) colSpanVal++;
+          if (showRp && canViewPrice) colSpanVal++;
+
+          document.querySelectorAll('#table-rekap-produksi thead tr.header-group th').forEach((th, idx) => {
+              if (idx >= 1 && idx <= 5) {
+                  th.colSpan = colSpanVal;
+                  th.style.display = colSpanVal === 0 ? 'none' : 'table-cell';
+              }
+          });
+
+          // Sesuaikan juga teks di 5 Card Box Atas
+          document.querySelectorAll('#rp-stat-awal-pcs, #rp-stat-masuk-pcs, #rp-stat-retur-pcs, #rp-stat-keluar-pcs, #rp-stat-akhir-pcs').forEach(el => {
+              el.style.display = showPcs ? 'block' : 'none';
+          });
+          document.querySelectorAll('#rp-stat-awal-rp, #rp-stat-masuk-rp, #rp-stat-retur-rp, #rp-stat-keluar-rp, #rp-stat-akhir-rp').forEach(el => {
+              el.style.display = (showRp && canViewPrice) ? 'block' : 'none';
+          });
+      }
+
+      // FUNGSI POPULATE TAHUN OTOMATIS (TIDAK PERLU GANTI KODE DI 2027)
+      function populateRekapProduksiYears() {
+          const yearSelect = document.getElementById('rp-year-select');
+          if (!yearSelect) return;
+
+          const currentYear = new Date().getFullYear();
+          const startYear = 2025; // Titik awal data SO
+          const endYear = Math.max(currentYear + 1, 2027); // Otomatis sediakan hingga tahun depan
+
+          const selectedVal = yearSelect.value || String(currentYear);
+          yearSelect.innerHTML = '';
+
+          for (let y = endYear; y >= startYear; y--) {
+              yearSelect.innerHTML += `<option value="${y}" ${String(y) === selectedVal ? 'selected' : ''}>${y}</option>`;
+          }
+      }
+
+      function changeRekapProduksiYear(selectedYear) {
+          if (selectedYear !== '2026') {
+              showDialog(`Data mutasi tahun ${selectedYear} belum tersedia di database. Saat ini sistem menampilkan data aktif tahun 2026.`, "warning", () => {
+                  document.getElementById('rp-year-select').value = '2026';
+              });
+              return;
+          }
+          filterRekapProduksiMutasi();
+      }
+
+      // FUNGSI SORTIR TABEL REKAP PRODUKSI
+      window.rekapSortDirection = {};
+      function sortRekapProduksiBy(fieldKey) {
+          if (!tableStates.rekapProduksi.data || tableStates.rekapProduksi.data.length === 0) return;
+          const currentDir = window.rekapSortDirection[fieldKey] || 'asc';
+          const isAsc = (currentDir === 'asc');
+          const selectedMonth = window.currentRpMonth || '01';
+
+          tableStates.rekapProduksi.data.sort((a, b) => {
+              const mA = a.months[selectedMonth] || { qAwal: 0, qMasuk: 0, qRetur: 0, qKeluar: 0, qAkhir: 0 };
+              const mB = b.months[selectedMonth] || { qAwal: 0, qMasuk: 0, qRetur: 0, qKeluar: 0, qAkhir: 0 };
+
+              let valA = a[fieldKey] !== undefined ? a[fieldKey] : (mA[fieldKey] !== undefined ? mA[fieldKey] : 0);
+              let valB = b[fieldKey] !== undefined ? b[fieldKey] : (mB[fieldKey] !== undefined ? mB[fieldKey] : 0);
+
+              // Valuasi Rupiah sorting
+              if (fieldKey === 'rpAwal') { valA = mA.qAwal * (a.hjj || 0); valB = mB.qAwal * (b.hjj || 0); }
+              if (fieldKey === 'rpMasuk') { valA = mA.qMasuk * (a.hjj || 0); valB = mB.qMasuk * (b.hjj || 0); }
+              if (fieldKey === 'rpRetur') { valA = mA.qRetur * (a.hjj || 0); valB = mB.qRetur * (b.hjj || 0); }
+              if (fieldKey === 'rpKeluar') { valA = mA.qKeluar * (a.hjj || 0); valB = mB.qKeluar * (b.hjj || 0); }
+              if (fieldKey === 'rpAkhir') { valA = mA.qAkhir * (a.hjj || 0); valB = mB.qAkhir * (b.hjj || 0); }
+
+              if (typeof valA === 'number' && typeof valB === 'number') {
+                  return isAsc ? valA - valB : valB - valA;
+              }
+              return isAsc ? String(valA).localeCompare(String(valB)) : String(valB).localeCompare(String(valA));
+          });
+
+          window.rekapSortDirection[fieldKey] = isAsc ? 'desc' : 'asc';
+          renderRekapProduksiTable(tableStates.rekapProduksi.data, 1);
+      }
+
+      // --- MODAL BUKU BESAR DETAIL (KARTU STOK AKURAT DARI TRANSLIST) ---
+      async function openRekapProduksiLedger(kode, motif, nama, supplier, unitPrice, unit = '') {
+          const modal = document.getElementById('modal-rp-ledger');
+          if (!modal) return;
+
+          const cKode = String(kode || '').toUpperCase().trim();
+          let cMotif = String(motif || '-').toUpperCase().trim();
+          if (cMotif === '') cMotif = '-';
+          
+          const selectedMonth = window.currentRpMonth || '01';
+          const selectedYear = document.getElementById('rp-year-select')?.value || '2026';
+
+          // 1. Ambil Saldo Awal Sesuai Periode Bulan & Unit
+          const baseItem = (window.calculatedRekapProduksiCards || []).find(it => {
+              const matchKode = it.kode.toUpperCase() === cKode;
+              const matchMotif = (it.motif.toUpperCase() === cMotif) || (cMotif === '-' && (!it.motif || it.motif === '-'));
+              const matchUnit = !unit || unit.includes("Multi-Unit") || it.unit.toUpperCase() === unit.toUpperCase();
+              return matchKode && matchMotif && matchUnit;
+          }) || (window.calculatedRekapProduksiCards || []).find(it => it.kode.toUpperCase() === cKode);
+
+          let initialBalance = 0;
+          if (baseItem && baseItem.months && baseItem.months[selectedMonth]) {
+              initialBalance = parseFloat(baseItem.months[selectedMonth].qAwal) || 0;
+          }
+
+          // Header Box Informasi
+          document.getElementById('rp-ledger-nama').textContent = nama || (baseItem ? baseItem.nama : '-');
+          document.getElementById('rp-ledger-kode').textContent = `${cKode} ${cMotif !== '-' ? '(' + cMotif + ')' : ''}`;
+          document.getElementById('rp-ledger-sup').textContent = supplier || (baseItem ? baseItem.supplier : '-');
+          document.getElementById('rp-ledger-saldo-awal').textContent = `${Number(initialBalance).toLocaleString('id-ID')} Pcs`;
+
+          const tbody = document.getElementById('tbody-rp-ledger-detail');
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px; color:#4318ff; font-weight:700;">Menyusun alur mutasi kartu stok...</td></tr>';
+          modal.style.display = 'flex';
+
+          // Ambil Sumber Transaksi Riil dari transList
+          const transList = window.rekapMutasi2026RawData?.transList || [];
+          const ledgerEvents = [];
+
+          // Prefix filter tanggal: apakah 1 tahun penuh atau bulan tertentu
+          const dateFilterPrefix = (selectedMonth === 'all') ? `${selectedYear}-` : `${selectedYear}-${selectedMonth}`;
+
+          transList.forEach(t => {
+              const tKode = String(t.kode || '').toUpperCase().trim();
+              let tMotif = String(t.motif || '-').toUpperCase().trim();
+              if (tMotif === '') tMotif = '-';
+
+              if (tKode !== cKode) return;
+              if (cMotif !== '-' && tMotif !== '-' && tMotif !== cMotif) return;
+
+              // Filter Tanggal
+              const tglStr = String(t.tanggal || '').trim();
+              if (!tglStr.startsWith(dateFilterPrefix)) return;
+
+              // Filter Unit (jika bukan mode link multi-unit)
+              if (unit && !unit.includes("Multi-Unit") && t.unit) {
+                  const cleanU1 = unit.toLowerCase().replace(/^cv\s*/i, '');
+                  const cleanU2 = String(t.unit).toLowerCase().replace(/^cv\s*/i, '');
+                  if (!cleanU1.includes(cleanU2) && !cleanU2.includes(cleanU1)) return;
+              }
+
+              // Event Masuk (Barang Masuk / Pembelian / Makloon Masuk)
+              if (t.qtyMasuk > 0) {
+                  ledgerEvents.push({
+                      tgl: tglStr,
+                      docId: t.noOm || t.noSjMasuk || '-',
+                      tipe: 'Masuk',
+                      masuk: parseFloat(t.qtyMasuk) || 0,
+                      retur: 0,
+                      keluar: 0,
+                      badgeBg: '#f0fdf4',
+                      badgeCol: '#0284c7'
+                  });
+              }
+
+              // Event Retur
+              if (t.qtyRetur > 0) {
+                  ledgerEvents.push({
+                      tgl: tglStr,
+                      docId: t.noOm || t.noSjMasuk || '-',
+                      tipe: 'Retur',
+                      masuk: 0,
+                      retur: parseFloat(t.qtyRetur) || 0,
+                      keluar: 0,
+                      badgeBg: '#fef2f2',
+                      badgeCol: '#b91c1c'
+                  });
+              }
+
+              // Event Keluar (Surat Jalan Pengiriman / DO)
+              if (t.qtyKeluar > 0) {
+                  ledgerEvents.push({
+                      tgl: tglStr,
+                      docId: t.noSjKeluar || t.noOm || '-',
+                      tipe: 'Keluar',
+                      masuk: 0,
+                      retur: 0,
+                      keluar: parseFloat(t.qtyKeluar) || 0,
+                      badgeBg: '#fff7ed',
+                      badgeCol: '#ea580c'
+                  });
+              }
+          });
+
+          // Urutkan transaksi secara kronologis tanggal (dari tgl lama ke baru)
+          ledgerEvents.sort((a, b) => String(a.tgl).localeCompare(String(b.tgl)));
+
+          tbody.innerHTML = '';
+          let runningSaldo = initialBalance;
+
+          // BARIS 1: SALDO AWAL PERIODE
+          const tglAwalLabel = selectedMonth === 'all' ? `${parseInt(selectedYear)-1}-12-31` : `${selectedYear}-${selectedMonth}-01`;
+          const trAwal = document.createElement('tr');
+          trAwal.style.background = '#f8fafc';
+          trAwal.style.borderBottom = '2px solid #cbd5e1';
+          trAwal.innerHTML = `
+              <td style="text-align:center; font-weight:700; color:#64748b;">${tglAwalLabel}</td>
+              <td style="text-align:center;"><span style="background:#e0e5ff; color:#4318ff; padding:2px 8px; border-radius:2px; font-size:11px; font-weight:800;">Saldo Awal</span></td>
+              <td style="font-weight:700; color:#64748b; text-align:center;">SALDO-AWAL</td>
+              <td style="text-align:right; font-weight:800; color:#4318ff; background:#f1f5f9;">${Number(runningSaldo).toLocaleString('id-ID')}</td>
+              <td style="text-align:right; color:#8f9bba;">-</td>
+              <td style="text-align:right; color:#8f9bba;">-</td>
+              <td style="text-align:right; color:#8f9bba;">-</td>
+              <td style="text-align:right; font-weight:800; color:#05cd99; background:#f0fdfa;">${Number(runningSaldo).toLocaleString('id-ID')}</td>
+          `;
+          tbody.appendChild(trAwal);
+
+          let totMasuk = 0, totRetur = 0, totKeluar = 0;
+
+          // BARIS PERGERAKAN MUTASI KRONOLOGIS
+          if (ledgerEvents.length === 0) {
+              const trEmpty = document.createElement('tr');
+              trEmpty.innerHTML = `<td colspan="8" style="text-align:center; padding:18px; color:#8f9bba; font-style:italic;">Tidak ada mutasi transaksi pada periode bulan ini. Saldo tetap.</td>`;
+              tbody.appendChild(trEmpty);
+          } else {
+              ledgerEvents.forEach(ev => {
+                  const saldoSebelumnya = runningSaldo;
+                  runningSaldo = saldoSebelumnya + (ev.masuk || 0) - (ev.retur || 0) - (ev.keluar || 0);
+
+                  totMasuk += (ev.masuk || 0);
+                  totRetur += (ev.retur || 0);
+                  totKeluar += (ev.keluar || 0);
+
+                  const tr = document.createElement('tr');
+                  tr.innerHTML = `
+                      <td style="text-align:center; font-size:11.5px; font-weight:600;">${ev.tgl}</td>
+                      <td style="text-align:center;"><span style="background:${ev.badgeBg}; color:${ev.badgeCol}; padding:2px 8px; border-radius:2px; font-size:11px; font-weight:700;">${ev.tipe}</span></td>
+                      <td style="font-weight:700; color:#4318ff; font-size:12px;">${ev.docId}</td>
+                      <td style="text-align:right; font-weight:700; color:#4318ff; background:#f8fafc;">${Number(saldoSebelumnya).toLocaleString('id-ID')}</td>
+                      <td style="text-align:right; font-weight:700; color:#0284c7;">${ev.masuk > 0 ? Number(ev.masuk).toLocaleString('id-ID') : '-'}</td>
+                      <td style="text-align:right; font-weight:700; color:#b91c1c;">${ev.retur > 0 ? Number(ev.retur).toLocaleString('id-ID') : '-'}</td>
+                      <td style="text-align:right; font-weight:700; color:#ea580c;">${ev.keluar > 0 ? Number(ev.keluar).toLocaleString('id-ID') : '-'}</td>
+                      <td style="text-align:right; font-weight:800; color:${runningSaldo < 0 ? '#ee5d50' : '#05cd99'}; background:#f0fdfa;">${Number(runningSaldo).toLocaleString('id-ID')}</td>
+                  `;
+                  tbody.appendChild(tr);
+              });
+          }
+
+          // BARIS AKUMULASI TOTAL DI BAWAH BUKU BESAR
+          const trTotal = document.createElement('tr');
+          trTotal.style.background = '#f1f5f9';
+          trTotal.style.borderTop = '2px solid #0f172a';
+          trTotal.innerHTML = `
+              <td colspan="3" style="text-align:right; font-weight:800; color:#0f172a; padding:8px 10px;">TOTAL PERIODE :</td>
+              <td style="text-align:right; font-weight:800; color:#4318ff; padding:8px 10px;">${Number(initialBalance).toLocaleString('id-ID')}</td>
+              <td style="text-align:right; font-weight:800; color:#0284c7; padding:8px 10px;">${Number(totMasuk).toLocaleString('id-ID')}</td>
+              <td style="text-align:right; font-weight:800; color:#b91c1c; padding:8px 10px;">${Number(totRetur).toLocaleString('id-ID')}</td>
+              <td style="text-align:right; font-weight:800; color:#ea580c; padding:8px 10px;">${Number(totKeluar).toLocaleString('id-ID')}</td>
+              <td style="text-align:right; font-weight:800; color:${runningSaldo < 0 ? '#ee5d50' : '#05cd99'}; background:#e2e8f0; padding:8px 10px;">${Number(runningSaldo).toLocaleString('id-ID')}</td>
+          `;
+          tbody.appendChild(trTotal);
+      }
+
+      // EXPORT EXCEL MUTASI REKAP PRODUKSI
+      function exportRekapProduksiToExcel() {
+          const data = (tableStates.rekapProduksi && tableStates.rekapProduksi.data) ? tableStates.rekapProduksi.data : [];
+          if (data.length === 0) {
+              return showDialog("Tidak ada data rekap produksi untuk diekspor!", "warning");
+          }
+
+          const selectedMonth = window.currentRpMonth || '01';
+          const monthLabel = selectedMonth === 'all' ? 'Rekap 1 Tahun 2026' : `Bulan ${selectedMonth} 2026`;
+
+          const role = (window.currentUserRole || "").toLowerCase().trim();
+          const canViewPrice = ALLOWED_ROLES.includes(role);
+
+          const headers = [
+              "Unit", "Kode Barang", "Nama Barang", "Kategori", "Motif", "Supplier",
+              "Saldo Awal (Pcs)", canViewPrice ? "Saldo Awal (Rp)" : null,
+              "Masuk Col AI (Pcs)", canViewPrice ? "Masuk (Rp)" : null,
+              "Retur Col AK (Pcs)", canViewPrice ? "Retur (Rp)" : null,
+              "Keluar Col AD (Pcs)", canViewPrice ? "Keluar (Rp)" : null,
+              "Saldo Akhir (Pcs)", canViewPrice ? "Saldo Akhir (Rp)" : null
+          ].filter(Boolean);
+
+          const dataRows = data.map(it => {
+              const mData = it.months[selectedMonth] || { qAwal: 0, qMasuk: 0, qRetur: 0, qKeluar: 0, qAkhir: 0 };
+              const unitPrice = it.hjj || 0;
+
+              const row = [
+                  it.unit, it.kode, it.nama, it.kategori, it.motif, it.supplier,
+                  mData.qAwal, canViewPrice ? Math.round(mData.qAwal * unitPrice) : null,
+                  mData.qMasuk, canViewPrice ? Math.round(mData.qMasuk * unitPrice) : null,
+                  mData.qRetur, canViewPrice ? Math.round(mData.qRetur * unitPrice) : null,
+                  mData.qKeluar, canViewPrice ? Math.round(mData.qKeluar * unitPrice) : null,
+                  mData.qAkhir, canViewPrice ? Math.round(mData.qAkhir * unitPrice) : null
+              ];
+              return row.filter(val => val !== null);
+          });
+
+          const wsData = [
+              ["Laporan Rekapitulasi Mutasi Produksi 2026"],
+              [`Periode         : ${monthLabel}`],
+              [`Acuan Baseline  : ${window.currentRpBaselineMode === 'fisik' ? 'Saldo Fisik (SO Des 2025)' : 'Saldo Data (Buku Des 2025)'}`],
+              [`Tanggal Export  : ${new Date().toISOString().slice(0, 10)}`],
+              [],
+              headers,
+              ...dataRows
+          ];
+
+          const ws = XLSX.utils.aoa_to_sheet(wsData);
+          ws['!cols'] = [
+              { wch: 14 }, { wch: 15 }, { wch: 35 }, { wch: 16 }, { wch: 15 }, { wch: 25 },
+              { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 20 }
+          ];
+
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, "Rekap_Mutasi_2026");
+          XLSX.writeFile(wb, `Rekap_Produksi_Mutasi_2026_${selectedMonth}.xlsx`);
+      }
+
     </script>
 </body>
 </html>
