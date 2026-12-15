@@ -3552,7 +3552,7 @@
 
     <script>
         // 1. MASUKKAN URL TERBARU HASIL DEPLOY LANGKAH 1 KE DALAM TANDA KUTIP DI BAWAH INI:
-        const GAS_URL = "https://script.google.com/macros/s/AKfycbw6HXlENFfpWl6bA1qP_v4JZJLK9xB-AhFVKIc1ZumIHsvcF5P14IX1143sT8xBfqiU8w/exec";         
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbyfz2miZcReX0byvYHhu_UfbkVosBP3OKv4NP5dtm49lsBIs5Aeg1XHAMQCF_3Czv1olQ/exec";         
 
         // 2. HELPER: Parser Nominal Desimal Aman (Presisi Angka Murni)
         function parseNominalFrontend(val) {
@@ -5265,25 +5265,15 @@
                             if (details.length > 0) {
                                 rincianDocTr = details.map((d, idx) => {
                                     const refSj = String(d[7] || '-').trim();
-                                    const qFisik = parseFloat(d[13]) || 0; // Realisasi Tim Lapangan
+                                    const qFisik = parseFloat(d[13]) || 0; // Fisik aktual dokumen ini
 
-                                    // Ambil Qty Dokumen Asli yang tersimpan permanen di Kolom 17 (Index 16)
-                                    let qDokumen = 0;
-                                    if (d[16] !== undefined && d[16] !== null && d[16] !== '' && !isNaN(d[16])) {
+                                    // Kolom target batch kedatangan: Jika ada di data baru (Col 17), pakai itu. Jika tidak, pakai qFisik
+                                    let qDokumen = qFisik;
+                                    if (d[16] !== undefined && d[16] !== null && d[16] !== '' && !isNaN(d[16]) && parseFloat(d[16]) > 0) {
                                         qDokumen = parseFloat(d[16]);
-                                    } else {
-                                        // Fallback ke Buku Laporan OM jika dokumen lama belum memiliki kolom 17
-                                        const refOm = String(d[8] || '').trim().toUpperCase();
-                                        const kode = String(d[9] || '').trim().toUpperCase();
-                                        let motif = String(d[12] || '-').trim().toUpperCase();
-                                        const matchedOm = (window.rawSisaOmData || []).slice(1).find(omRow => {
-                                            return String(omRow[1] || '').trim().toUpperCase() === refOm && 
-                                                   String(omRow[4] || '').trim().toUpperCase() === kode;
-                                        });
-                                        qDokumen = matchedOm ? (parseFloat(matchedOm[9]) || qFisik) : qFisik;
                                     }
 
-                                    // Selisih Realitas = Qty Cek Fisik - Qty Dokumen SJ
+                                    // Selisih kedatangan batch ini
                                     const diff = qFisik - qDokumen;
 
                                     totalQtyDokumen += qDokumen;
@@ -6713,22 +6703,37 @@
             document.getElementById('bbk-info-operator').textContent = window.currentUserName || "Operator";
             document.getElementById('bbk-ref-sj-fisik').value = "";
 
-            // Render Rincian Barang (Hanya yang suppliernya cocok 100%)
+            // PERBAIKAN POIN 2: HANYA tampilkan barang yang benar-benar MASIH MEMILIKI SISA (> 0)
+            // Barang yang sudah lunas (sisa = 0) OTOMATIS TIDAK DIMUNCULKAN di lembar cek susulan!
+            const unfulfilledItems = filteredItems.filter(it => (parseFloat(it.sisaBelumDatang) || 0) > 0);
+
             tbody.innerHTML = '';
-            filteredItems.forEach((it, idx) => {
+
+            if (unfulfilledItems.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align:center; padding:35px; color:#05cd99; font-weight:800; font-size:13.5px;">
+                            ✅ Semua item barang pada No. OM ini (${doc.noOm}) sudah LUNAS (100% diterima)!<br>
+                            <span style="font-size:12px; color:#8f9bba; font-weight:500;">Tidak ada barang yang tersisa untuk dicek ulang.</span>
+                        </td>
+                    </tr>`;
+                document.getElementById('btn-submit-bbk-instant').disabled = true;
+                document.getElementById('btn-submit-bbk-instant').style.opacity = '0.5';
+                updateBbkCheckedCounter();
+                return;
+            }
+
+            document.getElementById('btn-submit-bbk-instant').disabled = false;
+            document.getElementById('btn-submit-bbk-instant').style.opacity = '1';
+
+            unfulfilledItems.forEach((it, idx) => {
                 const tr = document.createElement('tr');
                 const cleanMotif = (it.motif && it.motif !== '-') ? ` - ${it.motif}` : '';
                 const namaLengkap = `<b style="color:#1e1b4b;">${it.kode}</b> - ${it.namaBarang}${cleanMotif}`;
 
-                const defaultQtyDatang = it.sisaBelumDatang;
-                const isItemStillRemaining = defaultQtyDatang > 0;
+                // PERBAIKAN POIN 1: Target kedatangan batch ini adalah sisa yang belum datang
+                const targetBatchIni = it.sisaBelumDatang;
 
-                if (!isItemStillRemaining) {
-                    tr.style.opacity = '0.55';
-                    tr.style.background = '#f8fafc';
-                }
-
-                // Awalnya seluruh baris dibuat UNCHECKED sesuai permintaan
                 tr.innerHTML = `
                     <td style="text-align:center;">
                         <input type="checkbox" class="chk-lg bbk-item-checkbox" onchange="updateBbkCheckedCounter()">
@@ -6736,28 +6741,28 @@
                     <td style="text-align:center;">${idx + 1}</td>
                     <td style="font-size:12.5px; line-height:1.3;">
                         ${namaLengkap}
-                        ${it.sudahDiterima > 0 ? `<div style="font-size:10.5px; color:#d97706; font-weight:700;">Telah diterima sebelumnya: ${it.sudahDiterima.toLocaleString('id-ID')} Pcs</div>` : ''}
+                        ${it.sudahDiterima > 0 ? `<div style="font-size:10.5px; color:#d97706; font-weight:700;">Diterima sebelumnya: ${it.sudahDiterima.toLocaleString('id-ID')} Pcs (Total Order: ${it.qtyDokumen})</div>` : ''}
                         <input type="hidden" class="bbk-item-kode" value="${it.kode}">
                         <input type="hidden" class="bbk-item-nama" value="${it.namaBarang}">
                         <input type="hidden" class="bbk-item-kategori" value="${it.kategori || '-'}">
                         <input type="hidden" class="bbk-item-motif" value="${it.motif || '-'}">
+                        <input type="hidden" class="bbk-item-total-om" value="${it.qtyDokumen}">
+                        <input type="hidden" class="bbk-item-sudah-terima" value="${it.sudahDiterima}">
                     </td>
                     <td style="text-align:right; font-weight:800; font-size:13px;">
-                        ${Number(it.qtyDokumen).toLocaleString('id-ID')}
-                        <input type="hidden" class="bbk-item-qty-dok" value="${it.qtyDokumen}">
-                        <input type="hidden" class="bbk-item-sisa-dok" value="${it.sisaBelumDatang}">
+                        ${Number(targetBatchIni).toLocaleString('id-ID')}
+                        <input type="hidden" class="bbk-item-qty-dok" value="${targetBatchIni}">
+                        <input type="hidden" class="bbk-item-sisa-dok" value="${targetBatchIni}">
                     </td>
                     <td style="text-align:right; background:#eff6ff;">
-                        <!-- Auto-centang aktif saat user mengetik / mengubah Qty Fisik -->
-                        <input type="number" class="form-control bbk-item-qty-fisik" style="height:36px; text-align:right; font-weight:800; font-size:14px; color:#4318ff;" value="${defaultQtyDatang}" min="0" oninput="calculateBbkRowDiff(this); autoCheckBbkRow(this);" onkeydown="if(event.key==='Enter'){event.preventDefault(); focusNextBbkQty(this);}">
+                        <!-- Input Qty Fisik Cek -->
+                        <input type="number" class="form-control bbk-item-qty-fisik" style="height:36px; text-align:right; font-weight:800; font-size:14px; color:#4318ff;" value="${targetBatchIni}" min="0" oninput="calculateBbkRowDiff(this); autoCheckBbkRow(this);" onkeydown="if(event.key==='Enter'){event.preventDefault(); focusNextBbkQty(this);}">
                     </td>
                     <td style="text-align:center;" class="bbk-item-diff-badge">
-                        ${defaultQtyDatang === it.qtyDokumen ? 
-                            `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#ebfcf6; color:#05cd99;">✅ Sesuai (0)</span>` : 
-                            (defaultQtyDatang > 0 ? `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#ebfcf6; color:#05cd99;">✅ Pas Sisa (${defaultQtyDatang})</span>` : `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#f1f5f9; color:#64748b;">Selesai</span>`)}
+                        <span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#ebfcf6; color:#05cd99;">✅ Pas Sisa (0)</span>
                     </td>
                     <td>
-                        <input type="text" class="form-control bbk-item-ket" value="" placeholder="Ketik kondisi/catatan..." style="height:36px; font-size:12px; text-transform:uppercase;">
+                        <input type="text" class="form-control bbk-item-ket" value="" placeholder="Kondisi barang..." style="height:36px; font-size:12px; text-transform:uppercase;">
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -6799,15 +6804,17 @@
         function calculateBbkRowDiff(inputEl) {
             const tr = inputEl.closest('tr');
             if (!tr) return;
-            const qSisa = parseFloat(tr.querySelector('.bbk-item-sisa-dok')?.value) || 0;
+            const qTargetBatch = parseFloat(tr.querySelector('.bbk-item-sisa-dok')?.value) || 0;
             const qFisik = parseFloat(inputEl.value) || 0;
-            const diff = qFisik - qSisa;
+            const diff = qFisik - qTargetBatch;
 
             const badgeTd = tr.querySelector('.bbk-item-diff-badge');
             if (!badgeTd) return;
 
-            if (diff === 0) {
-                badgeTd.innerHTML = `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#ebfcf6; color:#05cd99;">✅ Pas Sisa (${qFisik})</span>`;
+            if (qFisik === 0) {
+                badgeTd.innerHTML = `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#f1f5f9; color:#94a3b8;">⚠️ Kosong (0 Pcs)</span>`;
+            } else if (diff === 0) {
+                badgeTd.innerHTML = `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#ebfcf6; color:#05cd99;">✅ Pas Sisa (0)</span>`;
             } else if (diff < 0) {
                 badgeTd.innerHTML = `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#fee2e2; color:#b91c1c;">⚠️ Kurang (${diff})</span>`;
             } else {
@@ -6988,24 +6995,37 @@
             const items = [];
             rows.forEach(tr => {
                 const chk = tr.querySelector('.bbk-item-checkbox');
-                // HANYA SIMPAN BARIS YANG DICENTANG
                 if (!chk || !chk.checked) return;
+
+                const qFisik = parseFloat(tr.querySelector('.bbk-item-qty-fisik')?.value) || 0;
+
+                // PERBAIKAN POIN 2: JANGAN SIMPAN BARANG JIKA FISIKNYA 0 (Mencegah miss-input)
+                if (qFisik <= 0) return;
 
                 const kode = tr.querySelector('.bbk-item-kode')?.value || '-';
                 const nama = tr.querySelector('.bbk-item-nama')?.value || '-';
                 const motif = tr.querySelector('.bbk-item-motif')?.value || '-';
-                const qDok = parseFloat(tr.querySelector('.bbk-item-qty-dok')?.value) || 0;
-                const qFisik = parseFloat(tr.querySelector('.bbk-item-qty-fisik')?.value) || 0;
+                const qTargetBatch = parseFloat(tr.querySelector('.bbk-item-qty-dok')?.value) || 0; // Target sisa kedatangan batch ini
+                const qSudahTerima = parseFloat(tr.querySelector('.bbk-item-sudah-terima')?.value) || 0;
                 const ket = tr.querySelector('.bbk-item-ket')?.value.trim() || '';
 
-                const diff = qFisik - qDok;
-                const ketDiff = diff !== 0 ? `[Selisih: ${diff > 0 ? '+' : ''}${diff}]` : '';
+                // PERBAIKAN POIN 1: Selisih dihitung terhadap target batch kedatangan saat ini
+                const diff = qFisik - qTargetBatch;
+                let ketDiff = '';
+                if (diff === 0) {
+                    ketDiff = qSudahTerima > 0 ? `[Susulan ${qFisik} Pcs - Lunas]` : `[Sesuai]`;
+                } else if (diff < 0) {
+                    ketDiff = `[Kurang ${Math.abs(diff)} Pcs dari sisa ${qTargetBatch}]`;
+                } else {
+                    ketDiff = `[Lebih +${diff} Pcs dari sisa ${qTargetBatch}]`;
+                }
+
                 const finalKet = [ket, ketDiff].filter(Boolean).join(' ') || '-';
 
                 items.push({
                     barang: `${kode} - ${nama} - ${motif}`,
-                    qty: qFisik,          // Hasil Realisasi Fisik
-                    qtyDokumen: qDok,     // Qty SJ dari Buku Laporan OM Asli
+                    qty: qFisik,              // Fisik kedatangan batch ini
+                    qtyDokumen: qTargetBatch, // Target kedatangan batch ini (bukan total awal)
                     keterangan: finalKet
                 });
             });
