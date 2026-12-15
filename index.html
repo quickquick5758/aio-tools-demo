@@ -3552,7 +3552,7 @@
 
     <script>
         // 1. MASUKKAN URL TERBARU HASIL DEPLOY LANGKAH 1 KE DALAM TANDA KUTIP DI BAWAH INI:
-        const GAS_URL = "https://script.google.com/macros/s/AKfycbzyXS5nKVxtXFoNd84uZEssp_qvrlgeh8R8_7mU7DpJVSl_j1li5T4FQ-5jyvSij60TaA/exec";         
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbw6HXlENFfpWl6bA1qP_v4JZJLK9xB-AhFVKIc1ZumIHsvcF5P14IX1143sT8xBfqiU8w/exec";         
 
         // 2. HELPER: Parser Nominal Desimal Aman (Presisi Angka Murni)
         function parseNominalFrontend(val) {
@@ -5124,14 +5124,17 @@
                             span.style.borderRadius = '4px';
                             span.style.fontWeight = '700';
                             span.style.fontSize = '11px';
-                            const statusVal = String(val).toLowerCase();
+                            const statusVal = String(val).toLowerCase().trim();
 
-                            if (statusVal === 'sesuai') {
+                            if (statusVal === 'approved' || statusVal === 'approve') {
                                 span.style.background = '#ebfcf6';
                                 span.style.color = '#05cd99';
                             } else if (statusVal === 'batal') {
                                 span.style.background = '#fce8e8';
                                 span.style.color = '#ee5d50';
+                            } else if (statusVal === 'submitted' || statusVal === 'draft') {
+                                span.style.background = '#ffedd5';
+                                span.style.color = '#f97316';
                             } else {
                                 span.style.background = '#f3f4f6';
                                 span.style.color = '#374151';
@@ -5389,22 +5392,32 @@
                         window.currentEditingBbk = row;
                         window.currentEditingBbkDetails = (window.rawBbkDetailData || []).filter(r => String(r[3] || '').trim() === String(idLaporan || '').trim());
 
-                        const statusBbkLower = String(row[10] || '').toLowerCase();
+                        const statusBbkLower = String(row[10] || '').toLowerCase().trim();
                         const isBatal = (statusBbkLower === 'batal');
-                        const isApproved = (statusBbkLower === 'approved');
+                        const isApproved = (statusBbkLower === 'approved' || statusBbkLower === 'approve');
                         const userRole = (window.currentUserRole || "").toLowerCase().trim();
+                        const isAuthor = (userRole === 'author');
                         const canApproveRole = ['author', 'supervisor', 'staff produksi', 'admin produksi'].includes(userRole);
 
+                        // ATURAN POIN 3: Setelah Approved, TIDAK DIPERBOLEHKAN EDIT kecuali AUTHOR
+                        const canEditBbk = !isBatal && (!isApproved || isAuthor);
+                        const canBatalBbk = !isBatal && (!isApproved || isAuthor);
+
                         let actionBbkHtml = '';
-                        if (!isBatal) {
-                            // Tombol Batal & Edit selalu tersedia selama dokumen belum dibatalkan
+                        if (canBatalBbk) {
                             actionBbkHtml += `<button type="button" class="btn-modern" style="background:#ef4444; color:#ffffff; padding:8px 24px; font-weight:600;" onclick="batalDokumenBbk('${row[3]}')">Batal</button>`;
+                        }
+                        if (canEditBbk) {
                             actionBbkHtml += `<button type="button" class="btn-modern" style="background:#f59e0b; color:#ffffff; padding:8px 24px; font-weight:600;" onclick="editDokumenBbk()">Edit</button>`;
-                            
-                            // Tombol Approve muncul untuk Staff ke atas jika status belum Approved
-                            if (canApproveRole && !isApproved) {
-                                actionBbkHtml += `<button type="button" class="btn-modern" style="background:#10b981; color:#ffffff; padding:8px 24px; font-weight:700;" onclick="approveDokumenBbk('${row[3]}')">Approve Hasil Cek</button>`;
-                            }
+                        }
+                        
+                        // Tombol Approve muncul untuk Staff ke atas jika status belum Approved & belum Batal
+                        if (canApproveRole && !isApproved && !isBatal) {
+                            actionBbkHtml += `<button type="button" class="btn-modern" style="background:#10b981; color:#ffffff; padding:8px 24px; font-weight:700;" onclick="approveDokumenBbk('${row[3]}')">Approve Hasil Cek</button>`;
+                        }
+
+                        if (isApproved && !isAuthor) {
+                            actionBbkHtml += `<span style="font-size:12px; font-weight:700; color:#05cd99; padding:8px 12px; background:#ebfcf6; border:1px solid #a7f3d0; border-radius:6px; display:inline-flex; align-items:center; gap:6px;">🔒 Dokumen Telah Di-Approve (Terkunci)</span>`;
                         }
 
                         if (actionBbkHtml) {
@@ -6449,28 +6462,45 @@
 
         // --- LOGIKA FORM PENGECEKAN BBK: BULAN BERJALAN, ANTI-CAMPUR PELANGGAN & SISTEM CENTANG ---
         window.rawBbkOmLookupList = [];
+        window.isBbkLookupFetching = false;
 
-        async function loadBbkOmLookupOptions() {
+        // HELPER GUARD: Deteksi apakah user sedang aktif mengisi dokumen
+        function isBbkFormBusy() {
+            const sup = document.getElementById('bbk-select-supplier')?.value;
+            const om = document.getElementById('bbk-select-om')?.value;
+            const sj = document.getElementById('bbk-ref-sj-fisik')?.value?.trim();
+            const checkedCount = document.querySelectorAll('#tbody-bbk-instant-items .bbk-item-checkbox:checked').length;
+            return !!(sup || om || sj || checkedCount > 0);
+        }
+
+        async function loadBbkOmLookupOptions(isSilent = false) {
             const selectEl = document.getElementById('bbk-select-om');
             const tbody = document.getElementById('tbody-bbk-instant-items');
             if (!selectEl) return;
 
-            selectEl.innerHTML = '<option value="">⏳ Sedang memuat daftar OM bulan berjalan...</option>';
-            if (tbody) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="7" style="text-align:center; padding:35px;">
-                            <div class="cube-loader" style="transform:scale(0.75); margin-bottom:8px;">
-                                <div class="cube">
-                                    <div class="cube-face cube-face-front"></div><div class="cube-face cube-face-back"></div>
-                                    <div class="cube-face cube-face-right"></div><div class="cube-face cube-face-left"></div>
-                                    <div class="cube-face cube-face-top"></div><div class="cube-face cube-face-bottom"></div>
+            // Jika user sedang aktif mengetik dokumen darurat kedua, jangan tampilkan animasi loading penimpa
+            const isBusy = isBbkFormBusy();
+            if (!isSilent && !isBusy) {
+                selectEl.innerHTML = '<option value="">⏳ Sedang memuat daftar OM...</option>';
+                if (tbody) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="7" style="text-align:center; padding:35px;">
+                                <div class="cube-loader" style="transform:scale(0.75); margin-bottom:8px;">
+                                    <div class="cube">
+                                        <div class="cube-face cube-face-front"></div><div class="cube-face cube-face-back"></div>
+                                        <div class="cube-face cube-face-right"></div><div class="cube-face cube-face-left"></div>
+                                        <div class="cube-face cube-face-top"></div><div class="cube-face cube-face-bottom"></div>
+                                    </div>
                                 </div>
-                            </div>
-                            <span style="color:#4318ff; font-weight:700; font-size:12.5px;">Memuat data OM aktif bulan berjalan...</span>
-                        </td>
-                    </tr>`;
+                                <span style="color:#4318ff; font-weight:700; font-size:12.5px;">Memuat data OM aktif...</span>
+                            </td>
+                        </tr>`;
+                }
             }
+
+            if (window.isBbkLookupFetching) return;
+            window.isBbkLookupFetching = true;
 
             let documents = [];
 
@@ -6482,6 +6512,8 @@
                 }
             } catch (err) {
                 console.warn("Backend BBK lookup tertahan, menggunakan data cache lokal:", err);
+            } finally {
+                window.isBbkLookupFetching = false;
             }
 
             // 2. AUTO-FALLBACK LOKAL (Menggunakan kunci komposit No OM + Supplier + Unit & Filter Bulan Ini)
@@ -6541,20 +6573,29 @@
                 documents.sort((a, b) => String(b.tglOm).localeCompare(String(a.tglOm)));
             }
 
-            // Data diambil langsung dari CONTROL_OM_MASUK (Murni Desember 2026 & Bebas Data 2025)
+            // Data diambil langsung dari CONTROL_OM_MASUK
             window.rawBbkOmLookupList = documents.filter(d => (!d.isComplete && d.totalSisaBelumDatang > 0) || d.hasUnapproved);
 
-            populateBbkSupplierDropdown();
+            // JIKA USER SUDAH AKTIF MEMILIH DOKUMEN KE-2: Jangan timpa tampilan mereka!
+            if (isBbkFormBusy()) {
+                populateBbkSupplierDropdown(true); // Preserve nilai yang sedang dipilih user
+                return;
+            }
+
+            populateBbkSupplierDropdown(false);
             if (tbody) {
                 tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:35px; color:#8f9bba;">Silakan pilih Pelanggan dan No. OM di atas untuk menampilkan rincian barang.</td></tr>';
             }
         }
 
         // --- POPULATE DROPDOWN PELANGGAN DAN OM HANYA YANG BELUM SELESAI ---
-        function populateBbkSupplierDropdown() {
+        function populateBbkSupplierDropdown(preserveCurrent = false) {
             const supSelect = document.getElementById('bbk-select-supplier');
             const omSelect = document.getElementById('bbk-select-om');
             if (!supSelect) return;
+
+            const curSup = supSelect.value;
+            const curOm = omSelect ? omSelect.value : '';
 
             // Saring HANYA dokumen yang belum selesai dicek (sisa > 0)
             const incompleteDocs = (window.rawBbkOmLookupList || []).filter(d => !d.isComplete && d.totalSisaBelumDatang > 0);
@@ -6566,6 +6607,16 @@
             suppliers.forEach(s => {
                 supSelect.innerHTML += `<option value="${s}">${s}</option>`;
             });
+
+            // Jika sedang mempertahankan ketikan user pada dokumen kedua
+            if (preserveCurrent && curSup) {
+                supSelect.value = curSup;
+                if (curOm && omSelect) {
+                    onSelectBbkSupplier(curSup);
+                    omSelect.value = curOm;
+                }
+                return;
+            }
 
             if (omSelect) {
                 omSelect.innerHTML = '<option value="">-- Pilih Pelanggan Terlebih Dahulu --</option>';
@@ -6773,7 +6824,7 @@
             }
         }
 
-        function clearBbkForm() {
+        function clearBbkForm(isSilent = false) {
             window.currentEditingBbkNo = null;
             window.currentEditingBbk = null;
             window.currentEditingBbkDetails = null;
@@ -6782,10 +6833,17 @@
             if (supSelect) supSelect.value = '';
             const selectOm = document.getElementById('bbk-select-om');
             if (selectOm) selectOm.value = '';
-            document.getElementById('bbk-ref-sj-fisik').value = '';
-            document.getElementById('bbk-ket-header').value = '';
+            const refSj = document.getElementById('bbk-ref-sj-fisik');
+            if (refSj) { refSj.value = ''; refSj.style.borderColor = '#e0e5f2'; }
+            const ketH = document.getElementById('bbk-ket-header');
+            if (ketH) ketH.value = '';
+
             onSelectBbkOmDoc('');
-            loadBbkOmLookupOptions();
+
+            // Jangan paksa reload DOM jika dalam mode silent background transition
+            if (!isSilent) {
+                loadBbkOmLookupOptions(false);
+            }
         }
 
         function confirmClearBbkForm() {
@@ -6958,23 +7016,41 @@
 
             const payload = { 
                 noDokumen: window.currentEditingBbkNo || null,
+                status: "Submitted", // Standarisasi: Submitted
                 unit, tanggal, pekerjaan, operator, shift, supplier, refDokumen, refOm, ketHeader, items,
                 userId: window.currentUserId || "",
                 userName: window.currentUserName || ""
             };
 
+            // Update memori lokal seketika (Optimistic Update) agar dokumen 1 langsung berkurang sisanya
+            if (doc && doc.items) {
+                items.forEach(savedIt => {
+                    const matched = doc.items.find(di => `${di.kode} - ${di.namaBarang} - ${di.motif}` === savedIt.barang);
+                    if (matched) {
+                        matched.sudahDiterima += (savedIt.qty || 0);
+                        matched.sisaBelumDatang = Math.max(0, matched.qtyDokumen - matched.sudahDiterima);
+                    }
+                });
+                doc.totalSudahDiterima = doc.items.reduce((acc, it) => acc + (it.sudahDiterima || 0), 0);
+                doc.totalSisaBelumDatang = doc.items.reduce((acc, it) => acc + (it.sisaBelumDatang || 0), 0);
+                if (doc.totalSisaBelumDatang <= 0) doc.isComplete = true;
+            }
+
             // 1. Tampilkan Animasi Centang Cepat
             showQuickSuccess("Pemeriksaan BBK Tersimpan!");
 
-            // 2. Tutup & Pindah Halaman Langsung
-            clearBbkForm();
+            // 2. Bersihkan form seketika agar siap jika user langsung menginput dokumen ke-2
+            clearBbkForm(true); // Silent mode: Jangan panggil re-fetch yang menimpa DOM
             switchView('buku-pengecekan');
 
-            // 3. Simpan ke Spreadsheet di Latar Belakang
+            // 3. Simpan ke Spreadsheet di Latar Belakang secara hening
             panggilBackend('saveBbkToSheet', payload)
                 .then(res => {
                     if (res && res.success) {
-                        loadBbkGlobalData();
+                        // Refresh data Buku Global tanpa menimpa form yang mungkin sedang diketik
+                        if (typeof filterBukuPengecekanData === 'function') {
+                            loadBbkGlobalData();
+                        }
                     } else {
                         showDialog("Gagal simpan BBK: " + (res ? res.message : 'Error server'), "warning");
                     }
@@ -8972,6 +9048,12 @@
             const details = window.currentEditingBbkDetails;
             if (!report) return;
 
+            const statusBbkLower = String(report[10] || '').toLowerCase().trim();
+            const userRole = (window.currentUserRole || "").toLowerCase().trim();
+            if ((statusBbkLower === 'approved' || statusBbkLower === 'approve') && userRole !== 'author') {
+                return showDialog("Dokumen BBK yang telah di-Approve tidak dapat diedit kecuali oleh Author!", "warning");
+            }
+
             goBackFromDocument();
             switchView('input-bbk');
 
@@ -9013,17 +9095,69 @@
             }
         }
 
-        // Fungsi Batal Dokumen BBK
+        // Fungsi Batal Dokumen BBK (Dengan Wajib Mengisi Alasan Pembatalan)
         function batalDokumenBbk(noDokumen) {
-            showDialog("Apakah Anda yakin ingin membatalkan dokumen BBK ini? Status akan menjadi Batal dan Qty menjadi 0.", "confirm", () => {
+            const report = window.currentEditingBbk;
+            const statusBbkLower = report ? String(report[10] || '').toLowerCase().trim() : '';
+            const userRole = (window.currentUserRole || "").toLowerCase().trim();
+            if ((statusBbkLower === 'approved' || statusBbkLower === 'approve') && userRole !== 'author') {
+                return showDialog("Dokumen BBK yang telah di-Approve hanya dapat dibatalkan oleh Author!", "warning");
+            }
+
+            const dialog = document.getElementById('custom-dialog');
+            const title = document.getElementById('dialog-title');
+            const msg = document.getElementById('dialog-message');
+            const actions = document.getElementById('dialog-actions');
+            const icon = document.getElementById('dialog-icon');
+
+            title.textContent = 'Alasan Pembatalan Dokumen BBK';
+            title.style.color = '#ee5d50';
+            icon.innerHTML = `<svg style="width:48px;height:48px;color:#ee5d50;margin:0 auto;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
+
+            msg.innerHTML = `
+                <div style="text-align:left;">
+                    <p style="margin-bottom:8px; font-size:13px; color:#2b3674;">Dokumen <b>${noDokumen}</b> akan dibatalkan (Qty fisik diubah menjadi 0).</p>
+                    <label style="display:block; font-size:12px; font-weight:700; color:#2b3674; margin-bottom:4px;">Alasan Pembatalan <span style="color:#ee5d50;">*</span></label>
+                    <textarea id="input-alasan-batal-bbk" class="form-control" rows="3" placeholder="Contoh: Salah nomor Surat Jalan / Barang salah bongkar..." style="resize:none; font-size:13px;" required></textarea>
+                    <span id="err-alasan-batal-bbk" style="display:none; color:#ee5d50; font-size:11.5px; font-weight:700; margin-top:4px;">Alasan pembatalan wajib diisi!</span>
+                </div>
+            `;
+
+            actions.innerHTML = '';
+
+            const btnCancel = document.createElement('button');
+            btnCancel.className = 'btn-modern';
+            btnCancel.style.background = '#f1f5f9';
+            btnCancel.style.color = '#64748b';
+            btnCancel.textContent = 'Batal';
+            btnCancel.onclick = () => { dialog.style.display = 'none'; };
+
+            const btnProses = document.createElement('button');
+            btnProses.className = 'btn-modern';
+            btnProses.style.background = '#ee5d50';
+            btnProses.textContent = 'Proses Batal';
+            btnProses.onclick = () => {
+                const alasanInput = document.getElementById('input-alasan-batal-bbk');
+                const errText = document.getElementById('err-alasan-batal-bbk');
+                const alasanVal = alasanInput ? alasanInput.value.trim() : '';
+
+                if (!alasanVal) {
+                    if (errText) errText.style.display = 'block';
+                    if (alasanInput) { alasanInput.focus(); alasanInput.style.borderColor = '#ee5d50'; }
+                    return;
+                }
+
+                dialog.style.display = 'none';
+
                 panggilBackend('updateStatusBatalBbk', {
                     noDokumen: noDokumen,
                     userId: window.currentUserId || "",
-                    userName: window.currentUserName || ""
+                    userName: window.currentUserName || "",
+                    alasan: alasanVal
                 }).then(res => {
                     if (res && res.success) {
                         goBackFromDocument();
-                        showDialog("Dokumen BBK berhasil dibatalkan.", "warning");
+                        showDialog(`Dokumen BBK <b>${noDokumen}</b> berhasil dibatalkan.<br>Alasan: <i>${alasanVal}</i>`, "warning");
                         loadBbkGlobalData();
                     } else {
                         showDialog("Gagal batalkan BBK: " + (res ? res.message : "Error"), "warning");
@@ -9031,7 +9165,16 @@
                 }).catch(err => {
                     showDialog("Koneksi gagal: " + err.message, "warning");
                 });
-            });
+            };
+
+            actions.appendChild(btnCancel);
+            actions.appendChild(btnProses);
+            dialog.style.display = 'flex';
+
+            setTimeout(() => {
+                const inp = document.getElementById('input-alasan-batal-bbk');
+                if (inp) inp.focus();
+            }, 100);
         }
 
         // Fungsi Approve Dokumen BBK oleh Staff / Supervisor / Author
