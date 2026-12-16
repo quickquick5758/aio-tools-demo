@@ -2704,8 +2704,8 @@
                           <button class="btn-modern" style="background:#fff; color:#10b981; border: 1px solid #10b981;" onclick="exportTableToExcel('bukuPengecekan', 'Rekap_Pengecekan_BBK')">
                               <svg style="width:14px; height:14px; margin-right:4px; vertical-align: middle;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg> Export Excel
                           </button>
-                          <button class="btn-modern" style="background:#4318ff; color:#fff; display:inline-flex; align-items:center; gap:6px;" onclick="openKomparasiPage()">
-                              <svg style="width:14px; height:14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                          <button class="btn-modern" style="background:#ffedd5; color:#c2410c; border:1.5px solid #fdba74; font-weight:800; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 6px rgba(249,115,22,0.15);" onclick="openKomparasiPage()">
+                              <svg style="width:14px; height:14px; color:#c2410c;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
                               Komparasi SJ vs Hasil Cek
                           </button>
                           <button class="btn-modern" id="btn-input-bbk-baru" onclick="clearBbkForm(); switchView('input-bbk')">+ Input Hasil Pengecekan</button>
@@ -3386,47 +3386,23 @@
                                     </div>                                    
                                 </div>
                                 
-                                <!-- 9.5 VIEW KOMPARASI SJ VS HASIL CEK (CONTROL OM) -->
+                                <!-- 9.5 VIEW KOMPARASI SJ VS HASIL CEK (CONTROL OM BERBASIS OM PER PELANGGAN) -->
                                 <div id="view-komparasi-bbk" class="view-section" style="padding-bottom: 90px;">
                                     <div class="card card-living-glossy" style="padding: 16px 20px; margin-bottom: 18px;">
                                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
                                             <div>
                                                 <h3 class="text-primary font-bold" style="font-size:20px; margin:0;">Komparasi Surat Jalan vs Hasil Pengecekan Fisik</h3>
-                                                <p style="font-size:12px; color:#8f9bba; margin:3px 0 0 0;">Monitoring Rekonsiliasi Pesanan OM Masuk vs Realisasi Kedatangan Fisik (Sheet CONTROL_OM_MASUK)</p>
+                                                <p style="font-size:12px; color:#8f9bba; margin:3px 0 0 0;">Daftar Order Makloon per Pelanggan (Sumber: Sheet CONTROL_OM_MASUK)</p>
                                             </div>
                                             <div style="display:flex; gap:8px;">
                                                 <button class="btn-modern" style="background:#10b981; color:#fff;" onclick="exportKomparasiToExcel()">
                                                     <svg style="width:14px; height:14px; margin-right:4px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg> Export Excel
                                                 </button>
-                                                <button class="btn-modern" style="background:#f4f7fe; color:#4318ff; border:1px solid #4318ff;" onclick="loadKomparasiBbkData(true)">
+                                                <button class="btn-modern" style="background:#ffedd5; color:#c2410c; border:1px solid #fdba74;" onclick="loadKomparasiBbkData(true)">
                                                     <svg style="width:14px; height:14px; margin-right:4px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg> Sync & Refresh
                                                 </button>
                                                 <button class="btn-modern" style="background:#f1f5f9; color:#475569;" onclick="switchView('buku-pengecekan')">&larr; Kembali ke Buku</button>
                                             </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- 4 KARTU STATISTIK LIVING GLOSSY -->
-                                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px;">
-                                        <div class="card-living-glossy" style="padding: 14px 16px; border-top: 3.5px solid #4318ff;">
-                                            <span style="font-size: 11px; color: #4318ff; font-weight: 800; text-transform: uppercase;">Total Order Surat Jalan (SJ)</span>
-                                            <h3 id="stat-komp-total-sj" style="font-size: 24px; color: #1e1b4b; font-weight: 800; margin: 4px 0;">0 <span style="font-size:13px; font-weight:500; color:#8f9bba;">Pcs</span></h3>
-                                            <span style="font-size: 11px; color: #8f9bba;">Target Kedatangan</span>
-                                        </div>
-                                        <div class="card-living-glossy" style="padding: 14px 16px; border-top: 3.5px solid #05cd99;">
-                                            <span style="font-size: 11px; color: #047857; font-weight: 800; text-transform: uppercase;">Total Fisik Diterima</span>
-                                            <h3 id="stat-komp-total-fisik" style="font-size: 24px; color: #05cd99; font-weight: 800; margin: 4px 0;">0 <span style="font-size:13px; font-weight:500; color:#8f9bba;">Pcs</span></h3>
-                                            <span style="font-size: 11px; color: #05cd99; font-weight: 700;">Hasil Cek Aktual</span>
-                                        </div>
-                                        <div class="card-living-glossy" style="padding: 14px 16px; border-top: 3.5px solid #ee5d50;">
-                                            <span style="font-size: 11px; color: #b91c1c; font-weight: 800; text-transform: uppercase;">Total Selisih Sisa Belum Datang</span>
-                                            <h3 id="stat-komp-total-selisih" style="font-size: 24px; color: #ee5d50; font-weight: 800; margin: 4px 0;">0 <span style="font-size:13px; font-weight:500; color:#8f9bba;">Pcs</span></h3>
-                                            <span style="font-size: 11px; color: #ee5d50; font-weight: 700;">Kekurangan Fisik</span>
-                                        </div>
-                                        <div class="card-living-glossy" style="padding: 14px 16px; border-top: 3.5px solid #f59e0b;">
-                                            <span style="font-size: 11px; color: #b45309; font-weight: 800; text-transform: uppercase;">Persentase Pemenuhan</span>
-                                            <h3 id="stat-komp-pct" style="font-size: 24px; color: #d97706; font-weight: 800; margin: 4px 0;">0%</h3>
-                                            <span id="stat-komp-om-count" style="font-size: 11px; color: #8f9bba;">0 Baris Item</span>
                                         </div>
                                     </div>
 
@@ -3439,52 +3415,40 @@
                                                 <option value="CV JHB 2">CV JHB 2</option>
                                                 <option value="CV JHB 5">CV JHB 5</option>
                                             </select>
-                                            <select id="filter-komp-supplier" class="search-input" style="width:220px;" onchange="filterKomparasiBbkData()">
+                                            <select id="filter-komp-supplier" class="search-input" style="width:230px;" onchange="filterKomparasiBbkData()">
                                                 <option value="">Semua Supplier</option>
                                             </select>
-                                            <select id="filter-komp-status" class="search-input" style="width:160px;" onchange="filterKomparasiBbkData()">
+                                            <select id="filter-komp-status" class="search-input" style="width:170px;" onchange="filterKomparasiBbkData()">
                                                 <option value="">Semua Status</option>
-                                                <option value="Selesai Dicek">Selesai Dicek</option>
-                                                <option value="Parsial">Parsial</option>
-                                                <option value="Belum Dicek">Belum Dicek</option>
+                                                <option value="Selesai">Selesai (Lunas)</option>
+                                                <option value="Belum Selesai">Belum Selesai (Parsial)</option>
                                             </select>
-                                            <div style="position:relative; flex:1; min-width:200px;">
-                                                <input type="text" id="filter-komp-search" class="search-input" placeholder="Cari No OM / Kode / Nama Barang..." style="width:100%; padding-left:36px;" oninput="filterKomparasiBbkData()">
+                                            <div style="position:relative; flex:1; min-width:220px;">
+                                                <input type="text" id="filter-komp-search" class="search-input" placeholder="Cari No OM / Supplier / Kode Barang..." style="width:100%; padding-left:36px;" oninput="filterKomparasiBbkData()">
                                                 <svg style="position:absolute; left:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:#8f9bba;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <!-- TABEL KOMPARASI DARI SHEET CONTROL_OM_MASUK -->
+                                    <!-- TABEL DAFTAR PER OM PER PELANGGAN DENGAN HEADER SORTIR A-Z -->
                                     <div class="table-glow-container">
                                         <div class="table-glow-backdrop"></div>
                                         <div class="table-container">
                                             <table class="table-thin" id="table-komparasi-bbk">
                                                 <thead>
-                                                    <tr class="header-group">
-                                                        <th colspan="5">Identitas Order Makloon (OM)</th>
-                                                        <th colspan="3">Komparasi Kuantitas Fisik</th>
-                                                        <th colspan="2">Status & Referensi</th>
-                                                    </tr>
                                                     <tr>
-                                                        <th style="width:75px;">Unit</th>
-                                                        <th style="width:130px;">No. OM</th>
-                                                        <th style="width:160px;">Pelanggan / Supplier</th>
-                                                        <th>Kode - Nama Barang - Motif</th>
-                                                        <th style="width:110px;">Kategori</th>
-
-                                                        <th style="width:110px; text-align:right;">Qty SJ (Order)</th>
-                                                        <th style="width:125px; text-align:right; color:#4318ff; background:#eff6ff;">Qty Hasil Cek</th>
-                                                        <th style="width:110px; text-align:right;">Selisih</th>
-
-                                                        <th style="width:120px; text-align:center;">Status Cek</th>
-                                                        <th style="width:220px;">No. Ref Dokumen BBK</th>
+                                                        <th style="width:40px; text-align:center;">No</th>
+                                                        <th onclick="sortKomparasiBy('unit')" style="cursor:pointer; width:110px;">Unit <span class="sort-icon">▲▼</span></th>
+                                                        <th onclick="sortKomparasiBy('tglOm')" style="cursor:pointer; width:120px;">Tgl OM <span class="sort-icon">▲▼</span></th>
+                                                        <th onclick="sortKomparasiBy('noOm')" style="cursor:pointer; width:160px;">No OM <span class="sort-icon">▲▼</span></th>
+                                                        <th onclick="sortKomparasiBy('supplier')" style="cursor:pointer;">Pelanggan / Supplier <span class="sort-icon">▲▼</span></th>
+                                                        <th onclick="sortKomparasiBy('status')" style="cursor:pointer; width:140px; text-align:center;">Status <span class="sort-icon">▲▼</span></th>
+                                                        <th style="width:140px; text-align:center;">Aksi</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody id="tbody-komparasi-bbk">
-                                                    <tr><td colspan="10" style="text-align:center; padding:25px; color:#8f9bba;">Memuat data komparasi...</td></tr>
+                                                    <tr><td colspan="7" style="text-align:center; padding:25px; color:#8f9bba;">Memuat daftar OM...</td></tr>
                                                 </tbody>
-                                                <tfoot id="tfoot-komparasi-bbk"></tfoot>
                                             </table>
                                         </div>
                                     </div>
@@ -3492,7 +3456,7 @@
                                     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:15px; flex-wrap:wrap; gap:10px;">
                                         <div>
                                             <span style="font-size:13px; color:#8f9bba; font-weight:700;">Tampilkan: </span>
-                                            <select id="limit-komparasi" class="search-input" style="width:85px; padding:4px;" onchange="renderKomparasiBbkTable(window.filteredKomparasiRows, 1)">
+                                            <select id="limit-komparasi" class="search-input" style="width:85px; padding:4px;" onchange="renderKomparasiBbkTable(window.filteredKomparasiGroups, 1)">
                                                 <option value="15">15</option>
                                                 <option value="25">25</option>
                                                 <option value="50">50</option>
@@ -3500,6 +3464,52 @@
                                             </select>
                                         </div>
                                         <div id="pagination-komparasi" style="display:flex; gap:5px;"></div>
+                                    </div>
+                                </div>
+
+                                <!-- MODAL DETAIL POPUP: RINCIAN KEDATANGAN MENYAMPING PER DOKUMEN -->
+                                <div id="modal-detail-komparasi-om" class="custom-dialog-overlay">
+                                    <div class="custom-dialog-box" style="max-width: 950px; width: 95vw; text-align: left; padding: 24px; max-height: 90vh; display:flex; flex-direction:column;">
+                                        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:14px; flex-shrink:0;">
+                                            <div>
+                                                <h3 class="text-secondary font-bold" style="font-size:18px; margin:0; color:#4318ff;" id="komp-modal-title">Rincian Rekonsiliasi OM</h3>
+                                                <p style="font-size:12px; color:#8f9bba; margin:2px 0 0 0;" id="komp-modal-subtitle">Detail hasil cek dan riwayat kedatangan fisik per dokumen</p>
+                                            </div>
+                                            <button onclick="document.getElementById('modal-detail-komparasi-om').style.display='none'" style="background:none; border:none; font-size:24px; cursor:pointer; color:#8f9bba;">&times;</button>
+                                        </div>
+
+                                        <!-- RIWAYAT DOKUMEN PENERIMAAN MENYAMPING (HORIZONTAL FLOW) -->
+                                        <div style="margin-bottom:14px; flex-shrink:0;">
+                                            <span style="font-size:11px; font-weight:800; color:#4318ff; text-transform:uppercase; letter-spacing:0.5px; display:block; margin-bottom:8px;">Riwayat Dokumen Kedatangan Fisik (Menyamping):</span>
+                                            <div id="komp-modal-horizontal-receipts" style="display:flex; gap:10px; overflow-x:auto; padding-bottom:8px;">
+                                                <!-- Kartu horizontal diisi oleh JS -->
+                                            </div>
+                                        </div>
+
+                                        <!-- TABEL DETAIL KOMPARASI BARANG DALAM OM -->
+                                        <div class="table-container" style="flex:1; max-height:48vh; overflow-y:auto;">
+                                            <table class="table-thin" id="table-modal-komp-items">
+                                                <thead>
+                                                    <tr style="background:#f8fafc;">
+                                                        <th style="width:35px; text-align:center;">No</th>
+                                                        <th>Kode - Nama Barang - Motif</th>
+                                                        <th style="width:110px;">Kategori</th>
+                                                        <th style="width:100px; text-align:right;">Qty SJ (Order)</th>
+                                                        <th style="width:110px; text-align:right; color:#4318ff; background:#eff6ff;">Qty Hasil Cek</th>
+                                                        <th style="width:100px; text-align:right;">Selisih</th>
+                                                        <th style="width:120px; text-align:center;">Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="tbody-modal-komp-items">
+                                                    <!-- Diisi oleh JS -->
+                                                </tbody>
+                                                <tfoot id="tfoot-modal-komp-items"></tfoot>
+                                            </table>
+                                        </div>
+
+                                        <div style="display:flex; justify-content:flex-end; margin-top:14px; border-top:1px solid #e2e8f0; padding-top:12px; flex-shrink:0;">
+                                            <button type="button" class="btn-modern" style="background:#f1f5f9; color:#475569;" onclick="document.getElementById('modal-detail-komparasi-om').style.display='none'">Tutup Rincian</button>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -3673,7 +3683,7 @@
 
     <script>
         // 1. MASUKKAN URL TERBARU HASIL DEPLOY LANGKAH 1 KE DALAM TANDA KUTIP DI BAWAH INI:
-        const GAS_URL = "https://script.google.com/macros/s/AKfycbxkbHa5EV1d_3Q_uSoA1Qq_VtQXWfWIazP29NMxO5WCLxq7GgGykK8k3LUTpGB3nFBSTw/exec";         
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbxxjnbpAyY6Q1hHm9nOsKSfN4PPPCHlKwC6-EMyuEEQRuwdAFDjFzs6zeoiFX0KaWl5oA/exec";         
 
         // 2. HELPER: Parser Nominal Desimal Aman (Presisi Angka Murni)
         function parseNominalFrontend(val) {
@@ -7101,24 +7111,13 @@
                 const qSudahTerima = parseFloat(tr.querySelector('.bbk-item-sudah-terima')?.value) || 0;
                 const ket = tr.querySelector('.bbk-item-ket')?.value.trim() || '';
 
-                // PERBAIKAN POIN 1: Selisih dihitung terhadap target batch kedatangan saat ini
-                const diff = qFisik - qTargetBatch;
-                let ketDiff = '';
-                if (diff === 0) {
-                    ketDiff = qSudahTerima > 0 ? `[Susulan ${qFisik} Pcs - Lunas]` : `[Sesuai]`;
-                } else if (diff < 0) {
-                    ketDiff = `[Kurang ${Math.abs(diff)} Pcs dari sisa ${qTargetBatch}]`;
-                } else {
-                    ketDiff = `[Lebih +${diff} Pcs dari sisa ${qTargetBatch}]`;
-                }
-
-                const finalKet = [ket, ketDiff].filter(Boolean).join(' ') || '-';
+                const userKet = tr.querySelector('.bbk-item-ket')?.value.trim() || '';
 
                 items.push({
                     barang: `${kode} - ${nama} - ${motif}`,
-                    qty: qFisik,              // Fisik kedatangan batch ini
-                    qtyDokumen: qTargetBatch, // Target kedatangan batch ini (bukan total awal)
-                    keterangan: finalKet
+                    qty: qFisik,
+                    qtyDokumen: qTargetBatch,
+                    keterangan: userKet // Murni hanya keterangan dari user, tanpa teks otomatis
                 });
             });
 
@@ -14920,11 +14919,13 @@
       }
 
       // =========================================================================
-      // MESIN HALAMAN KOMPARASI SJ VS HASIL CEK (SHEET CONTROL_OM_MASUK)
+      // MESIN KOMPARASI SJ VS HASIL CEK (BERBASIS LIST PER OM PER PELANGGAN)
       // =========================================================================
       window.rawKomparasiBbkData = [];
-      window.filteredKomparasiRows = [];
+      window.komparasiOmGroups = [];
+      window.filteredKomparasiGroups = [];
       window.komparasiCurrentPage = 1;
+      window.komparasiSortDirections = {};
 
       function openKomparasiPage() {
           switchView('komparasi-bbk');
@@ -14936,7 +14937,7 @@
           if (tbody) {
               tbody.innerHTML = `
                   <tr>
-                      <td colspan="10" style="text-align:center; padding:35px;">
+                      <td colspan="7" style="text-align:center; padding:35px;">
                           <div class="cube-loader" style="transform:scale(0.75); margin-bottom:8px;">
                               <div class="cube">
                                   <div class="cube-face cube-face-front"></div><div class="cube-face cube-face-back"></div>
@@ -14944,31 +14945,97 @@
                                   <div class="cube-face cube-face-top"></div><div class="cube-face cube-face-bottom"></div>
                               </div>
                           </div>
-                          <span style="color:#4318ff; font-weight:700; font-size:13px;">Menyinkronkan & membaca data sheet CONTROL_OM_MASUK...</span>
+                          <span style="color:#4318ff; font-weight:700; font-size:13px;">Menyinkronkan OM...</span>
                       </td>
                   </tr>`;
           }
 
           try {
+              // Muat juga detail BBK di latar belakang jika belum ada
+              if (!window.rawBbkDetailData || window.rawBbkDetailData.length === 0) {
+                  panggilBackend('getBbkDetailData', {}).then(res => { window.rawBbkDetailData = res || []; });
+              }
+
               const res = await panggilBackend('getKomparasiControlOmData', {});
               if (res && res.success) {
                   window.rawKomparasiBbkData = res.data || [];
+                  buildKomparasiOmGroups();
                   populateKomparasiSuppliers();
                   filterKomparasiBbkData();
               } else {
-                  if (tbody) tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#ee5d50; padding:25px;">Gagal memuat: ${res ? res.message : 'Error server'}</td></tr>`;
+                  if (tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#ee5d50; padding:25px;">Gagal memuat: ${res ? res.message : 'Error server'}</td></tr>`;
               }
           } catch (err) {
-              if (tbody) tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#ee5d50; padding:25px;">Koneksi error: ${err.message}</td></tr>`;
+              if (tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#ee5d50; padding:25px;">Koneksi error: ${err.message}</td></tr>`;
           }
+      }
+
+      // KELOMPOKKAN DATA MENJADI LIST PER NO OM PER PELANGGAN
+      function buildKomparasiOmGroups() {
+          const raw = window.rawKomparasiBbkData || [];
+          const omMap = new Map();
+
+          raw.forEach(r => {
+              if (!Array.isArray(r) || !r[2]) return;
+              // 0:Unit, 1:Tgl OM, 2:No OM, 3:Supplier, 4:Kode, 5:Nama, 6:Kategori, 7:Motif, 8:Qty SJ, 9:Qty Fisik, 10:Selisih, 11:Status Cek, 12:Status Appr, 13:Ref BBK
+              const unit = String(r[0] || 'CV JHB 1').trim();
+              const tglOm = String(r[1] || '-').trim();
+              const noOm = String(r[2] || '').trim();
+              const supplier = String(r[3] || '-').trim();
+              if (!noOm) return;
+
+              const groupKey = `${noOm.toUpperCase()}___${supplier.toUpperCase()}___${unit.toUpperCase()}`;
+
+              if (!omMap.has(groupKey)) {
+                  omMap.set(groupKey, {
+                      unit: unit,
+                      tglOm: tglOm,
+                      noOm: noOm,
+                      supplier: supplier,
+                      totalQtySj: 0,
+                      totalHasilCek: 0,
+                      items: [],
+                      refDocsSet: new Set()
+                  });
+              }
+
+              const g = omMap.get(groupKey);
+              const qSj = parseFloat(String(r[8] || '0').replace(/[^0-9.-]/g, '')) || 0;
+              const qFisik = parseFloat(String(r[9] || '0').replace(/[^0-9.-]/g, '')) || 0;
+              const selisih = qFisik - qSj;
+
+              g.totalQtySj += qSj;
+              g.totalHasilCek += qFisik;
+
+              // Kumpulkan referensi dokumen
+              const docRefs = String(r[13] || '').split(/[,;\n]/).map(d => d.trim()).filter(Boolean);
+              docRefs.forEach(d => { if (d && d !== '-') g.refDocsSet.add(d); });
+
+              g.items.push({
+                  kode: String(r[4] || '-').trim(),
+                  nama: String(r[5] || '-').trim(),
+                  kategori: String(r[6] || '-').trim(),
+                  motif: String(r[7] || '-').trim(),
+                  qtySj: qSj,
+                  hasilCek: qFisik,
+                  selisih: selisih,
+                  statusItem: String(r[11] || '-').trim()
+              });
+          });
+
+          // Tentukan Status Final per OM: Selesai atau Belum Selesai
+          window.komparasiOmGroups = Array.from(omMap.values()).map(g => {
+              const isAllChecked = (g.totalHasilCek >= g.totalQtySj && g.totalQtySj > 0);
+              g.status = isAllChecked ? "Selesai" : "Belum Selesai";
+              return g;
+          });
       }
 
       function populateKomparasiSuppliers() {
           const selectEl = document.getElementById('filter-komp-supplier');
           if (!selectEl) return;
           const cur = selectEl.value;
-          // Index 3: Supplier
-          const suppliers = [...new Set((window.rawKomparasiBbkData || []).map(r => String(r[3] || '').trim()).filter(Boolean))].sort();
+          const suppliers = [...new Set((window.komparasiOmGroups || []).map(g => g.supplier).filter(Boolean))].sort();
           selectEl.innerHTML = '<option value="">Semua Supplier</option>';
           suppliers.forEach(s => {
               selectEl.innerHTML += `<option value="${s}">${s}</option>`;
@@ -14977,69 +15044,57 @@
       }
 
       function filterKomparasiBbkData() {
-          if (!window.rawKomparasiBbkData) return;
-
           const unit = (document.getElementById('filter-komp-unit')?.value || '').toLowerCase().replace(/^cv\s*/i, '');
           const supplier = (document.getElementById('filter-komp-supplier')?.value || '').toLowerCase().trim();
           const status = (document.getElementById('filter-komp-status')?.value || '').toLowerCase().trim();
           const keyword = (document.getElementById('filter-komp-search')?.value || '').toLowerCase().trim();
           const keywords = keyword.split(/\s+/).filter(Boolean);
 
-          let totSj = 0, totFisik = 0, totSelisih = 0;
-
-          const filtered = window.rawKomparasiBbkData.filter(row => {
-              if (!Array.isArray(row) || !row[2]) return false;
-
-              // 0: Unit, 1: Tgl OM, 2: No OM, 3: Supplier, 4: Kode, 5: Nama, 6: Kategori, 7: Motif, 8: Qty SJ, 9: Qty Fisik, 10: Selisih, 11: Status Cek, 12: Status Appr, 13: Ref BBK
-              const rUnit = String(row[0] || '').toLowerCase();
-              const rSup = String(row[3] || '').toLowerCase();
-              const rStatus = String(row[11] || '').toLowerCase();
+          const filtered = (window.komparasiOmGroups || []).filter(g => {
+              const rUnit = g.unit.toLowerCase();
+              const rSup = g.supplier.toLowerCase();
+              const rStatus = g.status.toLowerCase();
 
               const matchUnit = unit === '' || rUnit.includes(unit);
               const matchSup = supplier === '' || rSup === supplier;
-              const matchStatus = status === '' || rStatus.includes(status);
+              const matchStatus = status === '' || rStatus === status;
 
               const matchSearch = keywords.length === 0 || keywords.every(kw => 
-                  row.some(cell => String(cell || '').toLowerCase().includes(kw))
+                  g.noOm.toLowerCase().includes(kw) || 
+                  g.supplier.toLowerCase().includes(kw) ||
+                  g.items.some(it => it.kode.toLowerCase().includes(kw) || it.nama.toLowerCase().includes(kw))
               );
 
               return matchUnit && matchSup && matchStatus && matchSearch;
           });
 
-          // Akumulasi Statistik
-          filtered.forEach(r => {
-              const qSj = parseFloat(String(r[8] || '0').replace(/[^0-9.-]/g, '')) || 0;
-              const qFisik = parseFloat(String(r[9] || '0').replace(/[^0-9.-]/g, '')) || 0;
-              const selisih = qFisik - qSj;
+          window.filteredKomparasiGroups = filtered;
+          renderKomparasiBbkTable(filtered, 1);
+      }
 
-              totSj += qSj;
-              totFisik += qFisik;
-              totSelisih += selisih;
+      // FUNGSI SORTIR A-Z / Z-A PADA HEADER
+      function sortKomparasiBy(colKey) {
+          const curDir = window.komparasiSortDirections[colKey] || 'asc';
+          const isAsc = (curDir === 'asc');
+
+          (window.filteredKomparasiGroups || []).sort((a, b) => {
+              let valA = String(a[colKey] || '').toLowerCase();
+              let valB = String(b[colKey] || '').toLowerCase();
+              return isAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
           });
 
-          const pct = totSj > 0 ? Math.min(100, Math.round((totFisik / totSj) * 100)) : (totFisik > 0 ? 100 : 0);
-
-          document.getElementById('stat-komp-total-sj').innerHTML = `${totSj.toLocaleString('id-ID')} <span style="font-size:13px; color:#8f9bba;">Pcs</span>`;
-          document.getElementById('stat-komp-total-fisik').innerHTML = `${totFisik.toLocaleString('id-ID')} <span style="font-size:13px; color:#8f9bba;">Pcs</span>`;
-          document.getElementById('stat-komp-total-selisih').innerHTML = `${totSelisih.toLocaleString('id-ID')} <span style="font-size:13px; color:#8f9bba;">Pcs</span>`;
-          document.getElementById('stat-komp-pct').textContent = `${pct}%`;
-          document.getElementById('stat-komp-om-count').textContent = `${filtered.length} Baris Item`;
-
-          window.filteredKomparasiRows = filtered;
-          renderKomparasiBbkTable(filtered, 1);
+          window.komparasiSortDirections[colKey] = isAsc ? 'desc' : 'asc';
+          renderKomparasiBbkTable(window.filteredKomparasiGroups, window.komparasiCurrentPage);
       }
 
       function renderKomparasiBbkTable(data, page = 1) {
           window.komparasiCurrentPage = page;
           const tbody = document.getElementById('tbody-komparasi-bbk');
-          const tfoot = document.getElementById('tfoot-komparasi-bbk');
           if (!tbody) return;
 
           tbody.innerHTML = '';
-          if (tfoot) tfoot.innerHTML = '';
-
           if (!data || data.length === 0) {
-              tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:25px; color:#8f9bba;">Tidak ada data komparasi yang sesuai kriteria.</td></tr>';
+              tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:25px; color:#8f9bba;">Tidak ada data OM yang cocok.</td></tr>';
               return;
           }
 
@@ -15051,79 +15106,30 @@
           let end = start + limit;
           let pageData = data.slice(start, end);
 
-          pageData.forEach(r => {
+          pageData.forEach((g, idx) => {
               const tr = document.createElement('tr');
+              const isSelesai = (g.status === "Selesai");
 
-              const cleanMotif = (r[7] && r[7] !== '-') ? ` - ${r[7]}` : '';
-              const formatBarang = `<b style="color:#1e1b4b;">${r[4]}</b> - ${r[5]}${cleanMotif}`;
-
-              const qSj = parseFloat(String(r[8] || '0').replace(/[^0-9.-]/g, '')) || 0;
-              const qFisik = parseFloat(String(r[9] || '0').replace(/[^0-9.-]/g, '')) || 0;
-              const selisih = qFisik - qSj;
-
-              // Badge Status Cek
-              const statusStr = String(r[11] || 'Belum Dicek').trim();
-              let badgeStatus = `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#f1f5f9; color:#64748b;">${statusStr}</span>`;
-              if (statusStr.toLowerCase().includes('selesai')) {
-                  badgeStatus = `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#ebfcf6; color:#05cd99;">✅ Selesai Dicek</span>`;
-              } else if (statusStr.toLowerCase().includes('parsial')) {
-                  badgeStatus = `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#fef3c7; color:#d97706;">⏳ Parsial</span>`;
-              }
-
-              // Badge Selisih
-              let badgeSelisih = `<span style="color:#05cd99; font-weight:800;">0</span>`;
-              if (selisih < 0) {
-                  badgeSelisih = `<span style="color:#ee5d50; font-weight:800;">${selisih.toLocaleString('id-ID')}</span>`;
-              } else if (selisih > 0) {
-                  badgeSelisih = `<span style="color:#0284c7; font-weight:800;">+${selisih.toLocaleString('id-ID')}</span>`;
-              }
-
-              // Format Referensi Dokumen
-              const refDocsRaw = String(r[13] || '-').trim();
-              let refDocsHtml = '<span style="color:#cbd5e1;">-</span>';
-              if (refDocsRaw && refDocsRaw !== '-') {
-                  const docArr = refDocsRaw.split(/[,;\n]/).map(d => d.trim()).filter(Boolean);
-                  refDocsHtml = `<div style="display:flex; flex-wrap:wrap; gap:4px;">` + 
-                      docArr.map(d => `<span style="font-size:10.5px; font-weight:700; background:#e0e5ff; color:#4318ff; padding:2px 6px; border-radius:4px;">${d}</span>`).join('') +
-                  `</div>`;
-              }
+              const badgeStatus = isSelesai ? 
+                  `<span style="font-size:11px; font-weight:800; padding:4px 10px; border-radius:6px; background:#ebfcf6; color:#05cd99;">✅ Selesai</span>` : 
+                  `<span style="font-size:11px; font-weight:800; padding:4px 10px; border-radius:6px; background:#ffedd5; color:#f97316;">⏳ Belum Selesai</span>`;
 
               tr.innerHTML = `
-                  <td>${r[0]}</td>
-                  <td style="font-weight:700; color:#4318ff;">${r[2]}</td>
-                  <td style="font-size:12px; color:#2b3674; font-weight:600;">${r[3]}</td>
-                  <td style="line-height:1.3;">${formatBarang}</td>
-                  <td>${r[6]}</td>
-
-                  <td style="text-align:right; font-weight:800; color:#2b3674;">${qSj.toLocaleString('id-ID')}</td>
-                  <td style="text-align:right; font-weight:800; color:#4318ff; background:#eff6ff;">${qFisik.toLocaleString('id-ID')}</td>
-                  <td style="text-align:right;">${badgeSelisih}</td>
-
+                  <td style="text-align:center;">${start + idx + 1}</td>
+                  <td style="font-weight:600;">${g.unit}</td>
+                  <td>${g.tglOm}</td>
+                  <td style="font-weight:800; color:#4318ff;">${g.noOm}</td>
+                  <td style="font-weight:700; color:#1e1b4b;">${g.supplier}</td>
                   <td style="text-align:center;">${badgeStatus}</td>
-                  <td style="font-size:11.5px;">${refDocsHtml}</td>
+                  <td style="text-align:center;">
+                      <button class="btn-modern" style="background:#ffedd5; color:#c2410c; border:1px solid #fdba74; padding:5px 12px; font-size:11.5px; font-weight:800;" onclick="openDetailKomparasiOmModal('${g.noOm.replace(/'/g, "\\'")}', '${g.supplier.replace(/'/g, "\\'")}')">
+                          Buka Detail &rarr;
+                      </button>
+                  </td>
               `;
               tbody.appendChild(tr);
           });
 
-          // FOOTER TOTAL KESELURUHAN (PINNED TFOOT)
-          let sumSj = 0, sumFisik = 0;
-          data.forEach(r => {
-              sumSj += parseFloat(String(r[8] || '0').replace(/[^0-9.-]/g, '')) || 0;
-              sumFisik += parseFloat(String(r[9] || '0').replace(/[^0-9.-]/g, '')) || 0;
-          });
-          const sumDiff = sumFisik - sumSj;
-
-          tfoot.innerHTML = `
-              <tr>
-                  <td colspan="5" style="text-align:right; font-weight:800; color:#2b3674; padding:10px 12px; font-size:12.5px;">TOTAL KESELURUHAN :</td>
-                  <td style="text-align:right; font-weight:800; color:#2b3674; font-size:13.5px;">${sumSj.toLocaleString('id-ID')}</td>
-                  <td style="text-align:right; font-weight:800; color:#4318ff; font-size:13.5px; background:#e0e5ff;">${sumFisik.toLocaleString('id-ID')}</td>
-                  <td style="text-align:right; font-weight:800; color:${sumDiff < 0 ? '#ee5d50' : '#05cd99'}; font-size:13.5px;">${sumDiff.toLocaleString('id-ID')}</td>
-                  <td colspan="2"></td>
-              </tr>
-          `;
-
-          // Pagination
           renderKomparasiPagination(data.length, limit, page);
       }
 
@@ -15140,7 +15146,7 @@
           prevBtn.className = 'btn-modern';
           prevBtn.style.padding = '4px 10px';
           prevBtn.disabled = (curPage === 1);
-          prevBtn.onclick = () => renderKomparasiBbkTable(window.filteredKomparasiRows, curPage - 1);
+          prevBtn.onclick = () => renderKomparasiBbkTable(window.filteredKomparasiGroups, curPage - 1);
           container.appendChild(prevBtn);
 
           let startP = Math.max(1, curPage - 2);
@@ -15154,7 +15160,7 @@
                   b.style.background = '#f4f7fe';
                   b.style.color = '#4318ff';
               }
-              b.onclick = () => renderKomparasiBbkTable(window.filteredKomparasiRows, p);
+              b.onclick = () => renderKomparasiBbkTable(window.filteredKomparasiGroups, p);
               container.appendChild(b);
           }
 
@@ -15163,33 +15169,161 @@
           nextBtn.className = 'btn-modern';
           nextBtn.style.padding = '4px 10px';
           nextBtn.disabled = (curPage === totalPages);
-          nextBtn.onclick = () => renderKomparasiBbkTable(window.filteredKomparasiRows, curPage + 1);
+          nextBtn.onclick = () => renderKomparasiBbkTable(window.filteredKomparasiGroups, curPage + 1);
           container.appendChild(nextBtn);
       }
 
+      // FUNGSI MODAL POPUP: TAMPILKAN RINCIAN KEDATANGAN MENYAMPING & TABEL ITEM OM
+      function openDetailKomparasiOmModal(targetNoOm, targetSupplier) {
+          const group = (window.komparasiOmGroups || []).find(g => 
+              g.noOm.toUpperCase() === targetNoOm.toUpperCase() && 
+              g.supplier.toUpperCase() === targetSupplier.toUpperCase()
+          );
+          if (!group) return;
+
+          document.getElementById('komp-modal-title').textContent = `Rekonsiliasi OM: ${group.noOm}`;
+          document.getElementById('komp-modal-subtitle').textContent = `Pelanggan: ${group.supplier} | Unit: ${group.unit} | Tgl OM: ${group.tglOm}`;
+
+          // 1. CARI RIWAYAT DOKUMEN PENERIMAAN FISIK DI DATA DETAIL (MENYAMPING)
+          const receiptsContainer = document.getElementById('komp-modal-horizontal-receipts');
+          receiptsContainer.innerHTML = '';
+
+          const bbkDetails = (window.rawBbkDetailData || []).filter(r => 
+              String(r[8] || '').trim().toUpperCase() === targetNoOm.toUpperCase()
+          );
+
+          // Kelompokkan per Nomor Dokumen BBK
+          const docReceiptsMap = new Map();
+          bbkDetails.forEach(d => {
+              const docNo = String(d[3] || '-').trim();
+              if (!docNo || docNo === '-') return;
+
+              if (!docReceiptsMap.has(docNo)) {
+                  docReceiptsMap.set(docNo, {
+                      docNo: docNo,
+                      tgl: d[1] || '-',
+                      shift: d[5] || '-',
+                      operator: d[4] || 'Operator',
+                      refSj: d[7] || '-',
+                      totalChecked: 0
+                  });
+              }
+              const itemChecked = parseFloat(d[13]) || 0;
+              docReceiptsMap.get(docNo).totalChecked += itemChecked;
+          });
+
+          const docReceiptsList = Array.from(docReceiptsMap.values());
+
+          if (docReceiptsList.length === 0) {
+              receiptsContainer.innerHTML = '<span style="font-size:12px; color:#8f9bba; font-style:italic;">Belum ada dokumen fisik yang dicek untuk No. OM ini.</span>';
+          } else {
+              docReceiptsList.forEach(dr => {
+                  const card = document.createElement('div');
+                  card.style.cssText = 'background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; min-width:230px; flex-shrink:0;';
+                  card.innerHTML = `
+                      <div style="font-weight:800; color:#4318ff; font-size:13px; margin-bottom:2px;">${dr.docNo}</div>
+                      <div style="font-size:11px; color:#64748b;">📅 Tgl: <b>${dr.tgl}</b> (${dr.shift})</div>
+                      <div style="font-size:11px; color:#2b3674;">👤 Oleh: <b>${dr.operator}</b></div>
+                      <div style="font-size:11px; color:#64748b;">📄 No. SJ Fisik: <b>${dr.refSj}</b></div>
+                      <div style="font-size:12px; color:#05cd99; font-weight:800; margin-top:5px; border-top:1px dashed #cbd5e1; padding-top:4px;">
+                          Fisik Dicek: ${dr.totalChecked.toLocaleString('id-ID')} Pcs
+                      </div>
+                  `;
+                  receiptsContainer.appendChild(card);
+              });
+          }
+
+          // 2. TAMPILKAN TABEL ITEM BARANG DALAM OM TERSEBUT
+          const tbody = document.getElementById('tbody-modal-komp-items');
+          const tfoot = document.getElementById('tfoot-modal-komp-items');
+          tbody.innerHTML = '';
+          if (tfoot) tfoot.innerHTML = '';
+
+          let sumSj = 0, sumFisik = 0;
+
+          group.items.forEach((it, idx) => {
+              sumSj += it.qtySj;
+              sumFisik += it.hasilCek;
+
+              const cleanMotif = (it.motif && it.motif !== '-') ? ` - ${it.motif}` : '';
+              const formatBarang = `<b style="color:#1e1b4b;">${it.kode}</b> - ${it.nama}${cleanMotif}`;
+
+              let badgeSelisih = `<span style="color:#05cd99; font-weight:800;">0</span>`;
+              if (it.selisih < 0) {
+                  badgeSelisih = `<span style="color:#ee5d50; font-weight:800;">${it.selisih.toLocaleString('id-ID')}</span>`;
+              } else if (it.selisih > 0) {
+                  badgeSelisih = `<span style="color:#0284c7; font-weight:800;">+${it.selisih.toLocaleString('id-ID')}</span>`;
+              }
+
+              const isItemComplete = (it.hasilCek >= it.qtySj && it.qtySj > 0);
+              const badgeItemStatus = isItemComplete ? 
+                  `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:6px; background:#ebfcf6; color:#05cd99;">Selesai</span>` : 
+                  `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:6px; background:#fef3c7; color:#d97706;">Parsial</span>`;
+
+              const tr = document.createElement('tr');
+              tr.innerHTML = `
+                  <td style="text-align:center;">${idx + 1}</td>
+                  <td>${formatBarang}</td>
+                  <td>${it.kategori}</td>
+                  <td style="text-align:right; font-weight:700;">${it.qtySj.toLocaleString('id-ID')}</td>
+                  <td style="text-align:right; font-weight:800; color:#4318ff; background:#eff6ff;">${it.hasilCek.toLocaleString('id-ID')}</td>
+                  <td style="text-align:right;">${badgeSelisih}</td>
+                  <td style="text-align:center;">${badgeItemStatus}</td>
+              `;
+              tbody.appendChild(tr);
+          });
+
+          // FOOTER TOTAL MODAL
+          const totalDiff = sumFisik - sumSj;
+          if (tfoot) {
+              tfoot.innerHTML = `
+                  <tr style="background:#f8fafc; border-top:2px solid #cbd5e1;">
+                      <td colspan="3" style="text-align:right; font-weight:800; color:#2b3674; padding:8px 10px;">TOTAL :</td>
+                      <td style="text-align:right; font-weight:800; color:#2b3674;">${sumSj.toLocaleString('id-ID')}</td>
+                      <td style="text-align:right; font-weight:800; color:#4318ff; background:#e0e5ff;">${sumFisik.toLocaleString('id-ID')}</td>
+                      <td style="text-align:right; font-weight:800; color:${totalDiff < 0 ? '#ee5d50' : '#05cd99'};">${totalDiff.toLocaleString('id-ID')}</td>
+                      <td></td>
+                  </tr>
+              `;
+          }
+
+          document.getElementById('modal-detail-komparasi-om').style.display = 'flex';
+      }
+
       function exportKomparasiToExcel() {
-          const data = window.filteredKomparasiRows || [];
+          const data = window.filteredKomparasiGroups || [];
           if (data.length === 0) return showDialog("Tidak ada data komparasi untuk diekspor!", "warning");
 
-          const headers = ["Unit", "Tgl OM", "No. OM", "Supplier", "Kode", "Nama Barang", "Kategori", "Motif", "Qty SJ", "Qty Hasil Cek", "Selisih", "Status Cek", "Status Appr", "No. Ref Dokumen BBK"];
+          const headers = ["No", "Unit", "Tgl OM", "No OM", "Supplier", "Total Qty SJ", "Total Hasil Cek", "Selisih", "Status"];
+          const dataRows = data.map((g, idx) => [
+              idx + 1,
+              g.unit,
+              g.tglOm,
+              g.noOm,
+              g.supplier,
+              g.totalQtySj,
+              g.totalHasilCek,
+              g.totalHasilCek - g.totalQtySj,
+              g.status
+          ]);
+
           const wsData = [
-              ["Laporan Komparasi Surat Jalan vs Hasil Pengecekan Fisik"],
+              ["Laporan Komparasi Surat Jalan vs Hasil Pengecekan Fisik (Per OM)"],
               [`Tanggal Export : ${new Date().toISOString().slice(0,10)}`],
               [],
               headers,
-              ...data
+              ...dataRows
           ];
 
           const ws = XLSX.utils.aoa_to_sheet(wsData);
           ws['!cols'] = [
-              { wch: 12 }, { wch: 14 }, { wch: 20 }, { wch: 28 }, { wch: 15 }, 
-              { wch: 35 }, { wch: 16 }, { wch: 15 }, { wch: 13 }, { wch: 15 }, 
-              { wch: 13 }, { wch: 16 }, { wch: 14 }, { wch: 30 }
+              { wch: 6 }, { wch: 14 }, { wch: 14 }, { wch: 22 }, { wch: 30 }, 
+              { wch: 15 }, { wch: 15 }, { wch: 15 }, { wch: 16 }
           ];
 
           const wb = XLSX.utils.book_new();
-          XLSX.utils.book_append_sheet(wb, ws, "Komparasi_SJ_vs_Hasil_Cek");
-          XLSX.writeFile(wb, `Komparasi_SJ_vs_Hasil_Cek_${new Date().toISOString().slice(0,10)}.xlsx`);
+          XLSX.utils.book_append_sheet(wb, ws, "Komparasi_OM");
+          XLSX.writeFile(wb, `Komparasi_OM_Masuk_${new Date().toISOString().slice(0,10)}.xlsx`);
       }
 
     </script>
