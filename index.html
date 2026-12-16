@@ -14899,7 +14899,27 @@
           });
 
           const wsData = [
-              ["Laporan Rekapitulasi Mutasi Produksi // =========================================================================
+              ["Laporan Rekapitulasi Mutasi Produksi 2026"],
+              [`Periode         : ${monthLabel}`],
+              [`Acuan Baseline  : ${window.currentRpBaselineMode === 'fisik' ? 'Saldo Fisik (SO Des 2025)' : 'Saldo Data (Buku Des 2025)'}`],
+              [`Tanggal Export  : ${new Date().toISOString().slice(0, 10)}`],
+              [],
+              headers,
+              ...dataRows
+          ];
+
+          const ws = XLSX.utils.aoa_to_sheet(wsData);
+          ws['!cols'] = [
+              { wch: 14 }, { wch: 15 }, { wch: 35 }, { wch: 16 }, { wch: 15 }, { wch: 25 },
+              { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 20 }
+          ];
+
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, "Rekap_Mutasi_2026");
+          XLSX.writeFile(wb, `Rekap_Produksi_Mutasi_2026_${selectedMonth}.xlsx`);
+      }
+
+      // =========================================================================
       // MESIN HALAMAN KOMPARASI SJ VS HASIL CEK (SHEET CONTROL_OM_MASUK)
       // =========================================================================
       window.rawKomparasiBbkData = [];
@@ -15058,7 +15078,7 @@
                   badgeSelisih = `<span style="color:#0284c7; font-weight:800;">+${selisih.toLocaleString('id-ID')}</span>`;
               }
 
-              // Format Referensi Dokumen (Dibuat badge kecil rapi)
+              // Format Referensi Dokumen
               const refDocsRaw = String(r[13] || '-').trim();
               let refDocsHtml = '<span style="color:#cbd5e1;">-</span>';
               if (refDocsRaw && refDocsRaw !== '-') {
@@ -15170,27 +15190,7 @@
           const wb = XLSX.utils.book_new();
           XLSX.utils.book_append_sheet(wb, ws, "Komparasi_SJ_vs_Hasil_Cek");
           XLSX.writeFile(wb, `Komparasi_SJ_vs_Hasil_Cek_${new Date().toISOString().slice(0,10)}.xlsx`);
-      }2026"],
-              [`Periode         : ${monthLabel}`],
-              [`Acuan Baseline  : ${window.currentRpBaselineMode === 'fisik' ? 'Saldo Fisik (SO Des 2025)' : 'Saldo Data (Buku Des 2025)'}`],
-              [`Tanggal Export  : ${new Date().toISOString().slice(0, 10)}`],
-              [],
-              headers,
-              ...dataRows
-          ];
-
-          const ws = XLSX.utils.aoa_to_sheet(wsData);
-          ws['!cols'] = [
-              { wch: 14 }, { wch: 15 }, { wch: 35 }, { wch: 16 }, { wch: 15 }, { wch: 25 },
-              { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 18 }, { wch: 14 }, { wch: 20 }
-          ];
-
-          const wb = XLSX.utils.book_new();
-          XLSX.utils.book_append_sheet(wb, ws, "Rekap_Mutasi_2026");
-          XLSX.writeFile(wb, `Rekap_Produksi_Mutasi_2026_${selectedMonth}.xlsx`);
       }
-
-
 
     </script>
 </body>
