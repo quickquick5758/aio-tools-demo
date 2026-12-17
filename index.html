@@ -3748,126 +3748,161 @@
           }
         }
 
-        function renderHasilCekDariOm(omItems = [], riwayatCek = []) {
-            const tbody = document.getElementById('tbody-bbk-instant-items');
-            if (!tbody) return;
+        function getBbkSisaBelumCek(item = {}, cekMap = {}) {
+    const kode = String(item.kode || item.kodeBarang || item[0] || '').trim().toUpperCase();
+    const qtyOrderSj = Math.max(
+        0,
+        Number(item.qtyOrderSj ?? item.qtyOrder ?? item.qtySj ?? item.qty ?? item[3] ?? 0) || 0
+    );
 
-            const cekMap = {};
-            if (Array.isArray(riwayatCek)) {
-                riwayatCek.forEach(r => {
-                    const key = String(r.kode || r[0] || '').trim().toUpperCase();
-                    const qtySudah = Number(r.qtyCek ?? r.qty ?? r[1] ?? 0) || 0;
-                    if (key) cekMap[key] = (cekMap[key] || 0) + qtySudah;
-                });
-            }
+    if (item.sisaBelumCek !== undefined && item.sisaBelumCek !== null && item.sisaBelumCek !== '') {
+        return Math.max(0, Number(item.sisaBelumCek) || 0);
+    }
+    if (item.qtySisa !== undefined && item.qtySisa !== null && item.qtySisa !== '') {
+        return Math.max(0, Number(item.qtySisa) || 0);
+    }
 
-            if (!Array.isArray(omItems) || omItems.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:35px; color:#8f9bba;">Tidak ada item barang pada dokumen OM ini.</td></tr>`;
-                if (typeof updateBbkCheckedCounter === 'function') updateBbkCheckedCounter();
-                return;
-            }
+    const sudahCek = item.sudahCek !== undefined && item.sudahCek !== null
+        ? Math.max(0, Number(item.sudahCek) || 0)
+        : Math.max(0, (kode && cekMap[kode]) ? cekMap[kode] : 0);
 
-            tbody.innerHTML = omItems.map((item, idx) => {
-                const kode = String(item.kode || item[0] || '').trim();
-                const namaBarang = String(item.namaBarang || item.nama || item[1] || '').trim();
-                const motif = String(item.motif || item.warna || item[2] || '').trim();
-                const qtyOrderSj = Math.max(0, Number(item.qtyOrderSj ?? item.qtyOrder ?? item.qty ?? item[3] ?? 0) || 0);
-                const sudahCek = item.sudahCek !== undefined
-                    ? Math.max(0, Number(item.sudahCek) || 0)
-                    : Math.max(0, cekMap[kode.toUpperCase()] || 0);
-                const sisaBelumCek = Math.max(0, qtyOrderSj - sudahCek);
-                const labelBarang = [kode, namaBarang, motif].filter(Boolean).join(' - ') || '-';
-                const habis = sisaBelumCek === 0;
+    return Math.max(0, qtyOrderSj - sudahCek);
+}
 
-                return `
-                    <tr data-sisa="${sisaBelumCek}">
-                        <td style="text-align:center;">
-                            <input type="checkbox" class="chk-lg bbk-row-chk" ${habis ? 'disabled' : ''} onchange="updateBbkCheckedCounter && updateBbkCheckedCounter()">
-                        </td>
-                        <td style="text-align:center; font-weight:700; color:#8f9bba;">${idx + 1}</td>
-                        <td style="font-weight:700; color:#1e293b;">${labelBarang}</td>
-                        <td style="text-align:right; font-weight:700; color:#2b3674;">${qtyOrderSj.toLocaleString('id-ID')}</td>
-                        <td style="text-align:right; font-weight:800; color:#d97706; background:#fffbeb;">${sisaBelumCek.toLocaleString('id-ID')}</td>
-                        <td style="text-align:right; background:#eff6ff;">
-                            <input
-                                type="text"
-                                inputmode="numeric"
-                                class="form-control bbk-qty-fisik input-hasil-cek"
-                                placeholder="${sisaBelumCek}"
-                                data-max-sisa="${sisaBelumCek}"
-                                ${habis ? 'disabled value="0"' : ''}
-                                style="margin-top:0; padding:7px 10px; text-align:right; font-weight:800; color:#4318ff; background:#fff; border-color:#cbd5e1;"
-                                oninput="validasiHasilCekMelebihiSisa(this)"
-                                onkeydown="if(['ArrowUp','ArrowDown','e','E','+','-','.'].includes(event.key)) event.preventDefault();"
-                            >
-                        </td>
-                        <td class="cell-status-hasil-cek" style="text-align:center;">
-                            <span style="padding:3px 8px; border-radius:4px; font-size:11px; font-weight:700; background:${habis ? '#ebfcf6' : '#f1f5f9'}; color:${habis ? '#05cd99' : '#64748b'};">${habis ? 'Selesai' : 'Menunggu'}</span>
-                        </td>
-                        <td>
-                            <input type="text" class="form-control bbk-ket-item" placeholder="KETERANGAN..." oninput="this.value = this.value.toUpperCase()" style="margin-top:0; padding:7px 10px; font-size:12px;">
-                        </td>
-                    </tr>
-                `;
-            }).join('');
+function renderHasilCekDariOm(omItems = [], riwayatCek = []) {
+    const tbody = document.getElementById('tbody-bbk-instant-items');
+    if (!tbody) return;
 
-            if (typeof updateBbkCheckedCounter === 'function') updateBbkCheckedCounter();
+    const cekMap = {};
+    if (Array.isArray(riwayatCek)) {
+        riwayatCek.forEach(r => {
+            if (!r) return;
+            const key = String(r.kode || r.kodeBarang || r[0] || '').trim().toUpperCase();
+            const qtySudah = Number(r.qtyCek ?? r.qtyFisik ?? r.qty ?? r[1] ?? 0) || 0;
+            if (key) cekMap[key] = (cekMap[key] || 0) + qtySudah;
+        });
+    }
+
+    if (!Array.isArray(omItems) || omItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:35px; color:#8f9bba;">Tidak ada item barang pada dokumen OM ini.</td></tr>`;
+        if (typeof updateBbkCheckedCounter === 'function') updateBbkCheckedCounter();
+        return;
+    }
+
+    tbody.innerHTML = omItems.map((item, idx) => {
+        const kode = String(item.kode || item.kodeBarang || item[0] || '').trim();
+        const namaBarang = String(item.namaBarang || item.nama || item[1] || '').trim();
+        const motif = String(item.motif || item.warna || item[2] || '').trim();
+        const qtyOrderSj = Math.max(
+            0,
+            Number(item.qtyOrderSj ?? item.qtyOrder ?? item.qtySj ?? item.qty ?? item[3] ?? 0) || 0
+        );
+        const sisaBelumCek = getBbkSisaBelumCek(item, cekMap);
+        const labelBarang = [kode, namaBarang, motif].filter(Boolean).join(' - ') || '-';
+        const habis = sisaBelumCek === 0;
+        const ketDefault = String(item.keterangan || item.ket || '').trim().toUpperCase();
+
+        return `
+            <tr class="bbk-row-item" data-kode="${kode}" data-sisa-awal="${sisaBelumCek}" data-sisa-aktif="${sisaBelumCek}">
+                <td style="text-align:center;">
+                    <input type="checkbox" class="chk-lg bbk-row-chk" ${habis ? 'disabled' : ''} onchange="if (typeof updateBbkCheckedCounter === 'function') updateBbkCheckedCounter()">
+                </td>
+                <td style="text-align:center; font-weight:700; color:#8f9bba;">${idx + 1}</td>
+                <td style="font-weight:700; color:#1e293b;">${labelBarang}</td>
+                <td style="text-align:right; font-weight:700; color:#2b3674;">${qtyOrderSj.toLocaleString('id-ID')}</td>
+                <td class="cell-sisa-belum-cek" style="text-align:right; font-weight:800; color:#d97706; background:#fffbeb;">${sisaBelumCek.toLocaleString('id-ID')}</td>
+                <td style="text-align:right; background:#eff6ff;">
+                    <input
+                        type="text"
+                        inputmode="numeric"
+                        class="form-control bbk-qty-fisik input-hasil-cek"
+                        placeholder="0"
+                        value=""
+                        data-max-sisa="${sisaBelumCek}"
+                        ${habis ? 'disabled' : ''}
+                        style="margin-top:0; padding:7px 10px; text-align:right; font-weight:800; color:#4318ff; background:#fff; border-color:#cbd5e1;"
+                        oninput="validasiHasilCekMelebihiSisa(this)"
+                        onkeydown="if(['ArrowUp','ArrowDown','e','E','+','-','.'].includes(event.key)) event.preventDefault();"
+                    >
+                </td>
+                <td class="cell-status-hasil-cek" style="text-align:center;">
+                    <span style="padding:3px 8px; border-radius:4px; font-size:11px; font-weight:700; background:${habis ? '#ebfcf6' : '#f1f5f9'}; color:${habis ? '#05cd99' : '#64748b'};">${habis ? 'Selesai' : 'Menunggu'}</span>
+                </td>
+                <td>
+                    <input type="text" class="form-control bbk-ket-item" value="${ketDefault}" placeholder="KETERANGAN..." oninput="this.value = this.value.toUpperCase()" style="margin-top:0; padding:7px 10px; font-size:12px;">
+                </td>
+            </tr>
+        `;
+    }).join('');
+
+    if (typeof updateBbkCheckedCounter === 'function') updateBbkCheckedCounter();
+}
+
+function validasiHasilCekMelebihiSisa(inputEl) {
+    if (!inputEl) return;
+    const digitsOnly = inputEl.value.replace(/[^0-9]/g, '');
+    const tr = inputEl.closest('tr');
+    const maxSisa = Number(inputEl.getAttribute('data-max-sisa') || 0);
+    const sisaCell = tr ? tr.querySelector('.cell-sisa-belum-cek') : null;
+    const statusCell = tr ? tr.querySelector('.cell-status-hasil-cek') : null;
+    const chk = tr ? tr.querySelector('.bbk-row-chk') : null;
+
+    if (digitsOnly === '') {
+        inputEl.value = '';
+        if (tr) tr.setAttribute('data-sisa-aktif', String(maxSisa));
+        if (sisaCell) sisaCell.textContent = maxSisa.toLocaleString('id-ID');
+        if (statusCell) {
+            statusCell.innerHTML = `<span style="padding:3px 8px; border-radius:4px; font-size:11px; font-weight:700; background:#f1f5f9; color:#64748b;">Menunggu</span>`;
+        }
+        if (typeof updateBbkCheckedCounter === 'function') updateBbkCheckedCounter();
+        return;
+    }
+
+    const qtyInput = parseInt(digitsOnly, 10);
+
+    if (qtyInput > maxSisa) {
+        inputEl.value = '0';
+        inputEl.style.borderColor = '#ee5d50';
+        inputEl.style.backgroundColor = '#fce8e8';
+        inputEl.style.color = '#ee5d50';
+        if (tr) tr.setAttribute('data-sisa-aktif', String(maxSisa));
+        if (sisaCell) sisaCell.textContent = maxSisa.toLocaleString('id-ID');
+
+        if (statusCell) {
+            statusCell.innerHTML = `<span style="padding:3px 8px; border-radius:4px; font-size:11px; font-weight:700; background:#fce8e8; color:#ee5d50;">Melebihi Sisa (0)</span>`;
         }
 
-        function validasiHasilCekMelebihiSisa(inputEl) {
-            if (!inputEl) return;
-            const digitsOnly = inputEl.value.replace(/[^0-9]/g, '');
-            const tr = inputEl.closest('tr');
-            const statusCell = tr ? tr.querySelector('.cell-status-hasil-cek') : null;
-            const chk = tr ? tr.querySelector('.bbk-row-chk') : null;
-
-            if (digitsOnly === '') {
-                inputEl.value = '';
-                if (statusCell) {
-                    statusCell.innerHTML = `<span style="padding:3px 8px; border-radius:4px; font-size:11px; font-weight:700; background:#f1f5f9; color:#64748b;">Menunggu</span>`;
-                }
-                return;
-            }
-
-            const maxSisa = Number(inputEl.getAttribute('data-max-sisa') || 0);
-            const qtyInput = parseInt(digitsOnly, 10);
-
-            if (qtyInput > maxSisa) {
-                inputEl.value = '0';
-                inputEl.style.borderColor = '#ee5d50';
-                inputEl.style.backgroundColor = '#fce8e8';
-                inputEl.style.color = '#ee5d50';
-
-                if (statusCell) {
-                    statusCell.innerHTML = `<span style="padding:3px 8px; border-radius:4px; font-size:11px; font-weight:700; background:#fce8e8; color:#ee5d50;">Melebihi Sisa (0)</span>`;
-                }
-
-                if (typeof showCustomAlert === 'function') {
-                    showCustomAlert(
-                        'Melebihi Sisa Belum Cek',
-                        `Qty input (${qtyInput.toLocaleString('id-ID')}) melebihi sisa belum cek (${maxSisa.toLocaleString('id-ID')}). Sistem memaksa kembali ke qty 0.`,
-                        'warning'
-                    );
-                }
-
-                setTimeout(() => {
-                    inputEl.style.borderColor = '#cbd5e1';
-                    inputEl.style.backgroundColor = '#ffffff';
-                    inputEl.style.color = '#4318ff';
-                }, 1200);
-                return;
-            }
-
-            inputEl.value = String(qtyInput);
-            if (chk && qtyInput > 0) chk.checked = true;
-            if (statusCell) {
-                const sisaSetelah = maxSisa - qtyInput;
-                statusCell.innerHTML = sisaSetelah === 0
-                    ? `<span style="padding:3px 8px; border-radius:4px; font-size:11px; font-weight:700; background:#ebfcf6; color:#05cd99;">Pas Sisa</span>`
-                    : `<span style="padding:3px 8px; border-radius:4px; font-size:11px; font-weight:700; background:#ffedd5; color:#f97316;">Sisa ${sisaSetelah.toLocaleString('id-ID')}</span>`;
-            }
-            if (typeof updateBbkCheckedCounter === 'function') updateBbkCheckedCounter();
+        if (typeof showCustomAlert === 'function') {
+            showCustomAlert(
+                'Melebihi Sisa Belum Cek',
+                `Qty input (${qtyInput.toLocaleString('id-ID')}) melebihi sisa belum cek (${maxSisa.toLocaleString('id-ID')}). Sistem mengembalikan ke 0.`,
+                'warning'
+            );
         }
+
+        setTimeout(() => {
+            inputEl.style.borderColor = '#cbd5e1';
+            inputEl.style.backgroundColor = '#ffffff';
+            inputEl.style.color = '#4318ff';
+        }, 1200);
+        if (typeof updateBbkCheckedCounter === 'function') updateBbkCheckedCounter();
+        return;
+    }
+
+    const sisaSetelahCek = Math.max(0, maxSisa - qtyInput);
+    inputEl.value = String(qtyInput);
+    if (tr) tr.setAttribute('data-sisa-aktif', String(sisaSetelahCek));
+    if (sisaCell) sisaCell.textContent = sisaSetelahCek.toLocaleString('id-ID');
+    if (chk && qtyInput > 0) chk.checked = true;
+
+    if (statusCell) {
+        statusCell.innerHTML = sisaSetelahCek === 0
+            ? `<span style="padding:3px 8px; border-radius:4px; font-size:11px; font-weight:700; background:#ebfcf6; color:#05cd99;">Pas Sisa (0)</span>`
+            : `<span style="padding:3px 8px; border-radius:4px; font-size:11px; font-weight:700; background:#ffedd5; color:#f97316;">Sisa ${sisaSetelahCek.toLocaleString('id-ID')}</span>`;
+    }
+
+    if (typeof updateBbkCheckedCounter === 'function') updateBbkCheckedCounter();
+}
 
         function toggleSidebar() {
             if (window.innerWidth <= 768) {
@@ -6885,110 +6920,119 @@
         }
 
         function onSelectBbkOmDoc(selectedIdx) {
-            const tbody = document.getElementById('tbody-bbk-instant-items');
-            const chkAll = document.getElementById('bbk-check-all');
-            if (chkAll) chkAll.checked = false;
+    const tbody = document.getElementById('tbody-bbk-instant-items');
+    const chkAll = document.getElementById('bbk-check-all');
+    if (chkAll) chkAll.checked = false;
 
-            if (selectedIdx === "" || !window.rawBbkOmLookupList) {
-                if (tbody) tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:35px; color:#8f9bba;">Silakan pilih No. OM di atas untuk menampilkan rincian barang.</td></tr>';
-                document.getElementById('bbk-info-unit').textContent = "-";
-                document.getElementById('bbk-info-supplier').textContent = "-";
-                document.getElementById('bbk-info-tgl').textContent = "-";
-                document.getElementById('bbk-info-operator').textContent = "-";
-                updateBbkCheckedCounter();
-                return;
-            }
+    if (selectedIdx === "" || !window.rawBbkOmLookupList) {
+        if (tbody) tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:35px; color:#8f9bba;">Silakan pilih No. OM di atas untuk menampilkan rincian barang.</td></tr>';
+        document.getElementById('bbk-info-unit').textContent = "-";
+        document.getElementById('bbk-info-supplier').textContent = "-";
+        document.getElementById('bbk-info-tgl').textContent = "-";
+        document.getElementById('bbk-info-operator').textContent = "-";
+        if (typeof updateBbkCheckedCounter === 'function') updateBbkCheckedCounter();
+        return;
+    }
 
-            const doc = window.rawBbkOmLookupList[parseInt(selectedIdx, 10)];
-            if (!doc) return;
+    const doc = window.rawBbkOmLookupList[parseInt(selectedIdx, 10)];
+    if (!doc) return;
 
-            // KUNCI PENGAMAN LAPIS KE-2: Saring hanya barang milik Supplier yang dipilih!
-            const targetSupplier = String(doc.supplier || '').trim().toUpperCase();
-            const filteredItems = (doc.items || []).filter(it => {
-                const itemSup = String(it.supplier || doc.supplier || '').trim().toUpperCase();
-                return itemSup === targetSupplier;
-            });
+    const targetSupplier = String(doc.supplier || '').trim().toUpperCase();
+    const filteredItems = (doc.items || []).filter(it => {
+        const itemSup = String(it.supplier || doc.supplier || '').trim().toUpperCase();
+        return itemSup === targetSupplier;
+    });
 
-            document.getElementById('btn-submit-bbk-instant').disabled = false;
-            document.getElementById('btn-submit-bbk-instant').style.opacity = '1';
-            window.currentEditingBbkNo = null;
-            document.getElementById('btn-submit-bbk-instant').textContent = "Simpan Hasil Pengecekan \u2192";
+    document.getElementById('btn-submit-bbk-instant').disabled = false;
+    document.getElementById('btn-submit-bbk-instant').style.opacity = '1';
+    window.currentEditingBbkNo = null;
+    document.getElementById('btn-submit-bbk-instant').textContent = "Simpan Hasil Pengecekan \u2192";
 
-            // Isi Header Informasi
-            const todayStr = new Date().toISOString().slice(0, 10);
-            document.getElementById('bbk-info-unit').textContent = doc.unit || "CV JHB 1";
-            document.getElementById('bbk-info-supplier').textContent = doc.supplier || "-";
-            document.getElementById('bbk-info-tgl').textContent = todayStr;
-            document.getElementById('bbk-info-operator').textContent = window.currentUserName || "Operator";
-            document.getElementById('bbk-ref-sj-fisik').value = "";
+    const todayStr = new Date().toISOString().slice(0, 10);
+    document.getElementById('bbk-info-unit').textContent = doc.unit || "CV JHB 1";
+    document.getElementById('bbk-info-supplier').textContent = doc.supplier || "-";
+    document.getElementById('bbk-info-tgl').textContent = todayStr;
+    document.getElementById('bbk-info-operator').textContent = window.currentUserName || "Operator";
+    document.getElementById('bbk-ref-sj-fisik').value = "";
 
-            // PERBAIKAN POIN 2: HANYA tampilkan barang yang benar-benar MASIH MEMILIKI SISA (> 0)
-            // Barang yang sudah lunas (sisa = 0) OTOMATIS TIDAK DIMUNCULKAN di lembar cek susulan!
-            const unfulfilledItems = filteredItems.filter(it => (parseFloat(it.sisaBelumDatang) || 0) > 0);
+    const unfulfilledItems = filteredItems.filter(it => (parseFloat(it.sisaBelumDatang) || 0) > 0);
 
-            tbody.innerHTML = '';
+    tbody.innerHTML = '';
 
-            if (unfulfilledItems.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="7" style="text-align:center; padding:35px; color:#05cd99; font-weight:800; font-size:13.5px;">
-                            ✅ Semua item barang pada No. OM ini (${doc.noOm}) sudah LUNAS (100% diterima)!<br>
-                            <span style="font-size:12px; color:#8f9bba; font-weight:500;">Tidak ada barang yang tersisa untuk dicek ulang.</span>
-                        </td>
-                    </tr>`;
-                document.getElementById('btn-submit-bbk-instant').disabled = true;
-                document.getElementById('btn-submit-bbk-instant').style.opacity = '0.5';
-                updateBbkCheckedCounter();
-                return;
-            }
+    if (unfulfilledItems.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="8" style="text-align:center; padding:35px; color:#05cd99; font-weight:800; font-size:13.5px;">
+                    ✅ Semua item barang pada No. OM ini (${doc.noOm}) sudah LUNAS (100% diterima)!<br>
+                    <span style="font-size:12px; color:#8f9bba; font-weight:500;">Tidak ada barang yang tersisa untuk dicek ulang.</span>
+                </td>
+            </tr>`;
+        document.getElementById('btn-submit-bbk-instant').disabled = true;
+        document.getElementById('btn-submit-bbk-instant').style.opacity = '0.5';
+        if (typeof updateBbkCheckedCounter === 'function') updateBbkCheckedCounter();
+        return;
+    }
 
-            document.getElementById('btn-submit-bbk-instant').disabled = false;
-            document.getElementById('btn-submit-bbk-instant').style.opacity = '1';
+    document.getElementById('btn-submit-bbk-instant').disabled = false;
+    document.getElementById('btn-submit-bbk-instant').style.opacity = '1';
 
-            unfulfilledItems.forEach((it, idx) => {
-                const tr = document.createElement('tr');
-                const cleanMotif = (it.motif && it.motif !== '-') ? ` - ${it.motif}` : '';
-                const namaLengkap = `<b style="color:#1e1b4b;">${it.kode}</b> - ${it.namaBarang}${cleanMotif}`;
+    unfulfilledItems.forEach((it, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = 'bbk-row-item';
 
-                // PERBAIKAN POIN 1: Target kedatangan batch ini adalah sisa yang belum datang
-                const targetBatchIni = it.sisaBelumDatang;
+        const cleanMotif = (it.motif && it.motif !== '-') ? ` - ${it.motif}` : '';
+        const namaLengkap = `<b style="color:#1e1b4b;">${it.kode}</b> - ${it.namaBarang}${cleanMotif}`;
+        const sisaBelumCek = Math.max(0, parseFloat(it.sisaBelumDatang) || 0);
+        const sudahDiterima = Math.max(0, parseFloat(it.sudahDiterima) || 0);
+        const qtyDokumen = Math.max(0, parseFloat(it.qtyDokumen) || sisaBelumCek);
 
-                tr.innerHTML = `
-                    <td style="text-align:center;">
-                        <input type="checkbox" class="chk-lg bbk-item-checkbox" onchange="updateBbkCheckedCounter()">
-                    </td>
-                    <td style="text-align:center;">${idx + 1}</td>
-                    <td style="font-size:12.5px; line-height:1.3;">
-                        ${namaLengkap}
-                        ${it.sudahDiterima > 0 ? `<div style="font-size:10.5px; color:#d97706; font-weight:700;">Diterima sebelumnya: ${it.sudahDiterima.toLocaleString('id-ID')} Pcs (Total Order: ${it.qtyDokumen})</div>` : ''}
-                        <input type="hidden" class="bbk-item-kode" value="${it.kode}">
-                        <input type="hidden" class="bbk-item-nama" value="${it.namaBarang}">
-                        <input type="hidden" class="bbk-item-kategori" value="${it.kategori || '-'}">
-                        <input type="hidden" class="bbk-item-motif" value="${it.motif || '-'}">
-                        <input type="hidden" class="bbk-item-total-om" value="${it.qtyDokumen}">
-                        <input type="hidden" class="bbk-item-sudah-terima" value="${it.sudahDiterima}">
-                    </td>
-                    <td style="text-align:right; font-weight:800; font-size:13px;">
-                        ${Number(targetBatchIni).toLocaleString('id-ID')}
-                        <input type="hidden" class="bbk-item-qty-dok" value="${targetBatchIni}">
-                        <input type="hidden" class="bbk-item-sisa-dok" value="${targetBatchIni}">
-                    </td>
-                    <td style="text-align:right; background:#eff6ff;">
-                        <!-- Input Qty Fisik Cek -->
-                        <input type="number" class="form-control bbk-item-qty-fisik" style="height:36px; text-align:right; font-weight:800; font-size:14px; color:#4318ff;" value="${targetBatchIni}" min="0" oninput="calculateBbkRowDiff(this); autoCheckBbkRow(this);" onkeydown="if(event.key==='Enter'){event.preventDefault(); focusNextBbkQty(this);}">
-                    </td>
-                    <td style="text-align:center;" class="bbk-item-diff-badge">
-                        <span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#ebfcf6; color:#05cd99;">✅ Pas Sisa (0)</span>
-                    </td>
-                    <td>
-                        <input type="text" class="form-control bbk-item-ket" value="" placeholder="Kondisi barang..." style="height:36px; font-size:12px; text-transform:uppercase;">
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
+        tr.setAttribute('data-sisa-awal', String(sisaBelumCek));
+        tr.setAttribute('data-sisa-aktif', String(sisaBelumCek));
 
-            updateBbkCheckedCounter();
-        }
+        tr.innerHTML = `
+            <td style="text-align:center;">
+                <input type="checkbox" class="chk-lg bbk-item-checkbox" onchange="if (typeof updateBbkCheckedCounter === 'function') updateBbkCheckedCounter()">
+            </td>
+            <td style="text-align:center;">${idx + 1}</td>
+            <td style="font-size:12.5px; line-height:1.3;">
+                ${namaLengkap}
+                ${sudahDiterima > 0 ? `<div style="font-size:10.5px; color:#d97706; font-weight:700;">Diterima sebelumnya: ${sudahDiterima.toLocaleString('id-ID')} Pcs (Total Order: ${qtyDokumen.toLocaleString('id-ID')})</div>` : ''}
+                <input type="hidden" class="bbk-item-kode" value="${it.kode}">
+                <input type="hidden" class="bbk-item-nama" value="${it.namaBarang}">
+                <input type="hidden" class="bbk-item-kategori" value="${it.kategori || '-'}">
+                <input type="hidden" class="bbk-item-motif" value="${it.motif || '-'}">
+                <input type="hidden" class="bbk-item-total-om" value="${qtyDokumen}">
+                <input type="hidden" class="bbk-item-sudah-terima" value="${sudahDiterima}">
+            </td>
+            <td class="cell-sisa-belum-cek" style="text-align:right; font-weight:800; font-size:13px; color:#d97706; background:#fffbeb;">
+                ${sisaBelumCek.toLocaleString('id-ID')}
+                <input type="hidden" class="bbk-item-qty-dok" value="${sisaBelumCek}">
+                <input type="hidden" class="bbk-item-sisa-dok" value="${sisaBelumCek}">
+            </td>
+            <td style="text-align:right; background:#eff6ff;">
+                <input
+                    type="number"
+                    class="form-control bbk-item-qty-fisik"
+                    style="height:36px; text-align:right; font-weight:800; font-size:14px; color:#4318ff;"
+                    value="${sisaBelumCek}"
+                    min="0"
+                    data-max-sisa="${sisaBelumCek}"
+                    oninput="if (typeof calculateBbkRowDiff === 'function') calculateBbkRowDiff(this); if (typeof autoCheckBbkRow === 'function') autoCheckBbkRow(this);"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault(); if (typeof focusNextBbkQty === 'function') focusNextBbkQty(this);}"
+                >
+            </td>
+            <td style="text-align:center;" class="bbk-item-diff-badge">
+                <span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#ebfcf6; color:#05cd99;">✅ Pas Sisa (0)</span>
+            </td>
+            <td>
+                <input type="text" class="form-control bbk-item-ket" value="" placeholder="Kondisi barang..." style="height:36px; font-size:12px; text-transform:uppercase;">
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    if (typeof updateBbkCheckedCounter === 'function') updateBbkCheckedCounter();
+}
 
         function toggleBbkCheckAll(masterChk) {
             document.querySelectorAll('#tbody-bbk-instant-items .bbk-item-checkbox').forEach(chk => {
@@ -7037,7 +7081,7 @@
             } else if (diff < 0) {
                 badgeTd.innerHTML = `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#fee2e2; color:#b91c1c;">⚠️ Kurang (${diff})</span>`;
             } else {
-                badgeTd.innerHTML = `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#fef3c7; color:#b45309;">⚡ Lebih (+${diff})</span>`;
+                badgeTd.innerHTML = `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#fef3c7; color:#b45309;">+ Lebih (+${diff})</span>`;
             }
         }
 
